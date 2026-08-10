@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Lapisa</title><desc id="desc">Software changes. Lapisa remembers.</desc>
+  <rect width="1200" height="630" fill="#f3efe6"/>
+  <path d="M0 510C230 270 360 700 610 330S980 120 1260 250M-20 460C210 230 390 640 650 290S1010 80 1260 220" fill="none" stroke="#d8d0c1" stroke-width="2"/>
+  <path d="M680 500C790 405 855 475 920 345S1070 250 1140 185" fill="none" stroke="#214c39" stroke-width="5"/>
+  <circle cx="920" cy="345" r="10" fill="#f3efe6" stroke="#bb7816" stroke-width="4"/>
+  <text x="74" y="92" fill="#151713" font-family="Georgia, serif" font-size="42" letter-spacing="5">Lapisa</text>
+  <text x="70" y="270" fill="#151713" font-family="Georgia, serif" font-size="78">Software changes.</text>
+  <text x="70" y="360" fill="#151713" font-family="Georgia, serif" font-size="78">Lapisa remembers.</text>
+  <text x="74" y="536" fill="#41453f" font-family="Arial, sans-serif" font-size="23" letter-spacing="2">A LIVING MEMORY OF SOFTWARE INTERFACES</text>
+</svg>
