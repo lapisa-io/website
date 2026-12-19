@@ -1,0 +1,22 @@
+README.md
+  h_8bafa3c1715b8c 4-5
+index.html
+  h_8bafa3c1715b8c 26-28,41-42,45,79-197,228,242,245,247-251,260,266
+onboarding.html
+  h_8bafa3c1715b8c 1-249
+sitemap.xml
+  h_8bafa3c1715b8c 4
+styles.css
+  h_8bafa3c1715b8c 968-969,971,975-1320,1461-1468,1603-1604,1608-1611
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9746e29868788417f8fd17e1d5ed4bdc7dfa99a6",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
