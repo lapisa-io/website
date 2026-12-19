@@ -1,0 +1,16 @@
+index.html
+  h_8bafa3c1715b8c 28,267
+onboarding.html
+  h_8bafa3c1715b8c 7,28,45,55-57,84-116,120,122,203,206-211,221,241,245,250,257,281
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1e63f9df06e1b5345bdffeb5d8e4d5b1f47a82b6",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
