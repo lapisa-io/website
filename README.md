@@ -1,7 +1,8 @@
 # Lapisa website
 
 The public home of [Lapisa](https://lapisa.io): a living memory of software
-interfaces, beginning with calm dependency decisions for Python maintainers.
+interfaces, delivering calm static dependency decisions across Python,
+JavaScript/TypeScript, and Go (`index.html` and `onboarding.html`).
 
 ## Local preview
 
