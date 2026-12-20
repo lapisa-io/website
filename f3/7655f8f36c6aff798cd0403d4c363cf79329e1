@@ -1,0 +1,23 @@
+functions/go/install.js
+  s_83a2420ef0d95e::t_c4e4f44bb0b533 11
+functions/interest.js
+  s_83a2420ef0d95e::t_8a61d6fba94fa5 182,255,257,274-299,305
+sitemap.xml
+  s_83a2420ef0d95e::t_6f96c9c0e438ee 19-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f37655f8f36c6aff798cd0403d4c363cf79329e1",
+  "prompts": {},
+  "sessions": {
+    "s_83a2420ef0d95e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec7d4383-0a97-43dc-a39e-64f611f70b6a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
