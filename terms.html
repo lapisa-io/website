@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#f3efe6">
   <link rel="canonical" href="https://lapisa.io/terms">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Index">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
   <meta property="og:title" content="Terms of Service — Lapisa">
@@ -22,196 +23,166 @@
   <meta name="twitter:description" content="Public Beta Terms of Service for Lapisa static dependency PR reviews.">
   <meta name="twitter:image" content="https://lapisa.io/assets/social-card.png">
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://lapisa.io/terms#webpage",
+    "url": "https://lapisa.io/terms",
+    "name": "Terms of Service — Lapisa",
+    "description": "Public Beta Terms of Service governing lapisa.io, app.lapisa.io, and the Lapisa GitHub App.",
+    "isPartOf": {
+      "@id": "https://lapisa.io/#website"
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
   <header class="site-header">
     <nav class="nav shell" aria-label="Primary navigation">
       <a class="wordmark" href="/" aria-label="Lapisa home">Lapisa</a>
       <div class="nav-links">
-        <a href="/review">PR Review</a>
+        <a href="/review">Review</a>
         <a href="/platform">Platform</a>
-        <a href="/onboarding">Docs</a>
+        <a href="/onboarding">Onboarding</a>
         <a href="/security">Security</a>
         <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
+        <a href="/go/install?src=nav">Install</a>
       </div>
-      <a class="nav-cta" href="/go/install?src=nav">Install on GitHub</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="page-hero" aria-labelledby="terms-title">
-      <div class="shell page-hero-grid">
-        <div>
-          <p class="eyebrow">Legal · Public Beta · Effective December 20, 2026</p>
-          <h1 id="terms-title" class="page-title">Terms of Service</h1>
-          <p class="lead">Clear, straightforward terms governing your use of <code>lapisa.io</code>, the Lapisa GitHub App (L0 PR Review), and <code>app.lapisa.io</code> during Public Beta.</p>
-          <nav class="jump-links" aria-label="On-page navigation">
-            <a href="#advisory">Advisory Evidence</a>
-            <a href="#beta-quota">Beta &amp; Quota</a>
-            <a href="#acceptable-use">Acceptable Use</a>
-            <a href="#security-contact">Security &amp; Contact</a>
-          </nav>
-        </div>
-
-        <aside class="summary-card" aria-label="Terms summary">
-          <p class="summary-card-label">Plain-English summary</p>
-          <ol class="summary-steps">
-            <li>
-              <span class="step-num">01</span>
-              <div>
-                <strong>Static evidence is advisory</strong>
-                <span>Lapisa surfaces static compatibility facts as-is; maintainers remain responsible for merge decisions and test verification.</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">02</span>
-              <div>
-                <strong>Free Public Beta (20 reviews/day)</strong>
-                <span>Per installation, resets <code>00:00 UTC</code>; advance notice before any quota or pricing change.</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">03</span>
-              <div>
-                <strong>Leave anytime</strong>
-                <span>Pause in Dashboard or uninstall the GitHub App at any moment without lock-in.</span>
-              </div>
-            </li>
-          </ol>
-        </aside>
+      <div class="shell">
+        <p class="eyebrow">Legal · Public Beta · Effective December 20, 2026</p>
+        <h1 id="terms-title" class="section-title">Terms of Service</h1>
+        <p class="lead">Straightforward terms governing your use of <code>lapisa.io</code>, the Lapisa GitHub App (L0 PR Review), and <code>app.lapisa.io</code> during Public Beta.</p>
+        <nav class="page-hero-nav" aria-label="On-page navigation">
+          <a href="#advisory">Advisory Evidence</a>
+          <a href="#beta-quota">Beta &amp; Quota</a>
+          <a href="#acceptable-use">Ownership &amp; Use</a>
+          <a href="#security-contact">Contact</a>
+        </nav>
       </div>
     </section>
 
-    <section id="advisory" class="section" aria-labelledby="advisory-title">
+    <section id="advisory" class="story-section" aria-labelledby="advisory-title">
       <div class="shell guide-grid">
         <div class="guide-intro">
           <p class="eyebrow">01 · Scope of service</p>
-          <h2 id="advisory-title" class="section-title">As-is static compatibility evidence</h2>
+          <h2 id="advisory-title" class="section-title">As-is static compatibility evidence.</h2>
           <p>By installing or using Lapisa, you agree that Lapisa provides automated static analysis evidence to assist engineering review — not a guarantee of runtime behavior.</p>
         </div>
 
         <ul class="spec-list" aria-label="Advisory service and warranty terms">
           <li>
-            <strong>Advisory only, no warranty:</strong> Lapisa is provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis during Public Beta, without express or implied warranties of merchantability, fitness for a particular purpose, or uninterrupted availability.
+            <span class="spec-label">Advisory only, no warranty</span>
+            Lapisa is provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis during Public Beta, without express or implied warranties of merchantability, fitness for a particular purpose, or uninterrupted availability.
           </li>
           <li>
-            <strong>Static boundary:</strong> Hosted PR reviews never execute repository code or packages, and other CI check outcomes are never verdict inputs. A <code>safe</code> verdict reports that no static surface incompatibility was detected within Lapisa's completed checks; it does not prove runtime equivalence behind unchanged signatures or replace your own test suite and review judgment.
+            <span class="spec-label">Static boundary</span>
+            Hosted PR reviews never execute repository code or packages, and other CI check outcomes are never verdict inputs. A <code>Safe</code> verdict reports that no static surface incompatibility was detected within Lapisa's completed checks; it does not prove runtime equivalence behind unchanged signatures or replace your own test suite and review judgment.
           </li>
           <li>
-            <strong>Limitation of liability:</strong> To the maximum extent permitted by applicable law, Lapisa and its operators are not liable for indirect, incidental, consequential, or lost-profit damages arising from your use of, or reliance on, static verdicts or Beta availability.
+            <span class="spec-label">Limitation of liability</span>
+            To the maximum extent permitted by applicable law, Lapisa and its operators are not liable for indirect, incidental, consequential, or lost-profit damages arising from your use of, or reliance on, static verdicts or Beta availability.
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="beta-quota" class="section" aria-labelledby="beta-quota-title">
+    <section id="beta-quota" class="story-section" aria-labelledby="beta-quota-title">
       <div class="shell guide-grid">
         <div class="guide-intro">
           <p class="eyebrow">02 · Public Beta quota</p>
-          <h2 id="beta-quota-title" class="section-title">Free Beta tier and notice of changes</h2>
+          <h2 id="beta-quota-title" class="section-title">Free Beta tier and notice of changes.</h2>
           <p>L0 Dependency PR Review is free during Public Beta so engineering teams can evaluate static compatibility verdicts with zero procurement friction.</p>
         </div>
 
         <ul class="spec-list" aria-label="Public Beta quota and modification terms">
           <li>
-            <strong>Daily installation quota:</strong> Public Beta installations include up to <strong>20 PR reviews per day</strong>, resetting at <code>00:00 UTC</code>. Higher limits are available upon request via <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a>.
+            <span class="spec-label">Daily installation quota</span>
+            Public Beta installations include up to <strong>20 PR reviews per day</strong>, resetting at <code>00:00 UTC</code>. Higher limits are available upon request via <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a>.
           </li>
           <li>
-            <strong>Changes with advance notice:</strong> Quotas, supported ecosystems, and future paid tiers for private commercial usage may evolve as Lapisa graduates from Public Beta. We will provide reasonable advance notice on <code>lapisa.io</code> and via installation contact channels before changing pricing or materially reducing Beta quotas.
+            <span class="spec-label">Advance notice before changes</span>
+            Quotas, supported ecosystems, and future paid tiers for private commercial usage may evolve as Lapisa graduates from Public Beta. We will provide reasonable advance notice on <code>lapisa.io</code> and via installation contact channels before changing pricing or materially reducing Beta quotas.
           </li>
           <li>
-            <strong>Early Access layers (L1–L3):</strong> Submitting interest for L1 Archive, L2 Compatibility API &amp; MCP (<code>api.lapisa.io</code>), or L3 On-Prem Private Memory does not create a binding SLA or purchase obligation for either party.
+            <span class="spec-label">Early Access layers (L1–L3)</span>
+            Submitting interest for L1 Archive, L2 Compatibility API &amp; MCP (<code>api.lapisa.io</code>), or L3 On-Prem Private Memory does not create a binding SLA or purchase obligation for either party.
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="acceptable-use" class="section" aria-labelledby="acceptable-use-title">
+    <section id="acceptable-use" class="story-section" aria-labelledby="acceptable-use-title">
       <div class="shell guide-grid">
         <div class="guide-intro">
-          <p class="eyebrow">03 · Acceptable use &amp; ownership</p>
-          <h2 id="acceptable-use-title" class="section-title">Your code stays yours</h2>
-          <p>Installing Lapisa grants temporary, revocable read-only access to repository contents (<code>contents: read</code>) on your selected repositories for static analysis, alongside authorized write permissions to publish Lapisa Check Runs and PR comments (<code>checks: write</code>, <code>pull_requests: write</code>, <code>issues: write</code>) and live organization role lookup for Dashboard RBAC (<code>members: read</code>). See exact permissions in <a class="inline-link" href="/security#permissions">Security &amp; Privacy</a>.</p>
+          <p class="eyebrow">03 · Ownership &amp; acceptable use</p>
+          <h2 id="acceptable-use-title" class="section-title">Your code stays yours.</h2>
+          <p>Installing Lapisa grants temporary, revocable read-only access to repository contents (<code>contents: read</code>) on your selected repositories for static analysis, alongside authorized write permissions for Lapisa Check Runs and PR comments (<code>checks: write</code>, <code>pull_requests: write</code>, <code>issues: write</code>) and live organization role lookup for Dashboard RBAC (<code>members: read</code>). See <a class="inline-link" href="/security#permissions">Security &amp; Privacy</a>.</p>
         </div>
 
         <ul class="spec-list" aria-label="Acceptable use and repository ownership">
           <li>
-            <strong>Your intellectual property:</strong> You retain full ownership of your repositories, source code, and configurations. Lapisa claims zero ownership over your code and never trains models on private repository data.
+            <span class="spec-label">Your intellectual property</span>
+            You retain full ownership of your repositories, source code, and configurations. Lapisa claims zero ownership over your code and never trains models on private repository data.
           </li>
           <li>
-            <strong>Acceptable use:</strong> You agree not to abuse, overload, or circumvent installation quotas, spam the <code>/interest</code> endpoint, interfere with other tenants, or use Lapisa to analyze repositories you are not authorized to access.
+            <span class="spec-label">Acceptable use</span>
+            You agree not to abuse, overload, or circumvent installation quotas, spam the <code>/interest</code> endpoint, interfere with other tenants, or use Lapisa to analyze repositories you are not authorized to access.
           </li>
           <li>
-            <strong>Suspension &amp; termination:</strong> You may stop using Lapisa at any time by pausing repositories in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> or uninstalling the GitHub App. We may rate-limit or suspend installations that violate acceptable use or threaten service stability.
+            <span class="spec-label">Suspension &amp; termination</span>
+            You may stop using Lapisa at any time by pausing repositories in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> or uninstalling the GitHub App. We may rate-limit or suspend installations that violate acceptable use or threaten service stability.
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="security-contact" class="section" aria-labelledby="security-contact-title">
+    <section id="security-contact" class="story-section" aria-labelledby="security-contact-title">
       <div class="shell guide-grid">
         <div class="guide-intro">
           <p class="eyebrow">04 · Security &amp; contact</p>
-          <h2 id="security-contact-title" class="section-title">Vulnerability reporting &amp; questions</h2>
+          <h2 id="security-contact-title" class="section-title">Vulnerability reporting &amp; questions.</h2>
         </div>
 
         <ul class="spec-list" aria-label="Security reporting and contact channels">
           <li>
-            <strong>Security disclosures:</strong> Report potential vulnerabilities responsibly to <a class="inline-link" href="mailto:security@lapisa.io">security@lapisa.io</a> (see <a class="inline-link" href="/.well-known/security.txt"><code>/.well-known/security.txt</code></a> and <a class="inline-link" href="/security">Security &amp; Privacy</a>).
+            <span class="spec-label">Security disclosures</span>
+            Report potential vulnerabilities responsibly to <a class="inline-link" href="mailto:security@lapisa.io">security@lapisa.io</a> (see <a class="inline-link" href="/.well-known/security.txt"><code>/.well-known/security.txt</code></a> and <a class="inline-link" href="/security">Security &amp; Privacy</a>).
           </li>
           <li>
-            <strong>General inquiries &amp; privacy:</strong> Email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a> for questions about these terms or see our <a class="inline-link" href="/privacy">Privacy Policy</a> for data export and deletion procedures.
+            <span class="spec-label">General &amp; privacy inquiries</span>
+            Email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a> for questions about these terms or read our <a class="inline-link" href="/privacy">Privacy Policy</a> for data export and deletion procedures.
           </li>
         </ul>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="shell">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="wordmark" href="/">Lapisa</a>
-          <p>Static dependency compatibility evidence for Python, JavaScript/TypeScript, and Go.</p>
-        </div>
-
-        <nav class="footer-col" aria-label="Product links">
-          <h2 class="footer-heading">Product</h2>
-          <ul class="footer-list">
-            <li><a href="/review">PR Review</a></li>
-            <li><a href="/platform">Platform &amp; Roadmap</a></li>
-            <li><a href="/onboarding">Docs &amp; Onboarding</a></li>
-            <li><a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a></li>
-          </ul>
-        </nav>
-
-        <nav class="footer-col" aria-label="Trust and legal links">
-          <h2 class="footer-heading">Trust &amp; Legal</h2>
-          <ul class="footer-list">
-            <li><a href="/security">Security &amp; Privacy</a></li>
-            <li><a href="/privacy">Privacy Policy</a></li>
-            <li><a href="/terms">Terms of Service</a></li>
-            <li><a href="/.well-known/security.txt">security.txt</a></li>
-          </ul>
-        </nav>
-
-        <nav class="footer-col" aria-label="Agents and contact links">
-          <h2 class="footer-heading">Agents &amp; Contact</h2>
-          <ul class="footer-list">
-            <li><a href="/llms.txt">llms.txt</a></li>
-            <li><a href="mailto:hello@lapisa.io">hello@lapisa.io</a></li>
-            <li><a href="mailto:security@lapisa.io">security@lapisa.io</a></li>
-            <li><a href="https://github.com/lapisa-io" rel="noopener noreferrer">GitHub</a></li>
-          </ul>
+  <div class="shell footer-wrap">
+    <footer class="site-footer">
+      <div class="footer-row">
+        <a class="wordmark" href="/">Lapisa</a>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/review">Review</a>
+          <a href="/platform">Platform</a>
+          <a href="/onboarding">Onboarding</a>
+          <a href="/security">Security</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
+          <a href="https://github.com/lapisa-io" rel="noopener noreferrer">GitHub</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="mailto:hello@lapisa.io">Contact</a>
         </nav>
       </div>
-
-      <div class="footer-bottom">
-        <p class="footer-note">Software changes. Lapisa remembers — Static compatibility evidence.</p>
-      </div>
-    </div>
-  </footer>
+      <p class="footer-note">Early-stage compatibility infrastructure. Built carefully, in public where we can.</p>
+    </footer>
+  </div>
 </body>
 </html>

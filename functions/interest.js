@@ -179,7 +179,7 @@ export async function onRequest(context) {
           status: "accepted",
           layer: "l2_api_mcp",
           message:
-            "Recorded for Lapisa Early Access. We will reach out from hello@lapisa.io.",
+            "Recorded for Lapisa Early Access; watch for a welcome note from hello@lapisa.io.",
         })
       : redirectThanks();
   }
@@ -275,7 +275,7 @@ export async function onRequest(context) {
       status: "accepted",
       layer,
       message:
-        "Recorded for Lapisa Early Access. We will reach out from hello@lapisa.io.",
+        "Recorded for Lapisa Early Access; watch for a welcome note from hello@lapisa.io.",
     });
   }
 

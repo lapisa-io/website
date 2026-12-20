@@ -1,0 +1,178 @@
+# Lapisa — Full Technical & Product Dossier
+
+> Software changes. Lapisa remembers.
+
+Lapisa is versioned software interface memory and static compatibility infrastructure built for calm, rigorous human-and-agent software collaboration. We treat software as craft: handling dependency pull requests quietly, preserving observable release history faithfully, and letting both human maintainers and coding agents act on verified static facts instead of guesswork.
+
+- Canonical site: https://lapisa.io/
+- Compact index: https://lapisa.io/llms.txt
+- Dashboard: https://app.lapisa.io/
+- GitHub App: https://github.com/apps/lapisa-io
+- Direct GitHub App installation: https://github.com/apps/lapisa-io/installations/new
+- GitHub organization: https://github.com/lapisa-io
+
+---
+
+## 1. Philosophy & Core Principles
+
+1. **Preserve observable surfaces:** Every package release exposes symbols, signatures, types, and entrypoints. Lapisa preserves those surfaces and tracks how they appear, rename, move, or disappear across versions.
+2. **Fail closed, never guess safe:** When static proof is incomplete, Lapisa abstains explicitly (`unknown` or `caution`) rather than issuing false confidence.
+3. **Purely static analysis:** Hosted PR reviews never execute repository code, package installers (`pip install`, `npm install`, `go build`), tests, or build plugins.
+4. **Independent of CI outcomes:** Other CI check outcomes are never verdict inputs. Passing CI checks can miss unexercised code paths; Lapisa evaluates exported package changes against actual repository call sites independently.
+5. **Human & Agent collaborative:** Lapisa serves human maintainers and AI coding agents equally well — clear, low-noise receipts for humans and deterministic, structured compatibility evidence for tools and agents.
+
+---
+
+## 2. Live Today — L0 Dependency PR Review (SACUBA Verdict Contract)
+
+- **Availability:** Live in Public Beta.
+- **Pricing & Quota:** Free during Public Beta — up to **20 reviews/day per GitHub App installation**, resetting daily at `00:00 UTC`. Planned permanent free tier for public open-source repositories. Higher limits available by emailing `hello@lapisa.io`.
+- **Triggers:**
+  - Automatic discovery on eligible dependency PRs (~15 seconds via webhook, backed by ~150-second polling fallback).
+  - On-demand trigger: comment `@lapisa-io review` on an open dependency PR in an enabled repository, or click **Review now** in `app.lapisa.io`.
+- **Check Run Modes (`Lapisa` Check Run):**
+  - `advisory`: only `breaking` verdicts fail the check.
+  - `strict`: any non-safe verdict (`caution`, `unknown`, `breaking`) fails the check.
+  - Note on branch protection: Lapisa only creates a Check Run on reviewed dependency PRs (not on unrelated code PRs, paused repositories, or PRs skipped due to daily quota).
+- **Comment Policies:** `all` (comment on every reviewed PR), `non_safe_only` (comment only on `caution`, `unknown`, or `breaking`), or `check_only` (Check Run only, no PR comment). Sticky comments update in place.
+
+### Four-State SACUBA Verdicts
+
+| Verdict | Action | Meaning |
+| --- | --- | --- |
+| `safe` | Ready to merge | No static surface incompatibility found within completed checks; repository usage either does not intersect changed exported APIs or remains within verified compatibility bounds. Does not prove runtime equivalence behind unchanged signatures or replace tests. |
+| `caution` | Review before merging | A specific compatibility finding, transitive signature mismatch, upstream release signal, or narrow boundary requires human judgment. |
+| `unknown` | Review as usual | Required resolution facts or static visibility are incomplete (e.g., dynamic imports or unsupported lockfile-only changes). Explicit abstention instead of false confidence. |
+| `breaking` | Close / fix before merging | Repository call sites directly intersect a removed export, incompatible signature change, or broken release window, citing exact file paths and symbol names. |
+
+---
+
+## 3. Supported Ecosystems, Manifests & Named Gaps
+
+### Python
+- **Supported:** `pyproject.toml` (PEP 621, Poetry, PDM, Flit), `requirements*.txt` (including `-r`/`-c` includes with fail-closed checks), `uv.lock`, `poetry.lock`, and `pixi.lock` version-upgrade PRs; PyPI wheels/sdists, Python AST exported symbol diffs, repository call-site scanning, and OSV advisory checks.
+- **Named gaps:** `Pipfile`, `Pipfile.lock`, `setup.py`, `setup.cfg`, standalone `pdm.lock` upgrades, dynamic `__getattr__` re-exports, C-extension internals without stubs, and hash-only/metadata-only lockfile updates with no version change.
+
+### JavaScript / TypeScript
+- **Supported:** `package.json`, `package-lock.json` (v1, v2, v3, including lockfile-only PRs), `yarn.lock` (Classic v1 and Berry), `pnpm-lock.yaml` (v6, v9, v10 including multi-doc YAML), `bun.lock`, and partial npm workspaces; `npm` tarballs, ESM/CJS entrypoints, `package.json` `exports` subpaths, and `.d.ts` type declarations.
+- **Named gaps:** Unenumerable dynamic CJS blobs, certain `peerDependencies` boundaries, and standalone `yarn.lock` or `pnpm-lock.yaml` lockfile-only upgrades (fail closed to `unknown` or `caution`).
+
+### Go
+- **Supported:** `go.mod`, partial `go.work` with `go.sum` `h1:` verification context, Go module proxy archives, cross-build-tag AST exported surface diffs, `go/types` signature and struct-field compatibility analysis, and repository usage scanning.
+- **Named gaps:** Standalone `go.sum`-only PRs without `go.mod` changes, CGo-only symbol changes, and custom cross-workspace resolvers.
+
+### Out of Scope Today
+GitHub Actions workflows, Dockerfiles and Compose, Node version files, Rust, Maven/Gradle, Ruby, Terraform, and Helm.
+
+---
+
+## 4. Verified Public Open-Source PR Case Studies
+
+Evaluated strictly from static package surfaces and repository usage (CI outcomes are recorded separately as independent post-hoc observations, never verdict inputs):
+
+1. **`openai/openai-agents-python#6750`** (`Python · daytona 0.226.1 -> 2.9.0`)
+   - **Verdict:** `breaking`
+   - **Static evidence:** Major `0.x -> 2.x` symbol changes intersected repository usage, alongside upstream-yanked intermediate releases `1.0.1` and `2.0.0rc1` inside the upgrade window.
+   - **Independent post-hoc observation:** GitHub CI passed 24/24 checks, yet maintainers closed the PR unmerged.
+2. **`Lamyzm/eat-bid-service#523`** (`TypeScript · typescript 5.7.2 -> 7.0.2`)
+   - **Verdict:** `breaking`
+   - **Static evidence:** Static usage scanning traced unguarded calls to removed root exports `isExportDeclaration` and `isImportDeclaration` at `apps/server/tools/check-architecture.ts:71`.
+   - **Independent post-hoc observation:** GitHub CI failed 15 checks and the PR remained blocked.
+3. **`BlackDark/renovate-server#72`** (`Go · k8s.io/apimachinery v0.37.4 -> v0.38.0`)
+   - **Verdict:** `caution`
+   - **Static evidence:** `go/types` signature analysis flagged a parameter-type mismatch where direct requirement `k8s.io/client-go@v0.37.4` calls `managedfields.ExtractInto` at `mutatingadmissionpolicy.go:61`.
+   - **Independent post-hoc observation:** GitHub CI failed 2 checks and the PR remained blocked.
+4. **`Kong/kong-operator#7103`** (`Go · github.com/moby/moby/api v1.57.0 -> v1.57.1`)
+   - **Verdict:** `safe`
+   - **Static evidence:** Cross-build-tag AST closure proved `types/container.Ulimit` and its dependency closure unchanged, with all `go.sum` `h1:` archive checksums verified.
+   - **Independent post-hoc observation:** GitHub CI passed 26/26 checks and the PR merged cleanly.
+
+### Daily Public Audit Baseline
+In Wildhunt r89 (2026-12-19, 78 public OSS PRs across Python, npm, and Go), `0` updates were wrongly marked safe and `3.8%` were held more strictly than needed (a second Dec 19 round measured `10.4%` over-strict with `0` false-safe). On Dec 20, our daily audit caught `1` false-safe (an Expo SDK React Native version pin) and shipped a fix the same day.
+
+---
+
+## 5. Security, Permissions, Execution & AI Boundaries
+
+### Exact GitHub App Permissions (6)
+1. `contents: read` (Repository) — Read-only static access to manifests, lockfiles, and source files strictly on selected repositories.
+2. `checks: write` (Repository) — Publish the `Lapisa` GitHub Check Run. Other CI check outcomes are never verdict inputs.
+3. `pull_requests: write` (Repository) — Post and update the single sticky verdict comment on eligible dependency PRs. Never merges, approves, or edits PR code.
+4. `issues: write` (Repository) — Requested alongside `pull_requests: write` for PR conversation comments and `@lapisa-io review`. Technically permits modifying issues; Lapisa only comments on pull requests.
+5. `members: read` (Organization) — Verify organization admin roles live against the GitHub API for Dashboard (`app.lapisa.io`) RBAC; member lists are not stored in PostgreSQL.
+6. `metadata: read` (Repository) — Mandatory baseline GitHub App permission.
+
+### Subscribed Webhook Events (3)
+- `pull_request` — Discover eligible dependency PRs when opened or synchronized.
+- `issue_comment` — Respond to `@lapisa-io review` on open dependency PRs.
+- `repository` — Track repository lifecycle changes (renames, archiving, deletions); selected-repository list changes arrive via GitHub's automatic `installation_repositories` event.
+
+### Dashboard Authentication
+- `app.lapisa.io` uses GitHub App user-to-server OAuth without broad classic scopes (`repo` or `admin:org`).
+
+### Isolation, Infrastructure & AI Model Boundaries
+- **Infrastructure:** Cloudflare edge (`lapisa.io`, `hooks.lapisa.io`, `app.lapisa.io`) + Cloudflare Pages, D1, Email Routing, and Email Sending; Google Cloud Platform (`asia-east1`) compute and PostgreSQL 16 with encrypted 3-2-1 backups.
+- **Ephemeral source handling:** Source files are processed ephemerally in-memory or temporary workspaces per review rather than mirrored as a permanent source archive.
+- **Tenant isolation:** Public package surfaces are cached globally; private repository usage facts remain isolated per tenant/installation and are never written to shared public layers.
+- **Primary auxiliary LLM (Google Cloud Vertex AI):** Core API-diff and call-site intersection are deterministic static analysis. Optional primary auxiliary paths on Google Cloud Vertex AI (enterprise data governance, zero model training) receive public package release notes, package API-diff findings, and matched repository symbol/call-site context (file path, line, short surrounding context — never a full source mirror; avoid hardcoding secrets on source call lines).
+- **Shadow evaluation LLM (OpenRouter):** Runs only for optional shadow evaluation with zero verdict authority on eligible hosted PR reviews (including private repositories when shadow evaluation is active), configured with `provider.data_collection: "deny"` (a provider routing policy, not a separate audited ZDR contract). Payloads are bounded (<= 8,000 chars) and contain package/version metadata, ecosystem, verdict stage/scope, exposure label, finding `(kind, detector)` counts, touched third-party package symbol names (which can indirectly reflect which public package symbols a repository uses), verdict basis/notes, applied rules, and named gaps — strictly excluding repository names/slugs, repository source files, raw PR bodies, changelog prose, and redacted secrets/tokens. Lapisa never trains models on private repository code or usage data.
+- **Zero-source-egress GitHub Action mode (coming soon):** Runner-side extraction uploading only a reviewable usage manifest via GitHub OIDC is in development and not yet generally available.
+- **Data deletion:** Active operational records and Early Access entries are deleted within **7 days** of request to `hello@lapisa.io`; encrypted PostgreSQL disaster-recovery backups roll off automatically on a **30-day** cycle.
+- **Website privacy (`lapisa.io`):** Strict `script-src 'none'` CSP, zero client-side tracking scripts or cookies, zero IP/User-Agent stored in Cloudflare D1, and zero D1 writes on `/go/install`.
+
+---
+
+## 6. Platform Roadmap & Honest Layer Status (L0–L3)
+
+Do not assume or fabricate live endpoints for L1, L2, or L3. Only L0 is publicly live today:
+
+- **L0 — Dependency PR Review (LIVE — Public Beta Free):** Live GitHub App for Python, JavaScript/TypeScript, and Go. See https://lapisa.io/review.
+- **L1 — Versioned Interface Archive (EARLY ACCESS — Not publicly live yet):** Addressable static public-surface snapshots across package releases. The internal archive currently holds **214 `npm` and `Go` records** (`PyPI` archival is planned alongside L0 Python analysis). Verified specimens harvested `2026-08-29`:
+  - `npm:@algolia/client-search` (`5.45.0 -> 5.57.0`, grammar `npm-lexer-v8-tsc`, `dts_symbols: 252 -> 267`, `exports_subpaths: 2 -> 3`, `entrypoints: 5`, `cjs_blob_unenumerated: false`).
+  - `go:cuelang.org/go` (`v0.0.15 -> v0.17.1`, grammar `go-parser-v2`, `files_parsed: 160 -> 297`, `build_tag_files: 0 -> 3`).
+- **L2 — Compatibility API & MCP (`api.lapisa.io`, EARLY ACCESS — Not publicly live yet):** Planned dedicated host `api.lapisa.io` serving both humans and coding agents with deterministic package-pair surface diffs, repo-usage intersection checks, and MCP tools.
+- **L3 — On-Prem Private Memory (EARLY ACCESS — Not publicly live yet):** Self-hosted deployment indexing private package registries, internal SDKs, and monorepos strictly inside your network boundary.
+
+---
+
+## 7. Programmatic Early Access Submission (`POST /interest`)
+
+Humans, CLI tools, and coding agents can register Early Access interest for L1, L2 (`api.lapisa.io`), or L3 directly via HTTP JSON (or the web form at https://lapisa.io/platform#early-access). Submissions trigger an automatic welcome email from `hello@lapisa.io` so recipients can reply directly with workflows, repositories, or package pairs.
+
+- **Endpoint:** `POST https://lapisa.io/interest`
+- **Content-Type:** `application/json` (or `application/x-www-form-urlencoded` from `https://lapisa.io`)
+- **Max body size:** `16384` bytes
+- **JSON Request Schema:**
+  ```json
+  {
+    "layer": "l2_api_mcp",
+    "email": "user@company.com",
+    "use_case": "Optional description up to 1000 characters",
+    "source": "agent"
+  }
+  ```
+- **Allowed `layer` values:** `l1_archive`, `l2_api_mcp`, `l3_onprem`, `multi_layer` (defaults to `l2_api_mcp` if omitted/empty).
+- **Allowed `source` values:** `web`, `agent`, `cli`, `docs` (other values default to `agent` for JSON requests or `web` for form requests).
+- **Success Response:** `202 Accepted`
+  ```json
+  {
+    "status": "accepted",
+    "layer": "l2_api_mcp",
+    "message": "Recorded for Lapisa Early Access; watch for a welcome note from hello@lapisa.io."
+  }
+  ```
+
+---
+
+## 8. Canonical URLs & Contact
+
+- Home: https://lapisa.io/
+- Dependency PR Review (L0): https://lapisa.io/review
+- Platform & Roadmap (L0–L3): https://lapisa.io/platform
+- Onboarding & Reference: https://lapisa.io/onboarding
+- Security & Privacy: https://lapisa.io/security
+- Privacy Policy: https://lapisa.io/privacy
+- Terms of Service: https://lapisa.io/terms
+- Security Policy File: https://lapisa.io/.well-known/security.txt
+- General, Quota, Deletion & Early Access: `hello@lapisa.io`
+- Security Disclosures: `security@lapisa.io`

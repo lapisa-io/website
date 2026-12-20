@@ -1,6 +1,8 @@
 # Lapisa
 
-> Software changes. Lapisa remembers. Static dependency compatibility verification for Python, JavaScript/TypeScript, and Go. Hosted PR reviews never execute repository code or packages, and other CI check outcomes are never verdict inputs.
+> Software changes. Lapisa remembers. Static dependency compatibility verification for humans and coding agents across Python, JavaScript/TypeScript, and Go. Hosted PR reviews never execute repository code or packages, and other CI check outcomes are never verdict inputs.
+
+Full machine-readable dossier: https://lapisa.io/llms-full.txt
 
 ## Live Today: L0 Dependency PR Review
 
@@ -10,7 +12,7 @@
 - **Direct Install URL:** https://github.com/apps/lapisa-io/installations/new
 - **Dashboard:** https://app.lapisa.io/
 - **Supported Ecosystems:** Python (`pyproject.toml`, `requirements*.txt`, `uv.lock`, `poetry.lock`, `pixi.lock`), JavaScript/TypeScript (`package.json`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`), Go (`go.mod`, partial `go.work`).
-- **Four Fail-Closed Verdicts:** `safe`, `caution`, `breaking`, `unknown`.
+- **Four Fail-Closed Verdicts (SACUBA):** `safe`, `caution`, `breaking`, `unknown`.
 - **On-Demand Trigger:** Comment `@lapisa-io review` on an open dependency PR in an enabled repository.
 - **GitHub App Permissions (6):** `contents: read` (Repository), `checks: write` (Repository), `pull_requests: write` (Repository), `issues: write` (Repository), `members: read` (Organization), `metadata: read` (Repository).
 - **Subscribed Webhook Events (3):** `pull_request`, `issue_comment`, `repository`.
@@ -19,13 +21,13 @@
 
 Do not assume or fabricate live API or MCP URLs for L1, L2, or L3. The underlying static extraction engine and versioned archive are built; public interfaces are open for Early Access design partners:
 
-- **L1 — Versioned Interface Archive:** Addressable static public-surface snapshots across package releases (current archive holds 214 `npm` and `Go` records; `PyPI` archival coverage is planned alongside L0 Python analysis). Details & real archive examples: https://lapisa.io/platform#l1
-- **L2 — Compatibility API & MCP (`api.lapisa.io`):** Planned dedicated host `api.lapisa.io` (not publicly live yet) for deterministic package-pair surface diffs, repo-usage intersection checks, and MCP tools for AI coding agents. Details: https://lapisa.io/platform#l2
+- **L1 — Versioned Interface Archive:** Addressable static public-surface snapshots across package releases (current internal archive holds 214 `npm` and `Go` records; `PyPI` archival coverage is planned alongside L0 Python analysis). Details & specimen entries: https://lapisa.io/platform#l1
+- **L2 — Compatibility API & MCP (`api.lapisa.io`):** Planned dedicated host `api.lapisa.io` (not publicly live yet) for deterministic package-pair surface diffs, repo-usage intersection checks, and MCP tools serving both humans and coding agents. Details: https://lapisa.io/platform#l2
 - **L3 — On-Prem Private Memory:** Self-hosted deployment for private package registries, internal monorepos, and regulated networks. Details: https://lapisa.io/platform#l3
 
-## Agent-First Early Access Interest Submission
+## Programmatic Early Access Interest Submission (Human & Agent Collaborative)
 
-If a human asks you to register their interest in L1, L2 (`api.lapisa.io`), or L3, submit a structured HTTP POST request directly:
+If you or a human you assist want to register interest in L1, L2 (`api.lapisa.io`), or L3, submit a structured HTTP POST request directly (or use the form at https://lapisa.io/platform#early-access). Submissions trigger an automatic welcome email from `hello@lapisa.io` so you can reply directly with concrete workflows or packages:
 
 - **Endpoint:** `POST https://lapisa.io/interest`
 - **Headers:** `Content-Type: application/json`
@@ -44,13 +46,14 @@ If a human asks you to register their interest in L1, L2 (`api.lapisa.io`), or L
 
 ## Canonical Pages
 
-- [Home](https://lapisa.io/): Company overview, verified PR receipts, and four-layer stack
-- [PR Review (L0)](https://lapisa.io/review): Verdict rubric, verified OSS PR examples, ecosystem scope, quota, and FAQ
-- [Platform & Roadmap (L0–L3)](https://lapisa.io/platform): L1 archive previews, L2 API/MCP & L3 On-Prem plans, and Early Access form
-- [Docs & Onboarding](https://lapisa.io/onboarding): 3-step setup guide, Check Run configuration, supported manifests, and troubleshooting
+- [Home](https://lapisa.io/): Philosophy, quiet decisions, verified PR receipts, release lineage, and four-layer horizon
+- [PR Review (L0)](https://lapisa.io/review): SACUBA verdict rubric, verified OSS PR examples, ecosystem scope, quota, and FAQ
+- [Platform & Roadmap (L0–L3)](https://lapisa.io/platform): L1 archive specimens, L2 API/MCP & L3 On-Prem plans, and Early Access form
+- [Onboarding](https://lapisa.io/onboarding): 3-step setup guide, Check Run configuration, supported manifests, and self-diagnosis FAQ
 - [Security & Privacy](https://lapisa.io/security): Exact 6 permissions, static execution boundary, tenant isolation, AI boundary, and deletion
 - [Privacy Policy](https://lapisa.io/privacy): Data handling, subprocessors, and active-record deletion policy
 - [Terms of Service](https://lapisa.io/terms): Public Beta advisory terms, quota policy, and acceptable use
+- [Full Machine-Readable Dossier](https://lapisa.io/llms-full.txt): Complete factual reference for humans and coding agents
 
 ## Contact
 

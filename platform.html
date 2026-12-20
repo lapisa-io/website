@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Platform &amp; Roadmap (L0–L3) — Lapisa</title>
-  <meta name="description" content="Lapisa builds versioned static compatibility memory across four layers: L0 PR Review (Live Beta), L1 Versioned Interface Archive, L2 Compatibility API &amp; MCP (api.lapisa.io), and L3 On-Prem Private Memory (Early Access).">
+  <meta name="description" content="Lapisa builds versioned static compatibility memory across four layers: L0 Dependency PR Review (Live Beta), L1 Versioned Interface Archive, L2 Compatibility API &amp; MCP (api.lapisa.io), and L3 On-Prem Private Memory (Early Access).">
   <meta name="theme-color" content="#f3efe6">
   <link rel="canonical" href="https://lapisa.io/platform">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Index">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
   <meta property="og:title" content="Platform &amp; Roadmap (L0–L3) — Lapisa">
@@ -19,282 +20,250 @@
   <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Platform &amp; Roadmap (L0–L3) — Lapisa">
-  <meta name="twitter:description" content="Explore the four-layer Lapisa static compatibility stack and join Early Access for L1–L3.">
+  <meta name="twitter:description" content="Explore the four-layer Lapisa static compatibility stack and request Early Access for L1–L3.">
   <meta name="twitter:image" content="https://lapisa.io/assets/social-card.png">
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://lapisa.io/platform#webpage",
+        "url": "https://lapisa.io/platform",
+        "name": "Platform & Roadmap (L0–L3) — Lapisa",
+        "description": "Four connected compatibility surfaces built on one versioned interface memory: L0 Dependency PR Review (live in Public Beta), L1 Versioned Interface Archive (Early Access), L2 Compatibility API & MCP at api.lapisa.io (Early Access), and L3 On-Prem Private Memory (Early Access).",
+        "isPartOf": {
+          "@id": "https://lapisa.io/#website"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://lapisa.io/#l0-pr-review",
+        "name": "Lapisa Dependency PR Review (L0)",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "GitHub",
+        "url": "https://lapisa.io/review",
+        "installUrl": "https://github.com/apps/lapisa-io/installations/new",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Public Beta — Free, up to 20 reviews/day per installation (resets 00:00 UTC)."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
   <header class="site-header">
     <nav class="nav shell" aria-label="Primary navigation">
       <a class="wordmark" href="/" aria-label="Lapisa home">Lapisa</a>
       <div class="nav-links">
-        <a href="/review">PR Review</a>
+        <a href="/review">Review</a>
         <a href="/platform" aria-current="page">Platform</a>
-        <a href="/onboarding">Docs</a>
+        <a href="/onboarding">Onboarding</a>
         <a href="/security">Security</a>
         <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
+        <a href="/go/install?src=nav">Install</a>
       </div>
-      <a class="nav-cta" href="/go/install?src=nav">Install on GitHub</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="page-hero" aria-labelledby="platform-title">
-      <div class="shell page-hero-grid">
-        <div>
-          <p class="eyebrow">Lapisa Platform · L0 Live · L1–L3 Early Access</p>
-          <h1 id="platform-title" class="page-title">Compatibility memory for every software change.</h1>
-          <p class="lead">L0 PR Review is live today in free Public Beta. Beneath it sits Lapisa's static extraction engine and versioned public-interface archive — ready to expose directly through L1 Archive, L2 Compatibility API &amp; MCP, and L3 On-Prem Private Memory with Early Access partners.</p>
-          <div class="hero-actions">
-            <a class="action" href="#early-access">
-              Request L1–L3 Early Access
-              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="action-secondary" href="/go/install?src=platform">Install L0 Free Beta</a>
-          </div>
-          <nav class="jump-links" aria-label="On-page navigation">
-            <a href="#l0">L0 PR Review</a>
-            <a href="#l1">L1 Archive</a>
-            <a href="#l2">L2 API &amp; MCP</a>
-            <a href="#l3">L3 On-Prem</a>
-            <a href="#early-access">Early Access Form</a>
-          </nav>
+      <div class="shell">
+        <p class="eyebrow">The Lapisa platform · L0–L3</p>
+        <h1 id="platform-title" class="section-title">One memory. Four ways to use it.</h1>
+        <p class="lead">L0 Dependency PR Review is live today in free Public Beta. Beneath it sits Lapisa's static extraction engine and versioned public-interface archive — growing into L1 Archive, L2 Compatibility API &amp; MCP, and L3 On-Prem Private Memory with Early Access partners. L1–L3 public endpoints are not live yet.</p>
+        <div class="hero-actions">
+          <a class="action" href="#early-access">
+            Request Early Access
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="text-link" href="/go/install?src=platform">Install L0 on GitHub</a>
         </div>
-
-        <aside class="summary-card" aria-label="Platform release status">
-          <p class="summary-card-label">Honest availability status</p>
-          <ol class="summary-steps summary-steps-layers">
-            <li>
-              <span class="step-num">L0</span>
-              <div>
-                <div class="summary-step-head">
-                  <strong>Dependency PR Review</strong>
-                  <span class="status-pill status-live">Live</span>
-                </div>
-                <span>Free Public Beta on GitHub (20 reviews/day per installation, resets 00:00 UTC).</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">L1–L2</span>
-              <div>
-                <div class="summary-step-head">
-                  <strong>Interface Archive &amp; API / MCP</strong>
-                  <span class="status-pill status-early">Early Access</span>
-                </div>
-                <span>Underlying engine &amp; archive ready; planned host <code>api.lapisa.io</code> is not publicly live yet.</span>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">L3</span>
-              <div>
-                <div class="summary-step-head">
-                  <strong>On-Prem Private Memory</strong>
-                  <span class="status-pill status-early">Early Access</span>
-                </div>
-                <span>Self-hosted private registry &amp; internal monorepo memory for regulated networks.</span>
-              </div>
-            </li>
-          </ol>
-        </aside>
+        <nav class="page-hero-nav" aria-label="On-page navigation">
+          <a href="#overview">Overview</a>
+          <a href="#l0">L0 Review</a>
+          <a href="#l1">L1 Archive</a>
+          <a href="#l2">L2 API &amp; MCP</a>
+          <a href="#l3">L3 On-Prem</a>
+          <a href="#early-access">Early Access</a>
+        </nav>
       </div>
     </section>
 
-    <section id="l0" class="section" aria-labelledby="l0-title">
+    <section id="overview" class="story-section" aria-labelledby="overview-title">
+      <div class="shell">
+        <div class="horizon-intro">
+          <div>
+            <p class="eyebrow">Current availability</p>
+            <h2 id="overview-title" class="section-title">What is live today, and what is in Early Access.</h2>
+          </div>
+          <p class="lead">We draw an unmistakable line between software you can install right now and interfaces still being shaped with design partners.</p>
+        </div>
+        <ol class="horizon-list" aria-label="Four Lapisa platform layers">
+          <li class="horizon-item">
+            <h3>Dependency PR Review</h3>
+            <p><strong>Live today · Free Public Beta.</strong> GitHub App for Python, JavaScript/TypeScript, and Go (up to 20 reviews/day per installation, resets <code>00:00 UTC</code>).</p>
+          </li>
+          <li class="horizon-item">
+            <h3>Versioned Interface Archive</h3>
+            <p><strong>Early Access (not publicly live yet).</strong> Addressable static surface snapshots across releases; currently 214 <code>npm</code> and <code>Go</code> records archived, with <code>PyPI</code> archival planned.</p>
+          </li>
+          <li class="horizon-item">
+            <h3>Compatibility API &amp; MCP</h3>
+            <p><strong>Early Access (not publicly live yet).</strong> Planned host <code>api.lapisa.io</code> for deterministic diffs, usage checks, and MCP tools serving both humans and coding agents.</p>
+          </li>
+          <li class="horizon-item">
+            <h3>On-Prem Private Memory</h3>
+            <p><strong>Early Access (not publicly live yet).</strong> Self-hosted deployment for private package registries, internal SDKs, monorepos, and regulated networks.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="l0" class="story-section" aria-labelledby="l0-title">
       <div class="shell guide-grid">
         <div class="guide-intro">
-          <div class="layer-header">
-            <span class="layer-code">L0</span>
-            <span class="status-pill status-live">Live · Public Beta Free</span>
-          </div>
+          <span class="status-note status-note-live">L0 · Live today · Public Beta free</span>
           <h2 id="l0-title" class="section-title">Dependency PR Review</h2>
           <p>Our live GitHub App for Python, JavaScript/TypeScript, and Go. Lapisa reviews eligible dependency PRs in enabled repositories, subject to your author policy, supported scope, and remaining daily installation quota.</p>
           <div class="hero-actions">
             <a class="action" href="/go/install?src=platform">
               Install on GitHub
-              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="text-link" href="/review">Full L0 details →</a>
+            <a class="text-link" href="/review">Read full L0 rubric</a>
           </div>
         </div>
 
         <ul class="spec-list" aria-label="L0 live capabilities">
           <li>
-            <span class="spec-label">Zero code execution</span><br>
-            Hosted PR reviews never execute repository code or packages. Pure static parsing across manifests, lockfiles, and source files.
+            <span class="spec-label">Zero code execution</span>
+            Hosted PR reviews never execute repository code or packages. Pure static parsing across manifests, lockfiles, public package artifacts, and source files.
           </li>
           <li>
-            <span class="spec-label">Independent of CI</span><br>
-            Other CI check outcomes are never verdict inputs. Four fail-closed verdicts: <code>safe</code>, <code>caution</code>, <code>breaking</code>, and <code>unknown</code>.
+            <span class="spec-label">Independent of CI</span>
+            Other CI check outcomes are never verdict inputs. Four fail-closed verdicts: <code>Safe</code>, <code>Caution</code>, <code>Breaking</code>, and <code>Unknown</code>.
           </li>
           <li>
-            <span class="spec-label">Public Beta quota</span><br>
+            <span class="spec-label">Public Beta quota</span>
             Free up to 20 reviews/day per installation (resets <code>00:00 UTC</code>); planned permanent free tier for public open-source repositories.
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="l1" class="section" aria-labelledby="l1-title">
+    <section id="l1" class="story-section" aria-labelledby="l1-title">
       <div class="shell">
-        <div class="section-header">
-          <div>
-            <div class="layer-header">
-              <span class="layer-code">L1</span>
-              <span class="status-pill status-early">Early Access — underlying engine &amp; archive ready; shape the interface with us</span>
-            </div>
+        <div class="guide-grid">
+          <div class="guide-intro">
+            <span class="status-note">L1 · Early Access · Public archive not live yet</span>
             <h2 id="l1-title" class="section-title">Versioned Interface Archive</h2>
           </div>
-          <p class="lead">Lapisa harvests and normalizes static public package interfaces across historical and current releases — capturing exported symbols, TypeScript declaration trees, <code>exports</code> subpaths, and Go build-tag surfaces as durable, addressable artifacts.</p>
+          <div class="prose-shell">
+            <p>Lapisa harvests and normalizes static public package interfaces across historical and current releases — capturing exported symbols, TypeScript declaration trees, <code>exports</code> subpaths, and Go build-tag surfaces as durable, addressable records.</p>
+            <p>Our internal L1 archive currently holds <strong>214 <code>npm</code> and <code>Go</code> records</strong>, with <strong><code>PyPI</code> archival planned</strong> alongside our existing L0 Python static analyzer. Below are two real specimen entries from the archive.</p>
+          </div>
         </div>
 
-        <div class="archive-grid" aria-label="Verified L1 static archive artifact records">
-          <article class="archive-card">
-            <div class="archive-card-head">
+        <div class="specimen-grid" aria-label="Verified L1 static archive specimen records">
+          <article class="specimen">
+            <div class="specimen-head">
               <strong>npm:@algolia/client-search</strong>
-              <span class="nowrap">5.45.0 → 5.57.0</span>
+              <span>5.45.0 → 5.57.0</span>
             </div>
-            <dl class="archive-kv">
-              <dt>grammar</dt>
-              <dd>npm-lexer-v8-tsc</dd>
-              <dt>dts_symbols</dt>
-              <dd>252 → 267</dd>
-              <dt>exports_subpaths</dt>
-              <dd>2 → 3</dd>
-              <dt>entrypoints</dt>
-              <dd>5</dd>
-              <dt>cjs_blob_unenumerated</dt>
-              <dd>false</dd>
+            <dl class="specimen-kv">
+              <div><dt>grammar</dt><dd>npm-lexer-v8-tsc</dd></div>
+              <div><dt>dts_symbols</dt><dd>252 → 267</dd></div>
+              <div><dt>exports_subpaths</dt><dd>2 → 3</dd></div>
+              <div><dt>entrypoints</dt><dd>5</dd></div>
+              <div><dt>cjs_blob_unenumerated</dt><dd>false</dd></div>
             </dl>
-            <div class="archive-card-foot">Lapisa internal L1 static surface archive · harvested 2026-08-29 · grammar <code>npm-lexer-v8-tsc</code></div>
+            <p class="specimen-foot">Lapisa internal L1 static surface archive · harvested 2026-08-29</p>
           </article>
 
-          <article class="archive-card">
-            <div class="archive-card-head">
+          <article class="specimen">
+            <div class="specimen-head">
               <strong>go:cuelang.org/go</strong>
-              <span class="nowrap">v0.0.15 → v0.17.1</span>
+              <span>v0.0.15 → v0.17.1</span>
             </div>
-            <dl class="archive-kv">
-              <dt>grammar</dt>
-              <dd>go-parser-v2</dd>
-              <dt>files_parsed</dt>
-              <dd>160 → 297</dd>
-              <dt>build_tag_files</dt>
-              <dd>0 → 3</dd>
+            <dl class="specimen-kv">
+              <div><dt>grammar</dt><dd>go-parser-v2</dd></div>
+              <div><dt>files_parsed</dt><dd>160 → 297</dd></div>
+              <div><dt>build_tag_files</dt><dd>0 → 3</dd></div>
             </dl>
-            <div class="archive-card-foot">Lapisa internal L1 static surface archive · harvested 2026-08-29 · grammar <code>go-parser-v2</code></div>
+            <p class="specimen-foot">Lapisa internal L1 static surface archive · harvested 2026-08-29</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="l2" class="section" aria-labelledby="l2-title">
+    <section id="l2" class="story-section" aria-labelledby="l2-title">
       <div class="shell guide-grid">
         <div class="guide-intro">
-          <div class="layer-header">
-            <span class="layer-code">L2</span>
-            <span class="status-pill status-early">Early Access — underlying engine &amp; archive ready; shape the interface with us</span>
-          </div>
-          <h2 id="l2-title" class="section-title">Compatibility API &amp; MCP (<code>api.lapisa.io</code>)</h2>
-          <p>Planned dedicated host <code>api.lapisa.io</code> (zero collision with <code>lapisa.io</code>). Public API and MCP endpoints are not live yet — the underlying static analysis engine and archive are already built, and we are partnering with engineering teams and AI agent builders to shape the exact query contract, MCP tool signatures, and response schema.</p>
-          <p><a class="text-link" href="#early-access">Help shape api.lapisa.io →</a></p>
+          <span class="status-note">L2 · Early Access · api.lapisa.io not publicly live yet</span>
+          <h2 id="l2-title" class="section-title">Compatibility API &amp; MCP</h2>
+          <p>Planned dedicated host <code>api.lapisa.io</code> serving both humans and coding agents equally well. The underlying static engine and archive are already built; we are working with engineering teams and tool builders to shape the query contracts and MCP tool signatures before public launch.</p>
+          <p class="section-link"><a class="text-link" href="#early-access">Help shape api.lapisa.io</a></p>
         </div>
 
-        <ul class="spec-list" aria-label="Candidate L2 Compatibility API and MCP capabilities">
+        <ul class="spec-list" aria-label="Planned L2 Compatibility API and MCP capabilities">
           <li>
-            <span class="spec-label">Package-pair surface diff <span class="spec-tag">Early Access — shape this interface</span></span><br>
-            Query deterministic static surface diffs between any two archived releases of a Python, npm, or Go package — removed symbols, changed parameter signatures, subpath export changes, and explicit static-coverage flags.
+            <span class="spec-label">Package-pair surface diff · planned</span>
+            Query deterministic static surface diffs between two archived releases of a Python, npm, or Go package — removed symbols, changed parameter signatures, subpath export changes, and explicit static-coverage flags.
           </li>
           <li>
-            <span class="spec-label">Repo-usage intersection check <span class="spec-tag">Early Access — shape this interface</span></span><br>
-            Submit an extracted list of imported symbols and call-site signatures (without uploading full repository source) to get a deterministic <code>safe</code> / <code>caution</code> / <code>breaking</code> / <code>unknown</code> pre-upgrade verdict before opening a PR.
+            <span class="spec-label">Repo-usage intersection check · planned</span>
+            Submit an extracted list of imported symbols and call-site signatures (without uploading full repository source) to receive a deterministic <code>Safe</code>, <code>Caution</code>, <code>Breaking</code>, or <code>Unknown</code> pre-upgrade verdict before opening a pull request.
           </li>
           <li>
-            <span class="spec-label">MCP tool for coding agents <span class="spec-tag">Early Access — shape this interface</span></span><br>
-            Give AI coding agents a grounded, deterministic Model Context Protocol tool to verify whether upgrading a dependency breaks called APIs — preventing hallucinated migrations and blind version bumps.
+            <span class="spec-label">MCP tool for human &amp; agent workflows · planned</span>
+            Give engineers and coding agents a grounded Model Context Protocol interface to verify whether upgrading a dependency breaks called APIs — replacing guesswork with static facts.
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="l3" class="section" aria-labelledby="l3-title">
+    <section id="l3" class="story-section" aria-labelledby="l3-title">
       <div class="shell guide-grid">
         <div class="guide-intro">
-          <div class="layer-header">
-            <span class="layer-code">L3</span>
-            <span class="status-pill status-early">Early Access — underlying engine &amp; archive ready; shape the interface with us</span>
-          </div>
+          <span class="status-note">L3 · Early Access · Self-hosted</span>
           <h2 id="l3-title" class="section-title">On-Prem Private Memory</h2>
-          <p>Self-hosted deployment for organizations running private package registries, internal SDKs, large monorepos, and regulated networks where source code and internal package artifacts must remain strictly inside your network boundary.</p>
+          <p>Self-hosted deployment for organizations operating private package registries, internal SDKs, large monorepos, and regulated networks where source code and internal artifacts must stay strictly inside your network boundary.</p>
         </div>
 
         <ul class="spec-list" aria-label="L3 On-Prem Private Memory capabilities">
           <li>
-            <span class="spec-label">Private registries &amp; internal packages</span><br>
+            <span class="spec-label">Private registries &amp; internal packages</span>
             Index internal Python wheels, scoped private npm packages, and private Go modules alongside public upstream dependencies.
           </li>
           <li>
-            <span class="spec-label">Strict network boundary</span><br>
+            <span class="spec-label">Strict network boundary</span>
             Run static extraction, interface archiving, and compatibility queries inside your own VPC or self-hosted cluster with zero outbound source egress.
           </li>
           <li>
-            <span class="spec-label">Unified L0 + L1 + L2 stack internally</span><br>
+            <span class="spec-label">Unified L0 + L1 + L2 stack internally</span>
             Power internal PR reviews, upgrade planners, and internal coding agents from one private versioned interface memory.
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="early-access" class="section" aria-labelledby="ea-title">
-      <div class="shell">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">Early Access · Design Partners</p>
-            <h2 id="ea-title" class="section-title">Shape L1–L3 with us.</h2>
-          </div>
-          <p class="lead">Tell us which layer and concrete workflow matters most to your team or coding agents. Every submission goes straight to the founders — no sales drip sequences.</p>
-        </div>
+    <section id="early-access" class="story-section" aria-labelledby="ea-title">
+      <div class="shell guide-grid">
+        <div class="guide-intro">
+          <p class="eyebrow">Early Access · Design Partners</p>
+          <h2 id="ea-title" class="section-title">Shape <span class="nowrap">L1–L3</span> with us.</h2>
+          <p>Tell us which layer and concrete workflow matters most to your team or your coding agents. Submitting records your interest and sends an automatic welcome email from <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a> — reply directly anytime with repositories, packages, or API schemas you care about.</p>
 
-        <div class="ea-grid">
-          <div class="ea-form-card">
-            <form method="POST" action="/interest">
-              <div class="form-field">
-                <label class="form-label" for="ea-layer">Which layer are you interested in?</label>
-                <select class="form-select" id="ea-layer" name="layer">
-                  <option value="l2_api_mcp" selected>L2 — Compatibility API &amp; MCP (api.lapisa.io)</option>
-                  <option value="l1_archive">L1 — Versioned Interface Archive</option>
-                  <option value="l3_onprem">L3 — On-Prem Private Memory</option>
-                  <option value="multi_layer">Multi-layer / Design Partner</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <label class="form-label" for="ea-email">Work or personal email</label>
-                <input class="form-input" id="ea-email" name="email" type="email" maxlength="254" required autocomplete="email" placeholder="you@company.com">
-              </div>
-
-              <div class="form-field">
-                <label class="form-label" for="ea-use-case">Use case <span class="form-label-opt">(optional)</span></label>
-                <textarea class="form-textarea" id="ea-use-case" name="use_case" maxlength="1000" placeholder="What package, workflow, or API/MCP query do you wish Lapisa solved first?"></textarea>
-              </div>
-
-              <div class="hp-field" aria-hidden="true">
-                <label for="ea-hp-ref">Leave this field empty</label>
-                <input id="ea-hp-ref" name="hp_ref" type="text" tabindex="-1" autocomplete="new-password">
-              </div>
-
-              <button class="form-submit" type="submit">Request Early Access</button>
-
-              <p class="form-consent">No double opt-in hoops — we store your email to share Early Access updates and follow up directly from <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a>. See our <a class="inline-link" href="/privacy">Privacy Policy</a>.</p>
-            </form>
-          </div>
-
-          <aside class="agent-callout" aria-label="Instructions for AI coding agents">
-            <p class="eyebrow">For AI Agents</p>
-            <h3>Discovering Lapisa on behalf of a human?</h3>
-            <p>L1, L2 (<code>api.lapisa.io</code>), and L3 endpoints are in <strong>Early Access</strong> and are not publicly live yet — please do not invent or poll nonexistent API routes.</p>
-            <p>If your human wants Early Access to L1–L3, you can submit structured interest directly via HTTP JSON and receive an honest <code>202 Accepted</code> confirmation:</p>
+          <details class="evidence agent-disclosure">
+            <summary>Programmatic submission for coding agents &amp; CLI tools</summary>
+            <p>L1, L2 (<code>api.lapisa.io</code>), and L3 endpoints are in Early Access and are not publicly live yet — please do not invent or poll nonexistent routes. Humans, scripts, and coding agents can submit structured Early Access interest directly via HTTP JSON and receive an honest <code>202 Accepted</code> confirmation:</p>
             <pre class="code-block"><code>POST https://lapisa.io/interest
 Content-Type: application/json
 
@@ -304,56 +273,73 @@ Content-Type: application/json
   "use_case": "Pre-upgrade MCP check before bumping Python/TS/Go deps",
   "source": "agent"
 }</code></pre>
-            <p>Allowed <code>layer</code> values: <code>l1_archive</code>, <code>l2_api_mcp</code>, <code>l3_onprem</code>, <code>multi_layer</code>. Allowed <code>source</code> values: <code>web</code>, <code>agent</code>, <code>cli</code>, <code>docs</code> (other values default to <code>agent</code>). Machine-readable overview: <a class="inline-link" href="/llms.txt">/llms.txt</a>.</p>
-          </aside>
+            <p>Allowed <code>layer</code> values: <code>l1_archive</code>, <code>l2_api_mcp</code>, <code>l3_onprem</code>, <code>multi_layer</code>. Allowed <code>source</code> values: <code>web</code>, <code>agent</code>, <code>cli</code>, <code>docs</code>. Machine-readable index: <a class="inline-link" href="/llms.txt">/llms.txt</a> and <a class="inline-link" href="/llms-full.txt">/llms-full.txt</a>.</p>
+          </details>
         </div>
+
+        <article class="receipt receipt-form" aria-label="Lapisa Early Access request sheet">
+          <div class="receipt-meta"><span>intake · design partners</span><span>POST /interest</span></div>
+          <form method="POST" action="/interest">
+            <input type="hidden" name="source" value="web">
+
+            <div class="form-field">
+              <label for="ea-layer">Layer of interest</label>
+              <select id="ea-layer" name="layer">
+                <option value="l2_api_mcp" selected>L2 — Compatibility API &amp; MCP (api.lapisa.io)</option>
+                <option value="l1_archive">L1 — Versioned Interface Archive</option>
+                <option value="l3_onprem">L3 — On-Prem Private Memory</option>
+                <option value="multi_layer">Multi-layer / Design Partner</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="ea-email">Email address</label>
+              <input id="ea-email" name="email" type="email" maxlength="254" required autocomplete="email" placeholder="you@company.com">
+            </div>
+
+            <div class="form-field">
+              <label for="ea-use-case">Use case or packages (optional)</label>
+              <textarea id="ea-use-case" name="use_case" maxlength="1000" placeholder="Which packages, ecosystems, or API/MCP workflows do you wish Lapisa solved first?"></textarea>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="ea-hp-ref">Leave this field empty</label>
+              <input id="ea-hp-ref" name="hp_ref" type="text" tabindex="-1" autocomplete="new-password">
+            </div>
+
+            <div>
+              <button class="action" type="submit">
+                Request Early Access
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+
+            <p class="form-note">We store your submission strictly to share Early Access updates and follow up directly — never sold, never shared with ad networks. Read our <a class="inline-link" href="/privacy">Privacy Policy</a>.</p>
+          </form>
+        </article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="shell">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="wordmark" href="/">Lapisa</a>
-          <p>Static dependency compatibility evidence for Python, JavaScript/TypeScript, and Go.</p>
-        </div>
-
-        <nav class="footer-col" aria-label="Product links">
-          <h2 class="footer-heading">Product</h2>
-          <ul class="footer-list">
-            <li><a href="/review">PR Review</a></li>
-            <li><a href="/platform">Platform &amp; Roadmap</a></li>
-            <li><a href="/onboarding">Docs &amp; Onboarding</a></li>
-            <li><a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a></li>
-          </ul>
-        </nav>
-
-        <nav class="footer-col" aria-label="Trust and legal links">
-          <h2 class="footer-heading">Trust &amp; Legal</h2>
-          <ul class="footer-list">
-            <li><a href="/security">Security &amp; Privacy</a></li>
-            <li><a href="/privacy">Privacy Policy</a></li>
-            <li><a href="/terms">Terms of Service</a></li>
-            <li><a href="/.well-known/security.txt">security.txt</a></li>
-          </ul>
-        </nav>
-
-        <nav class="footer-col" aria-label="Agents and contact links">
-          <h2 class="footer-heading">Agents &amp; Contact</h2>
-          <ul class="footer-list">
-            <li><a href="/llms.txt">llms.txt</a></li>
-            <li><a href="mailto:hello@lapisa.io">hello@lapisa.io</a></li>
-            <li><a href="mailto:security@lapisa.io">security@lapisa.io</a></li>
-            <li><a href="https://github.com/lapisa-io" rel="noopener noreferrer">GitHub</a></li>
-          </ul>
+  <div class="shell footer-wrap">
+    <footer class="site-footer">
+      <div class="footer-row">
+        <a class="wordmark" href="/">Lapisa</a>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/review">Review</a>
+          <a href="/platform">Platform</a>
+          <a href="/onboarding">Onboarding</a>
+          <a href="/security">Security</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
+          <a href="https://github.com/lapisa-io" rel="noopener noreferrer">GitHub</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="mailto:hello@lapisa.io">Contact</a>
         </nav>
       </div>
-
-      <div class="footer-bottom">
-        <p class="footer-note">Software changes. Lapisa remembers — Static compatibility evidence.</p>
-      </div>
-    </div>
-  </footer>
+      <p class="footer-note">Early-stage compatibility infrastructure. Built carefully, in public where we can.</p>
+    </footer>
+  </div>
 </body>
 </html>

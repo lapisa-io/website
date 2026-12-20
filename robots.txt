@@ -1,3 +1,7 @@
+# Lapisa welcomes search engines, coding agents, and research crawlers.
+# Machine-readable index: https://lapisa.io/llms.txt
+# Full context dossier:   https://lapisa.io/llms-full.txt
+
 User-agent: *
 Allow: /
 Disallow: /thanks
