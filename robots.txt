@@ -6,5 +6,6 @@ User-agent: *
 Allow: /
 Disallow: /thanks
 Disallow: /go/
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 
 Sitemap: https://lapisa.io/sitemap.xml
