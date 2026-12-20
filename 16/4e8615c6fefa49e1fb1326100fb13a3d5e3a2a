@@ -1,0 +1,40 @@
+_headers
+  h_8bafa3c1715b8c 3,25-29
+docs.md
+  h_8bafa3c1715b8c 1-128
+functions/_middleware.js
+  h_8bafa3c1715b8c 1-147
+index.md
+  h_8bafa3c1715b8c 1-147
+llms.txt
+  h_8bafa3c1715b8c 6-23
+onboarding.md
+  h_8bafa3c1715b8c 1-39
+platform.md
+  h_8bafa3c1715b8c 1-125
+privacy.md
+  h_8bafa3c1715b8c 1-58
+review.md
+  h_8bafa3c1715b8c 1-147
+robots.txt
+  h_8bafa3c1715b8c 9
+scripts/build_md_mirrors.py
+  h_8bafa3c1715b8c 1-719
+security.md
+  h_8bafa3c1715b8c 1-96
+setup.md
+  h_8bafa3c1715b8c 1-78
+terms.md
+  h_8bafa3c1715b8c 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "164e8615c6fefa49e1fb1326100fb13a3d5e3a2a",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
