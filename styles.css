@@ -1700,6 +1700,14 @@ a {
   margin-top: var(--space-8);
 }
 
+.section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  align-items: center;
+  margin-top: var(--space-6);
+}
+
 .hero-copy .quiet-note {
   max-width: 34rem;
   margin: var(--space-6) 0 0;
@@ -1958,13 +1966,13 @@ a {
 
 .receipt-form {
   width: min(100%, 42rem);
-  border: 1px solid var(--hairline-subtle);
+  border: 1px solid var(--hairline-soft);
 }
 
 .receipt-form .receipt-meta {
   padding-bottom: var(--space-4);
   margin-bottom: var(--space-6);
-  border-bottom: 1px solid var(--hairline-subtle);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .receipt-form form {
@@ -1992,7 +2000,7 @@ a {
   width: 100%;
   min-height: 2.85rem;
   padding: var(--space-3) var(--space-3);
-  border: 1px solid var(--hairline-subtle);
+  border: 1px solid var(--hairline-soft);
   border-bottom: 1px solid var(--hairline);
   border-radius: 0;
   background: var(--canvas-light);

@@ -179,7 +179,7 @@ export async function onRequest(context) {
           status: "accepted",
           layer: "l2_api_mcp",
           message:
-            "Recorded for Lapisa Early Access; watch for a welcome note from hello@lapisa.io.",
+            "Recorded for Lapisa Early Access. We will send a short confirmation from hello@lapisa.io.",
         })
       : redirectThanks();
   }
@@ -252,8 +252,9 @@ export async function onRequest(context) {
         );
   }
 
+  let insertResult;
   try {
-    await env.INTEREST_DB.prepare(
+    insertResult = await env.INTEREST_DB.prepare(
       "INSERT OR IGNORE INTO interest_requests (layer, email_raw, email_normalized, use_case, notes, source) VALUES (?, ?, ?, ?, ?, ?)"
     )
       .bind(layer, emailRaw, emailNormalized, useCase, notes, source)
@@ -270,12 +271,38 @@ export async function onRequest(context) {
         );
   }
 
+  const inserted = Number(insertResult?.meta?.changes ?? 0) > 0;
+  if (inserted && env.MAILER && typeof env.MAILER.fetch === "function") {
+    const sendWelcome = async () => {
+      try {
+        await env.MAILER.fetch("https://mailer.internal/send-welcome", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: emailRaw,
+            layer,
+            use_case: useCase,
+            source,
+          }),
+        });
+      } catch {
+        // Keep intake response succeeding if the mail service has a transient error.
+      }
+    };
+
+    if (typeof context.waitUntil === "function") {
+      context.waitUntil(sendWelcome());
+    } else {
+      await sendWelcome();
+    }
+  }
+
   if (isJson) {
     return jsonResponse(202, {
       status: "accepted",
       layer,
       message:
-        "Recorded for Lapisa Early Access; watch for a welcome note from hello@lapisa.io.",
+        "Recorded for Lapisa Early Access. We will send a short confirmation from hello@lapisa.io.",
     });
   }
 

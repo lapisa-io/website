@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
   <meta property="og:title" content="Security &amp; Privacy — Lapisa">
-  <meta property="og:description" content="Exact GitHub App permissions, pure static analysis guarantees, private tenant isolation, infrastructure, and data deletion.">
+  <meta property="og:description" content="Exact GitHub App permissions, static analysis guarantees, private tenant isolation, infrastructure, and data deletion.">
   <meta property="og:url" content="https://lapisa.io/security">
   <meta property="og:image" content="https://lapisa.io/assets/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -45,7 +45,7 @@
       <div class="nav-links">
         <a href="/review">Review</a>
         <a href="/platform">Platform</a>
-        <a href="/onboarding">Onboarding</a>
+        <a href="/docs">Docs</a>
         <a href="/security" aria-current="page">Security</a>
         <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
         <a href="/go/install?src=nav">Install</a>
@@ -58,7 +58,7 @@
       <div class="shell">
         <p class="eyebrow">Security &amp; privacy · Updated December 20, 2026</p>
         <h1 id="security-title" class="section-title">What Lapisa accesses, and what it refuses to do.</h1>
-        <p class="lead">Six GitHub App permissions, three subscribed webhook events, pure static analysis with zero code execution, strict private tenant isolation, and transparent deletion timelines.</p>
+        <p class="lead">Six GitHub App permissions, three subscribed webhook events, purely static analysis with zero code execution, private tenant isolation, and clear deletion timelines.</p>
         <nav class="page-hero-nav" aria-label="On-page navigation">
           <a href="#permissions">Permissions</a>
           <a href="#static-analysis">Execution Boundary</a>
@@ -76,9 +76,9 @@
         <div class="guide-intro">
           <p class="eyebrow">01 · GitHub App scope</p>
           <h2 id="permissions-title" class="section-title">Six permissions and three webhook events.</h2>
-          <p>The table opposite matches the live <code>lapisa-io</code> GitHub App manifest 1:1.</p>
+          <p>The table here matches the live <code>lapisa-io</code> GitHub App manifest one-to-one.</p>
           <div class="scope-note">
-            <p><strong>Dashboard Sign-In (User-to-Server OAuth):</strong> Signing into <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> uses GitHub App user-to-server OAuth without broad classic scopes like <code>repo</code> or <code>admin:org</code>. Repository source access is limited strictly to the repositories you select; organization-level <code>members: read</code> is checked live to verify Dashboard admin roles.</p>
+            <p><strong>Dashboard Sign-In (User-to-Server OAuth):</strong> Signing into <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> uses GitHub App user-to-server OAuth without broad classic scopes like <code>repo</code> or <code>admin:org</code>. Repository source access is limited strictly to the repositories you select. Organization-level <code>members: read</code> is checked live to verify Dashboard admin roles.</p>
           </div>
         </div>
 
@@ -88,14 +88,14 @@
               <tr>
                 <th scope="col">Permission</th>
                 <th scope="col">Scope</th>
-                <th scope="col">Purpose &amp; honest boundary</th>
+                <th scope="col">Purpose &amp; boundary</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>contents: read</td>
                 <td>Repository</td>
-                <td>Read dependency manifests, lockfiles, and source files statically to identify used package symbols. Read-only source access strictly on repositories you select.</td>
+                <td>Read dependency manifests, lockfiles, and source files statically to find used package symbols. Read-only source access strictly on repositories you select.</td>
               </tr>
               <tr>
                 <td>checks: write</td>
@@ -110,7 +110,7 @@
               <tr>
                 <td>issues: write</td>
                 <td>Repository</td>
-                <td>Requested alongside <code>pull_requests: write</code> for PR conversation comments and responding to <code>@lapisa-io review</code>. Technically permits modifying issues; Lapisa only comments on pull requests.</td>
+                <td>Requested alongside <code>pull_requests: write</code> for PR conversation comments and responding to <code>@lapisa-io review</code>. GitHub's scope technically permits editing issues; Lapisa only comments on pull requests.</td>
               </tr>
               <tr>
                 <td>members: read</td>
@@ -120,7 +120,7 @@
               <tr>
                 <td>metadata: read</td>
                 <td>Repository</td>
-                <td>Mandatory baseline permission required by GitHub for all GitHub Apps.</td>
+                <td>Baseline permission required by GitHub for all GitHub Apps.</td>
               </tr>
             </tbody>
           </table>
@@ -129,15 +129,15 @@
           <ul class="hairline-list" aria-label="Subscribed webhook events">
             <li>
               <span class="hairline-key">pull_request</span>
-              <span class="hairline-val">Discover eligible dependency pull requests when opened or synchronized.</span>
+              <span class="hairline-val">Detect eligible dependency pull requests when opened or updated.</span>
             </li>
             <li>
               <span class="hairline-key">issue_comment</span>
-              <span class="hairline-val">Respond to <code>@lapisa-io review</code> on-demand review commands on open dependency PRs.</span>
+              <span class="hairline-val">Respond to <code>@lapisa-io review</code> commands on open dependency PRs.</span>
             </li>
             <li>
               <span class="hairline-key">repository</span>
-              <span class="hairline-val">Track repository lifecycle updates (renames, archiving, deletions); selected-repository list changes arrive via GitHub's automatic <code>installation_repositories</code> event.</span>
+              <span class="hairline-val">Track repository renames, archiving, and deletions. Selected-repository list changes arrive through GitHub's automatic <code>installation_repositories</code> event.</span>
             </li>
           </ul>
         </div>
@@ -149,7 +149,7 @@
         <div class="guide-intro">
           <p class="eyebrow">02 · Execution boundary</p>
           <h2 id="static-title" class="section-title">Zero code execution. Independent of CI.</h2>
-          <p>Hosted PR reviews inspect package surfaces and repository source files without running a single line of untrusted code.</p>
+          <p>Hosted PR reviews inspect package surfaces and repository files without running a single line of repository or package code.</p>
         </div>
 
         <ul class="spec-list" aria-label="Static analysis guarantees">
@@ -159,7 +159,7 @@
           </li>
           <li>
             <span class="spec-label">Zero command or installer execution</span>
-            Lapisa never executes <code>pip install</code>, <code>npm install</code>, <code>go build</code>, test suites, build plugins, or arbitrary repository scripts.
+            Lapisa never runs <code>pip install</code>, <code>npm install</code>, <code>go build</code>, test suites, build plugins, or repository scripts.
           </li>
           <li>
             <span class="spec-label">Never reads CI outcomes</span>
@@ -174,25 +174,25 @@
         <div class="guide-intro">
           <p class="eyebrow">03 · Tenant &amp; AI boundary</p>
           <h2 id="isolation-title" class="section-title">Private repository isolation &amp; AI boundaries.</h2>
-          <p>Shared public registry knowledge stays strictly separated from private tenant usage facts, and every auxiliary language-model boundary is documented plainly.</p>
+          <p>Shared public package data stays separated from private tenant usage facts, and every auxiliary model boundary is stated plainly below.</p>
         </div>
 
         <ul class="spec-list" aria-label="Isolation and AI model policies">
           <li>
             <span class="spec-label">Shared public package cache</span>
-            Public package release surfaces from PyPI, npm, and Go modules are cached globally to avoid redundant extraction.
+            Public package release surfaces from PyPI, npm, and Go modules are cached globally so Lapisa does not re-parse the same public release repeatedly.
           </li>
           <li>
             <span class="spec-label">Strict private tenant isolation</span>
-            Private repository usage facts are isolated per installation/tenant and are never written to shared public layers.
+            Private repository usage facts stay isolated per installation/tenant and are never written to shared public layers.
           </li>
           <li>
             <span class="spec-label">Deterministic core + Vertex AI (primary)</span>
-            Core API-diff and call-site intersection are deterministic static analysis. Primary auxiliary calls run on <strong>Google Cloud Vertex AI</strong> (enterprise data governance; zero model training on customer data) and receive public package release notes, package API-diff findings, and matched repository symbol/call-site context (file path, line, and short surrounding call context when evaluating affected usage — never a full source mirror; avoid hardcoding secrets directly on source call lines).
+            Core API-diff and call-site intersection are deterministic static analysis. Primary auxiliary calls run on <strong>Google Cloud Vertex AI</strong> (enterprise data governance, zero model training on customer data) and receive public package release notes, package API-diff findings, and matched repository symbol/call-site context (file path, line, and short surrounding call context when evaluating affected usage; never a full source mirror; avoid hardcoding secrets directly on source call lines).
           </li>
           <li>
             <span class="spec-label">OpenRouter (shadow evaluation only)</span>
-            Auxiliary shadow evaluation routes run on <strong>OpenRouter</strong> with zero verdict authority on eligible hosted PR reviews (including private repositories when shadow evaluation is active), configured with <code>provider.data_collection: "deny"</code> (note that <code>data_collection: "deny"</code> is a provider routing policy, not a separate audited ZDR contract). Payloads are bounded (&le; 8,000 chars) and contain only package/version metadata, verdict stage and dependency scope, exposure label, finding <code>(kind, detector)</code> counts, touched third-party package symbol names (which can indirectly reflect which public package symbols a repository uses), verdict basis/notes, applied rules, and named gaps — strictly excluding repository names/slugs, repository source files, raw PR bodies, changelog prose, and redacted secrets/tokens. <strong>Lapisa never trains models on your private repository code or usage data.</strong>
+            Auxiliary shadow evaluation routes run on <strong>OpenRouter</strong> with zero verdict authority on eligible hosted PR reviews (including private repositories when shadow evaluation is active), configured with <code>provider.data_collection: "deny"</code> (note that <code>data_collection: "deny"</code> is a provider routing policy, not a separate audited ZDR contract). Payloads are bounded (&le; 8,000 chars) and contain only package/version metadata, verdict stage and dependency scope, exposure label, finding <code>(kind, detector)</code> counts, touched third-party package symbol names (which can indirectly reflect which public package symbols a repository uses), verdict basis/notes, applied rules, and named gaps. They strictly exclude repository names/slugs, repository source files, raw PR bodies, changelog prose, and redacted secrets/tokens. <strong>Lapisa never trains models on your private repository code or usage data.</strong>
           </li>
         </ul>
       </div>
@@ -203,7 +203,7 @@
         <div class="guide-intro">
           <p class="eyebrow">04 · Storage &amp; infrastructure</p>
           <h2 id="infra-title" class="section-title">Ephemeral source handling, minimal durable state.</h2>
-          <p>Lapisa persists only the operational records needed to run reviews, enforce quotas, display Dashboard activity, and audit verdict accuracy.</p>
+          <p>Lapisa stores only the operational records needed to run reviews, enforce quotas, show Dashboard activity, and audit verdict accuracy.</p>
         </div>
 
         <ul class="spec-list" aria-label="Storage and infrastructure details">
@@ -213,11 +213,11 @@
           </li>
           <li>
             <span class="spec-label">Database &amp; encrypted backups</span>
-            PostgreSQL 16 stores installation and repository settings, verdict summaries, activity and audit logs, daily quota counters, and encrypted Dashboard sessions, protected by automated encrypted 3-2-1 backups.
+            PostgreSQL 16 stores installation and repository settings, verdict summaries, activity and audit logs, daily quota counters, and encrypted Dashboard sessions, backed up automatically with encrypted 3-2-1 backups.
           </li>
           <li>
             <span class="spec-label">Ephemeral source processing</span>
-            Source files fetched for static analysis are processed ephemerally in-memory or temporary workspaces per review rather than mirrored as a permanent source archive.
+            Source files fetched for static analysis are processed ephemerally in memory or temporary workspaces per review rather than kept as a permanent source archive.
           </li>
         </ul>
       </div>
@@ -228,21 +228,21 @@
         <div class="guide-intro">
           <p class="eyebrow">05 · Control &amp; deletion</p>
           <h2 id="removal-title" class="section-title">Pausing, revoking, and deleting records.</h2>
-          <p>Leave cleanly at any moment — without friction or orphaned access.</p>
+          <p>Stop reviews or remove access anytime.</p>
         </div>
 
         <ul class="spec-list" aria-label="Removal and deletion options">
           <li>
             <span class="spec-label">Pause without revoking</span>
-            Toggle any repository or installation off in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> to stop reviews immediately.
+            Toggle any repository or installation off in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> to stop reviews right away.
           </li>
           <li>
             <span class="spec-label">Revoke GitHub access</span>
-            Removing a repository revokes source access for that repository immediately; uninstall the App on GitHub to revoke all remaining installation access.
+            Removing a repository revokes source access for that repository immediately. Uninstall the App on GitHub to revoke all remaining installation access.
           </li>
           <li>
             <span class="spec-label">Data deletion timeline</span>
-            Email <a class="inline-link" href="mailto:hello@lapisa.io?subject=Lapisa%20tenant%20data%20deletion%20request">hello@lapisa.io</a> from an installation admin address to request tenant deletion. Active operational records and Early Access entries are deleted within <strong>7 days</strong>; encrypted PostgreSQL disaster-recovery backups age out automatically on their rolling <strong>30-day</strong> retention cycle.
+            Email <a class="inline-link" href="mailto:hello@lapisa.io?subject=Lapisa%20tenant%20data%20deletion%20request">hello@lapisa.io</a> from an installation admin address to request tenant deletion. Active operational records and Early Access entries are deleted within <strong>7 days</strong>. Encrypted PostgreSQL disaster-recovery backups age out automatically on their rolling <strong>30-day</strong> retention cycle.
           </li>
         </ul>
       </div>
@@ -257,7 +257,7 @@
 
         <div class="prose-shell">
           <p>A GitHub Action mode that extracts symbol usage inside your own runner and uploads only a reviewable usage manifest via GitHub OIDC is in development and not yet generally available.</p>
-          <p>If your policy prohibits hosted source read access today, do not install the hosted App; write to <a class="inline-link" href="mailto:hello@lapisa.io?subject=Lapisa%20zero-source-egress%20updates">hello@lapisa.io</a> for early access updates, or register for <a class="inline-link" href="/platform#l3">L3 On-Prem Private Memory</a>.</p>
+          <p>If your policy prohibits hosted source read access today, do not install the hosted App. Write to <a class="inline-link" href="mailto:hello@lapisa.io?subject=Lapisa%20zero-source-egress%20updates">hello@lapisa.io</a> for updates, or register for <a class="inline-link" href="/platform#l3">L3 On-Prem Private Memory</a>.</p>
         </div>
       </div>
     </section>
@@ -280,7 +280,7 @@
           </li>
           <li>
             <span class="spec-label">Public Beta notice</span>
-            Lapisa is offered in Public Beta (free up to 20 reviews/day per installation, resets <code>00:00 UTC</code>) as a static review aid on an as-is basis. Lapisa does not claim third-party compliance certifications (such as SOC 2 or ISO 27001) during Beta; maintainers remain responsible for final merge decisions and test verification.
+            Lapisa is free during Public Beta (up to 20 dependency-PR reviews/day per installation, resets <code>00:00 UTC</code>; need higher limits? just ask) as a static review aid on an as-is basis. Planned free for open-source projects. Lapisa does not claim third-party compliance certifications (such as SOC 2 or ISO 27001) during Beta; maintainers remain responsible for final merge decisions and test verification.
           </li>
         </ul>
       </div>
@@ -294,7 +294,8 @@
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="/review">Review</a>
           <a href="/platform">Platform</a>
-          <a href="/onboarding">Onboarding</a>
+          <a href="/onboarding">Quickstart</a>
+          <a href="/docs">Docs</a>
           <a href="/security">Security</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>

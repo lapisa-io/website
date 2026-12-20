@@ -3,96 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Onboarding — Lapisa</title>
-  <meta name="description" content="Set up Lapisa in three steps: install the GitHub App on selected repositories, configure comments and Check Runs in app.lapisa.io, and trigger your first static dependency verdict.">
+  <title>Quickstart — Lapisa</title>
+  <meta name="description" content="Install the Lapisa GitHub App on selected repositories and get your first static dependency verdict in seconds across Python, JavaScript/TypeScript, and Go.">
   <meta name="theme-color" content="#f3efe6">
   <link rel="canonical" href="https://lapisa.io/onboarding">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Index">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
-  <meta property="og:title" content="Onboarding — Lapisa">
-  <meta property="og:description" content="Three-step setup guide and reference for Lapisa static dependency PR reviews across Python, JavaScript/TypeScript, and Go.">
+  <meta property="og:title" content="Quickstart — Lapisa">
+  <meta property="og:description" content="Install the GitHub App on selected repositories, get your first static dependency verdict in seconds.">
   <meta property="og:url" content="https://lapisa.io/onboarding">
   <meta property="og:image" content="https://lapisa.io/assets/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Onboarding — Lapisa">
-  <meta name="twitter:description" content="Set up Lapisa in three steps on selected repositories for Python, JavaScript/TypeScript, and Go.">
+  <meta name="twitter:title" content="Quickstart — Lapisa">
+  <meta name="twitter:description" content="Up and running in 30 seconds across Python, JavaScript/TypeScript, and Go.">
   <meta name="twitter:image" content="https://lapisa.io/assets/social-card.png">
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "HowTo",
+    "@id": "https://lapisa.io/onboarding#howto",
+    "name": "Lapisa 30-second GitHub App quickstart",
+    "description": "Install the GitHub App on selected repositories, get your first static dependency verdict in seconds.",
+    "step": [
       {
-        "@type": "HowTo",
-        "@id": "https://lapisa.io/onboarding#howto",
-        "name": "Set up Lapisa Dependency PR Review on GitHub",
-        "description": "Install the Lapisa GitHub App on selected repositories, configure Check Run and comment policies in app.lapisa.io, and trigger your first static dependency verdict.",
-        "step": [
-          {
-            "@type": "HowToStep",
-            "position": 1,
-            "name": "Install the GitHub App on 1–3 selected repositories",
-            "url": "https://lapisa.io/onboarding#permissions",
-            "text": "Install Lapisa.io on GitHub and choose Only select repositories to start with 1–3 active Python, JavaScript/TypeScript, or Go repositories."
-          },
-          {
-            "@type": "HowToStep",
-            "position": 2,
-            "name": "Configure policies in app.lapisa.io",
-            "url": "https://lapisa.io/onboarding#check-runs",
-            "text": "Sign into app.lapisa.io with GitHub App user-to-server OAuth, enable repositories, choose advisory or strict Check Run mode, pick comment policy (all, non_safe_only, or check_only), and configure monitored PR authors or custom bots."
-          },
-          {
-            "@type": "HowToStep",
-            "position": 3,
-            "name": "Open a dependency PR or trigger @lapisa-io review",
-            "url": "https://lapisa.io/onboarding#first-review",
-            "text": "Open an eligible dependency pull request for automatic review (~15s webhook with ~150s polling fallback), click Review now in app.lapisa.io, or comment @lapisa-io review directly on an open dependency PR."
-          }
-        ]
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Install on GitHub",
+        "text": "Install the Lapisa.io GitHub App and pick the specific repositories you want to start with."
       },
       {
-        "@type": "FAQPage",
-        "@id": "https://lapisa.io/onboarding#faq-schema",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Why is there no PR comment even though the Lapisa Check Run ran?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Check the pull request Checks tab first. If the repository comment policy is check_only — or non_safe_only when the verdict resolved to Safe — Lapisa posts the Lapisa Check Run without posting a conversation comment."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why did Lapisa skip a PR from our custom bot or contributor?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Open app.lapisa.io to confirm the repository is enabled (not paused) and that the PR author (such as a self-hosted Renovate bot or human contributor) is included in your monitored PR authors setting."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which manifest and lockfile changes trigger a review?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Lapisa reviews pull requests modifying pyproject.toml, requirements*.txt, uv.lock, poetry.lock, pixi.lock, package.json, package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lock, go.mod, or go.work. Unsupported ecosystems and hash-only updates are skipped silently."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why did an already-merged PR or a high-volume day not receive a verdict?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Pull requests merged or closed before discovery completes do not receive retroactive comments, and Public Beta installations include up to 20 reviews/day (resetting at 00:00 UTC). Check remaining quota and skipped PR logs in app.lapisa.io, or comment @lapisa-io review on an open dependency PR."
-            }
-          }
-        ]
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Confirm defaults in app.lapisa.io",
+        "text": "Sign into app.lapisa.io, check your Check Run and comment defaults, and optionally click Review now on open dependency pull requests."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Read verdicts on dependency PRs",
+        "text": "New dependency pull requests receive static verdicts automatically, or comment @lapisa-io review on any open dependency PR anytime."
       }
     ]
   }
@@ -106,7 +61,7 @@
       <div class="nav-links">
         <a href="/review">Review</a>
         <a href="/platform">Platform</a>
-        <a href="/onboarding" aria-current="page">Onboarding</a>
+        <a href="/docs">Docs</a>
         <a href="/security">Security</a>
         <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
         <a href="/go/install?src=nav">Install</a>
@@ -117,218 +72,67 @@
   <main id="main">
     <section class="page-hero" aria-labelledby="onboarding-title">
       <div class="shell">
-        <p class="eyebrow">Onboarding · Three-step guide</p>
-        <h1 id="onboarding-title" class="section-title">Set up Lapisa in three steps.</h1>
-        <p class="lead">Install the GitHub App on selected repositories, configure Check Runs and comment policies in <code>app.lapisa.io</code>, and get your first static dependency verdict in minutes.</p>
+        <p class="eyebrow">Quickstart</p>
+        <h1 id="onboarding-title" class="section-title">Up and running in 30 seconds.</h1>
+        <p class="lead">Install the GitHub App on selected repositories, get your first static dependency verdict in seconds.</p>
         <div class="hero-actions">
           <a class="action" href="/go/install?src=onboarding">
             Install on GitHub
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="text-link" href="https://app.lapisa.io/" rel="noopener noreferrer">Open Dashboard</a>
+          <a class="text-link" href="/docs">Read technical docs</a>
         </div>
-        <nav class="page-hero-nav" aria-label="On-page navigation">
-          <a href="#permissions">01 Install</a>
-          <a href="#check-runs">02 Configure</a>
-          <a href="#first-review">03 First Review</a>
-          <a href="#scope">Supported Scope</a>
-          <a href="#troubleshooting">Self-Diagnosis</a>
-        </nav>
       </div>
     </section>
 
-    <section id="permissions" class="story-section" aria-labelledby="install-title">
+    <section class="story-section" aria-labelledby="steps-title">
       <div class="shell guide-grid">
         <div class="guide-intro">
-          <p class="eyebrow">Step 01 · Install on GitHub</p>
-          <h2 id="install-title" class="section-title">Start narrow with selected repositories.</h2>
-          <p>Install <a class="inline-link" href="/go/install?src=onboarding">Lapisa.io on GitHub</a> (direct installation URL: <a class="inline-link" href="https://github.com/apps/lapisa-io/installations/new" rel="noopener noreferrer"><code>github.com/apps/lapisa-io/installations/new</code></a>) and choose <strong>"Only select repositories"</strong> to begin with 1–3 active Python, JavaScript/TypeScript, or Go repositories.</p>
-          <p>Expand repository scope in GitHub Installation Settings later, or pause any repository anytime in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> without revoking GitHub access.</p>
-          <p class="section-link"><a class="text-link" href="/security">Full security &amp; privacy specification</a></p>
+          <p class="eyebrow">Three steps</p>
+          <h2 id="steps-title" class="section-title">No config files to commit.</h2>
+          <p>Installing Lapisa pushes no commits, opens no issues, and stays quiet on normal code PRs. Hosted PR reviews are purely static and never run your code.</p>
+          <p class="quiet-note">Free during Public Beta (up to 20 dependency-PR reviews/day per installation, resets 00:00 UTC; need higher limits? just ask). Planned free for open-source projects.</p>
         </div>
 
-        <div>
-          <p class="subhead-mono">GitHub App permissions (6)</p>
-          <ul class="spec-list" aria-label="GitHub App permissions">
-            <li>
-              <span class="spec-label">contents: read · Repository</span>
-              Read-only static access to manifests, lockfiles, and source files strictly on the repositories you select to identify used package symbols.
-            </li>
-            <li>
-              <span class="spec-label">checks: write · Repository</span>
-              Publish the <code>Lapisa</code> GitHub Check Run (<code>advisory</code> or <code>strict</code> mode). Other CI check outcomes are never verdict inputs.
-            </li>
-            <li>
-              <span class="spec-label">pull_requests: write · Repository</span>
-              Post and update the single sticky verdict comment on eligible dependency PRs. <strong>Honest boundary:</strong> Lapisa never merges, approves, or edits PR code.
-            </li>
-            <li>
-              <span class="spec-label">issues: write · Repository</span>
-              Requested alongside <code>pull_requests: write</code> for PR conversation comments and responding to <code>@lapisa-io review</code> (<code>issue_comment</code> event). <strong>Honest boundary:</strong> GitHub's <code>issues: write</code> scope technically permits modifying issues; Lapisa only comments on pull requests.
-            </li>
-            <li>
-              <span class="spec-label">members: read · Organization</span>
-              Verify organization admin roles for Dashboard RBAC. Member lists are checked live against the GitHub API and are not stored in Lapisa's PostgreSQL database.
-            </li>
-            <li>
-              <span class="spec-label">metadata: read · Repository</span>
-              Mandatory baseline permission required by GitHub for all GitHub Apps.
-            </li>
-          </ul>
-          <p class="static-boundary"><strong>Subscribed webhook events (3):</strong> <code>pull_request</code> (discover dependency PRs), <code>issue_comment</code> (<code>@lapisa-io review</code> triggers), and <code>repository</code> (renames, archiving, deletions; selected-repository list changes arrive via GitHub's automatic <code>installation_repositories</code> event).</p>
-        </div>
+        <ol class="step-list" aria-label="Three quickstart steps">
+          <li>
+            <div>
+              <h3>Install on GitHub</h3>
+              <p>Open the <a class="inline-link" href="/go/install?src=onboarding">Lapisa.io GitHub App</a> and pick <strong>Only select repositories</strong>. You can add or remove repositories anytime in GitHub settings.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Confirm defaults in app.lapisa.io</h3>
+              <p>Sign into <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> to keep or adjust Check Run and comment defaults. If you already have open dependency PRs, click <strong>Review now</strong> to test immediately.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Read calm verdicts on PRs</h3>
+              <p>Incoming dependency PRs from Dependabot, Renovate, custom bots, or contributors are reviewed automatically. Comment <code>@lapisa-io review</code> on any open dependency PR whenever you want a fresh check.</p>
+            </div>
+          </li>
+        </ol>
       </div>
-    </section>
 
-    <section id="check-runs" class="story-section" aria-labelledby="dashboard-title">
-      <div class="shell guide-grid">
-        <div class="guide-intro">
-          <p class="eyebrow">Step 02 · Configure on app.lapisa.io</p>
-          <h2 id="dashboard-title" class="section-title">Tune Check Runs, comments, and monitored bots.</h2>
-          <p>Sign into <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> with GitHub App user-to-server OAuth (no broad classic <code>repo</code> or <code>admin:org</code> scopes), enable repositories, and set organization or per-repo defaults.</p>
-          <p>Removing a repository revokes source access for that repository; uninstall the App on GitHub to revoke all remaining installation access.</p>
-          <div class="scope-note">
-            <p><strong>Coming soon:</strong> A runner-side zero-source-egress GitHub Action mode is in development. See <a class="inline-link" href="/security#zero-egress">Security &amp; Privacy</a> if your policy prohibits hosted source read access.</p>
-          </div>
-        </div>
-
-        <ul class="spec-list" aria-label="Dashboard configuration options">
-          <li>
-            <span class="spec-label">Enable or pause</span>
-            Activate or pause per repository or organization. Pausing stops reviews immediately without changing GitHub installation settings.
-          </li>
-          <li>
-            <span class="spec-label">Comment policy</span>
-            Choose <code>all</code> (comment on every reviewed PR), <code>non_safe_only</code> (comment only on <code>Caution</code>, <code>Unknown</code>, or <code>Breaking</code>), or <code>check_only</code> (publish the GitHub Check Run with no PR comment).
-          </li>
-          <li>
-            <span class="spec-label">Check Run modes (advisory vs. strict)</span>
-            In <code>advisory</code> mode, only <code>Breaking</code> verdicts fail the <code>Lapisa</code> Check Run; in <code>strict</code> mode, any non-safe verdict (<code>Caution</code>, <code>Unknown</code>, <code>Breaking</code>) fails it. <strong>Read before requiring in branch protection:</strong> Lapisa only emits a Check Run on reviewed dependency PRs — not on unrelated code PRs, paused repositories, or PRs skipped due to daily quota.
-          </li>
-          <li>
-            <span class="spec-label">Monitored PR authors &amp; custom bots</span>
-            Register custom self-hosted bot logins per organization, and choose whether to review both bots and human contributors or dependency bots only (Dependabot, Renovate, Mend Bolt, Snyk, and registered custom bots).
-          </li>
-          <li>
-            <span class="spec-label">Daily Public Beta quota</span>
-            Up to <strong>20 reviews/day</strong> per installation during Public Beta (resets <code>00:00 UTC</code>). Track remaining quota and skipped PR reasons in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a>.
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="first-review" class="story-section" aria-labelledby="triggers-title">
-      <div class="shell guide-grid">
-        <div class="guide-intro">
-          <p class="eyebrow">Step 03 · Run your first review</p>
-          <h2 id="triggers-title" class="section-title">Open a dependency PR or comment @lapisa-io review.</h2>
-          <p>Installing Lapisa creates no issues, pushes no commits, and stays quiet on unrelated pull requests. Test immediately on an open dependency PR, or let incoming updates run automatically.</p>
-        </div>
-
-        <div>
-          <ul class="spec-list" aria-label="Ways to trigger a Lapisa review">
-            <li>
-              <span class="spec-label">On-demand review</span>
-              On any open pull request updating a supported dependency in an enabled repository with remaining daily quota, comment <code>@lapisa-io review</code> directly on GitHub or click <strong>Review now</strong> in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a>.
-            </li>
-            <li>
-              <span class="spec-label">Automatic discovery</span>
-              New dependency PRs from Dependabot, Renovate, Mend Bolt, Snyk, custom bots, or contributors are picked up in ~15 seconds via webhook, backed by a ~150-second polling fallback.
-            </li>
-            <li>
-              <span class="spec-label">Opt-in Dependabot helper</span>
-              Dependabot or Renovate is never required. If you want automated dependency PRs later, <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> provides a pre-filled GitHub file-editor link for <code>.github/dependabot.yml</code> (Lapisa never commits automatically).
-            </li>
-          </ul>
-
-          <details class="evidence">
-            <summary>View minimal .github/dependabot.yml</summary>
-            <p>Copy the ecosystems relevant to your repository, or open the pre-filled link from your Lapisa Dashboard:</p>
-            <pre class="code-block"><code>version: 2
-updates:
-  # Python
-  - package-ecosystem: "pip"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-
-  # JavaScript / TypeScript
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-
-  # Go
-  - package-ecosystem: "gomod"
-    directory: "/"
-    schedule:
-      interval: "weekly"</code></pre>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section id="scope" class="story-section" aria-labelledby="scope-title">
       <div class="shell">
-        <p class="eyebrow">Reference · Supported manifests &amp; boundaries</p>
-        <h2 id="scope-title" class="section-title">Supported scope and named gaps.</h2>
-
-        <div class="scope-grid">
-          <article class="scope-card">
-            <h3>Python</h3>
-            <p><strong>Supported:</strong> <code>pyproject.toml</code> (PEP 621, Poetry, PDM, Flit), <code>requirements*.txt</code> (including <code>-r</code>/<code>-c</code> includes with fail-closed checks), <code>uv.lock</code>, <code>poetry.lock</code>, and <code>pixi.lock</code> version-upgrade PRs, PyPI wheels/sdists, static public API diffs, repository usage scanning, and OSV checks.</p>
-            <p><strong>Named gaps:</strong> <code>Pipfile</code>, <code>Pipfile.lock</code>, <code>setup.py</code>, <code>setup.cfg</code>, standalone <code>pdm.lock</code> upgrades, and hash-only or metadata-only lockfile updates with no version change.</p>
-          </article>
-
-          <article class="scope-card">
-            <h3>JavaScript / TypeScript</h3>
-            <p><strong>Supported:</strong> <code>package.json</code>, <code>package-lock.json</code> (v1, v2, v3, including lockfile-only PRs), <code>yarn.lock</code> (Classic v1 and Berry), <code>pnpm-lock.yaml</code> (v6, v9, v10 including multi-doc YAML), <code>bun.lock</code>, and partial npm workspaces support.</p>
-            <p><strong>Named gaps:</strong> standalone <code>yarn.lock</code> or <code>pnpm-lock.yaml</code> lockfile-only upgrades and certain <code>peerDependencies</code> boundaries fail closed to <code>Unknown</code> or <code>Caution</code> rather than guessing <code>Safe</code>.</p>
-          </article>
-
-          <article class="scope-card">
-            <h3>Go</h3>
-            <p><strong>Supported:</strong> <code>go.mod</code>, partial <code>go.work</code> support with <code>go.sum</code> verification context, <code>go/types</code> signature and struct-field analysis, static AST API diffs, and repository usage scanning.</p>
-            <p><strong>Named gaps:</strong> standalone <code>go.sum</code>-only pull requests without <code>go.mod</code> changes.</p>
-          </article>
-        </div>
-
-        <div class="scope-note">
-          <p><strong>Out of scope today:</strong> GitHub Actions workflows, Dockerfiles and Compose, Node version files, Rust, Maven/Gradle, Ruby, Terraform, and Helm. Multi-package monorepos with custom resolvers or opaque cross-workspace links fail closed to <code>Unknown</code> or <code>Caution</code> with named reasons.</p>
-          <p><strong>Static-only boundary:</strong> Hosted PR reviews never execute repository code or packages, and other CI check outcomes are never verdict inputs. Runtime behavioral changes behind unchanged public signatures remain for your test suite to verify.</p>
-          <p><strong>Auxiliary LLM boundary:</strong> Core API-diff and call-site intersection are deterministic static analysis. Auxiliary calls on <strong>Google Cloud Vertex AI</strong> (primary; enterprise data governance and zero model training) receive public package release notes, package API-diff findings, and matched repository symbol/call-site context (never a full source archive; avoid hardcoding secrets on source call lines). Auxiliary shadow evaluation routes on <strong>OpenRouter</strong> (zero verdict authority; eligible on hosted PR reviews including private repositories when active; configured with <code>provider.data_collection: "deny"</code> as a routing policy, not a separate audited ZDR contract) receive bounded review summaries (&le; 8,000 chars) of package/version metadata, finding counts, touched third-party package symbol names (which can indirectly reflect which public symbols a repo uses), verdict basis/notes, and gaps — strictly excluding repo names/slugs, source files, raw PR bodies, and secrets. Full details in <a class="inline-link" href="/security#isolation">Security &amp; Privacy</a>.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="troubleshooting" class="story-section" aria-labelledby="troubleshooting-title">
-      <div class="shell guide-grid">
-        <div class="guide-intro">
-          <p class="eyebrow">Self-diagnosis FAQ</p>
-          <h2 id="troubleshooting-title" class="section-title">Why didn't Lapisa comment?</h2>
-          <p>If an authorized repository has no PR comment on a dependency update, walk through these four checks in order.</p>
-        </div>
-
-        <div class="faq-list">
-          <details class="evidence" open>
-            <summary>Why is there no PR comment even though the Lapisa Check Run ran?</summary>
-            <p>Check the pull request's <em>Checks</em> tab first. If the repository comment policy is set to <code>check_only</code> — or <code>non_safe_only</code> when the verdict resolved to <code>Safe</code> — Lapisa posts the <code>Lapisa</code> Check Run without posting a PR conversation comment.</p>
-          </details>
-
-          <details class="evidence">
-            <summary>Why did Lapisa skip a PR from our custom bot or contributor?</summary>
-            <p>Open <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> to confirm the repository is enabled (not paused) and that the PR author (such as a custom self-hosted Renovate bot or human contributor) is included in your monitored PR authors setting.</p>
-          </details>
-
-          <details class="evidence">
-            <summary>Which manifest and lockfile changes trigger a review?</summary>
-            <p>Confirm the PR diff updates <code>pyproject.toml</code>, <code>requirements*.txt</code>, <code>uv.lock</code>, <code>poetry.lock</code>, <code>pixi.lock</code>, <code>package.json</code>, <code>package-lock.json</code>, <code>yarn.lock</code>, <code>pnpm-lock.yaml</code>, <code>bun.lock</code>, <code>go.mod</code>, or <code>go.work</code>. Unsupported ecosystems and hash-only lockfile updates are skipped silently.</p>
-          </details>
-
-          <details class="evidence">
-            <summary>Why did an already-merged PR or a high-volume day not receive a verdict?</summary>
-            <p>Pull requests merged or closed before the ~15-second webhook (~150-second polling fallback) completes do not receive retroactive comments. Public Beta installations also include up to <strong>20 reviews/day</strong> (resetting at <code>00:00 UTC</code>); check remaining quota and skipped PR logs in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a>, comment <code>@lapisa-io review</code> on an open dependency PR, or email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a> to request a higher limit.</p>
-          </details>
+        <div class="ecosystem-strip">
+          <ul class="ecosystem-grid" aria-label="Supported languages">
+            <li class="ecosystem-item">
+              <h3>Python</h3>
+              <p>Standard manifests and lockfiles including <code>pyproject.toml</code>, <code>requirements*.txt</code>, <code>uv.lock</code>, <code>poetry.lock</code>, and <code>pixi.lock</code>.</p>
+            </li>
+            <li class="ecosystem-item">
+              <h3>JavaScript / TypeScript</h3>
+              <p><code>package.json</code> with npm, Yarn, pnpm, and Bun lockfiles, plus ESM/CJS entrypoints and <code>.d.ts</code> declarations.</p>
+            </li>
+            <li class="ecosystem-item">
+              <h3>Go</h3>
+              <p><code>go.mod</code> and <code>go.work</code> updates checked statically with cross-build-tag AST and <code>go/types</code> analysis.</p>
+            </li>
+          </ul>
+          <p class="static-boundary">Need exact manifest lists, Check Run settings, troubleshooting steps, or coding agent integration? See the <a class="inline-link" href="/docs">Technical Reference</a> or <a class="inline-link" href="/security">Security &amp; Privacy</a>.</p>
         </div>
       </div>
     </section>
@@ -336,15 +140,15 @@ updates:
     <section class="closing" aria-labelledby="onboarding-closing-title">
       <div class="shell">
         <div class="closing-grid">
-          <h2 id="onboarding-closing-title" class="closing-statement">Start with 1–3 repositories.</h2>
+          <h2 id="onboarding-closing-title" class="closing-statement">Ready in 30 seconds.</h2>
           <div class="closing-aside">
-            <p>Questions about custom bots, daily quota increases, or runner-side zero-egress early access? Write to <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a>.</p>
+            <p>Full manifest lists, Check Run configuration, troubleshooting FAQ, and coding agent schemas live in <a class="inline-link" href="/docs">Docs</a>.</p>
             <div class="closing-actions">
               <a class="action" href="/go/install?src=onboarding">
                 Install on GitHub
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
-              <a class="text-link" href="https://app.lapisa.io/" rel="noopener noreferrer">Open Dashboard</a>
+              <a class="text-link" href="/docs">Read technical docs</a>
             </div>
           </div>
         </div>
@@ -354,7 +158,8 @@ updates:
             <nav class="footer-links" aria-label="Footer navigation">
               <a href="/review">Review</a>
               <a href="/platform">Platform</a>
-              <a href="/onboarding">Onboarding</a>
+              <a href="/onboarding">Quickstart</a>
+              <a href="/docs">Docs</a>
               <a href="/security">Security</a>
               <a href="/privacy">Privacy</a>
               <a href="/terms">Terms</a>

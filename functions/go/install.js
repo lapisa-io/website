@@ -8,6 +8,7 @@ const ALLOWED_SRCS = new Set([
   "review_closing",
   "platform",
   "onboarding",
+  "docs",
   "security",
   "thanks",
   "dashboard",

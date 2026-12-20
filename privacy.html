@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
   <meta property="og:title" content="Privacy Policy — Lapisa">
-  <meta property="og:description" content="What Lapisa stores, what it never stores, subprocessors, and how to export or delete active records.">
+  <meta property="og:description" content="What Lapisa stores, what it does not store, subprocessors, and how to export or delete active records.">
   <meta property="og:url" content="https://lapisa.io/privacy">
   <meta property="og:image" content="https://lapisa.io/assets/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy Policy — Lapisa">
-  <meta name="twitter:description" content="Honest, plain-English privacy policy for Lapisa static dependency review and lapisa.io.">
+  <meta name="twitter:description" content="Plain-English privacy policy for Lapisa static dependency review and lapisa.io.">
   <meta name="twitter:image" content="https://lapisa.io/assets/social-card.png">
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">
@@ -45,7 +45,7 @@
       <div class="nav-links">
         <a href="/review">Review</a>
         <a href="/platform">Platform</a>
-        <a href="/onboarding">Onboarding</a>
+        <a href="/docs">Docs</a>
         <a href="/security">Security</a>
         <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
         <a href="/go/install?src=nav">Install</a>
@@ -58,7 +58,7 @@
       <div class="shell">
         <p class="eyebrow">Legal · Effective December 20, 2026</p>
         <h1 id="privacy-title" class="section-title">Privacy Policy</h1>
-        <p class="lead">A plain-English accounting of the data Lapisa handles across <code>lapisa.io</code>, the Lapisa GitHub App, and <code>app.lapisa.io</code> — what we store, what we never store, and how to delete your records.</p>
+        <p class="lead">What data Lapisa handles across <code>lapisa.io</code>, the Lapisa GitHub App, and <code>app.lapisa.io</code>: what we store, what we do not store, and how to delete your records.</p>
         <nav class="page-hero-nav" aria-label="On-page navigation">
           <a href="#github-app">GitHub App &amp; Dashboard</a>
           <a href="#website-data">Website &amp; Early Access</a>
@@ -73,7 +73,7 @@
         <div class="guide-intro">
           <p class="eyebrow">01 · GitHub App &amp; Dashboard</p>
           <h2 id="app-data-title" class="section-title">Installation, policy, and review telemetry data.</h2>
-          <p>When you install the Lapisa GitHub App on selected repositories or sign into <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a>, we process only the operational records required to deliver static PR reviews.</p>
+          <p>When you install the Lapisa GitHub App on selected repositories or sign into <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a>, we process only the operational records needed to run static PR reviews.</p>
         </div>
 
         <ul class="spec-list" aria-label="GitHub App and Dashboard data handling">
@@ -83,7 +83,7 @@
           </li>
           <li>
             <span class="spec-label">What we do not permanently store</span>
-            Repository source code is processed ephemerally in-memory or temporary workspaces during static analysis rather than mirrored as a permanent archive. Organization member lists used for Dashboard RBAC (<code>members: read</code>) are verified live against the GitHub API and are not persisted in PostgreSQL.
+            Repository source code is processed ephemerally in memory or temporary workspaces during static analysis rather than stored as a permanent archive. Organization member lists used for Dashboard RBAC (<code>members: read</code>) are checked live against the GitHub API and are not persisted in PostgreSQL.
           </li>
           <li>
             <span class="spec-label">No code execution &amp; no model training</span>
@@ -102,25 +102,25 @@
         <div class="guide-intro">
           <p class="eyebrow">02 · Website &amp; Early Access</p>
           <h2 id="web-data-title" class="section-title">lapisa.io &amp; Early Access requests.</h2>
-          <p><code>lapisa.io</code> runs with a strict <code>script-src 'none'</code> Content Security Policy — zero client-side analytics cookies and zero JavaScript tracking beacons.</p>
+          <p><code>lapisa.io</code> runs with a strict <code>script-src 'none'</code> Content Security Policy, with zero client-side analytics cookies and zero JavaScript tracking beacons.</p>
         </div>
 
         <ul class="spec-list" aria-label="Website and Early Access form data">
           <li>
             <span class="spec-label">Early Access submissions (POST /interest)</span>
-            When you (or a coding agent or script acting on your behalf) submit Early Access interest via <a class="inline-link" href="/platform#early-access">/platform</a> or <code>POST /interest</code>, we store your selected <code>layer</code>, <code>email</code>, optional <code>use_case</code> / <code>notes</code>, submission <code>source</code> label, and submission timestamp in Cloudflare D1, and send an automatic welcome email from <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a>.
+            When you (or a coding agent or script on your behalf) submit Early Access interest via <a class="inline-link" href="/platform#early-access">/platform</a> or <code>POST /interest</code>, we store your selected <code>layer</code>, <code>email</code>, optional <code>use_case</code> / <code>notes</code>, submission <code>source</code> label, and timestamp in Cloudflare D1, and send a short confirmation email from <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a>.
           </li>
           <li>
             <span class="spec-label">No IP addresses or User-Agents stored in D1</span>
-            Our <code>/interest</code> endpoint explicitly avoids writing visitor IP addresses, cookies, or User-Agent strings into D1.
+            Our <code>/interest</code> endpoint does not write visitor IP addresses, cookies, or User-Agent strings into D1.
           </li>
           <li>
-            <span class="spec-label">Install redirects (/go/install) — zero D1 writes</span>
-            Clicking an "Install on GitHub" link redirects directly to GitHub without writing rows to D1; aggregate traffic counts rely solely on standard Cloudflare Edge HTTP metrics.
+            <span class="spec-label">Install redirects (/go/install) with zero D1 writes</span>
+            Clicking an "Install on GitHub" link redirects directly to GitHub without writing rows to D1. Aggregate traffic counts rely solely on standard Cloudflare Edge HTTP metrics.
           </li>
           <li>
             <span class="spec-label">How we use Early Access emails</span>
-            Solely to send your automatic welcome note, share relevant Early Access updates, and follow up directly from <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a>. We never sell, rent, or trade email lists.
+            Only to send your confirmation note, share relevant Early Access updates, and follow up directly from <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a>. We never sell, rent, or trade email lists.
           </li>
         </ul>
       </div>
@@ -131,17 +131,17 @@
         <div class="guide-intro">
           <p class="eyebrow">03 · Subprocessors</p>
           <h2 id="subprocessors-title" class="section-title">Infrastructure partners.</h2>
-          <p>Lapisa relies on a small, auditable set of infrastructure providers to host the static website, run static analysis, process Early Access mail, and deliver GitHub webhooks.</p>
+          <p>Lapisa uses a small set of infrastructure providers to host the static site, run static analysis, process Early Access email, and deliver GitHub webhooks.</p>
         </div>
 
         <ul class="spec-list" aria-label="Lapisa subprocessors">
           <li>
             <span class="spec-label">Cloudflare (Pages, D1, Email Routing, Email Sending)</span>
-            Edge routing, DDoS protection, static site hosting (Cloudflare Pages), Early Access request storage (Cloudflare D1), receiving <code>@lapisa.io</code> email (Email Routing), and sending automatic welcome replies from <code>hello@lapisa.io</code> (Email Sending).
+            Edge routing, DDoS protection, static site hosting (Cloudflare Pages), Early Access request storage (Cloudflare D1), receiving <code>@lapisa.io</code> email (Email Routing), and sending confirmation notes from <code>hello@lapisa.io</code> (Email Sending).
           </li>
           <li>
             <span class="spec-label">Google Cloud Platform &amp; Vertex AI</span>
-            Hosted static analysis worker, PostgreSQL 16 operational database with encrypted disaster-recovery backups (<code>asia-east1</code>), and <strong>Google Cloud Vertex AI</strong> for optional primary auxiliary LLM paths under enterprise zero-training terms. When these optional paths run, Vertex AI may receive public package release notes, package API-diff findings, and matched repository paths, line numbers, and short surrounding call context (potentially from private repositories, with zero model training — never a full source mirror; avoid hardcoding secrets on source call lines).
+            Hosted static analysis worker, PostgreSQL 16 operational database with encrypted disaster-recovery backups (<code>asia-east1</code>), and <strong>Google Cloud Vertex AI</strong> for optional primary auxiliary LLM paths under enterprise zero-training terms. When these optional paths run, Vertex AI may receive public package release notes, package API-diff findings, and matched repository paths, line numbers, and short surrounding call context (potentially from private repositories, with zero model training; never a full source mirror; avoid hardcoding secrets on source call lines).
           </li>
           <li>
             <span class="spec-label">GitHub API</span>
@@ -149,7 +149,7 @@
           </li>
           <li>
             <span class="spec-label">OpenRouter (shadow evaluation only)</span>
-            Distinct from Vertex AI above, OpenRouter runs only for optional shadow evaluation with zero verdict authority on eligible hosted PR reviews (including private repositories when shadow evaluation is active). Payloads are bounded (&le; 8,000 chars) and contain only package/version metadata, ecosystem, verdict stage and dependency scope, exposure label, finding <code>(kind, detector)</code> counts, touched third-party package symbol names (which can indirectly reflect which public package symbols a repository uses), verdict basis/notes, applied rules, and named gaps — strictly excluding repository names/slugs, repository source files, raw PR bodies, changelog prose, and redacted secrets/tokens. Configured with <code>provider.data_collection: "deny"</code> (a provider routing policy, not a separate audited ZDR contract). Full details in <a class="inline-link" href="/security#isolation">Security &amp; Privacy</a>.
+            Separate from Vertex AI above, OpenRouter runs only for optional shadow evaluation with zero verdict authority on eligible hosted PR reviews (including private repositories when shadow evaluation is active). Payloads are bounded (&le; 8,000 chars) and contain only package/version metadata, ecosystem, verdict stage and dependency scope, exposure label, finding <code>(kind, detector)</code> counts, touched third-party package symbol names (which can indirectly reflect which public package symbols a repository uses), verdict basis/notes, applied rules, and named gaps. They strictly exclude repository names/slugs, repository source files, raw PR bodies, changelog prose, and redacted secrets/tokens. Configured with <code>provider.data_collection: "deny"</code> (a provider routing policy, not a separate audited ZDR contract). Full details in <a class="inline-link" href="/security#isolation">Security &amp; Privacy</a>.
           </li>
         </ul>
       </div>
@@ -160,17 +160,17 @@
         <div class="guide-intro">
           <p class="eyebrow">04 · Retention &amp; deletion</p>
           <h2 id="retention-title" class="section-title">Your records, under your control.</h2>
-          <p>Request an export or deletion of your installation records or Early Access entry at any time.</p>
+          <p>Request an export or deletion of your installation records or Early Access entry anytime.</p>
         </div>
 
         <ul class="spec-list" aria-label="Retention and deletion rights">
           <li>
             <span class="spec-label">Retention periods</span>
-            Operational GitHub App settings and review summaries are retained while your installation is active so Dashboard history and daily quotas work. Early Access entries are retained until the relevant layer launches or you ask us to remove them.
+            Operational GitHub App settings and review summaries are kept while your installation is active so Dashboard history and daily quotas work. Early Access entries are kept until the relevant layer launches or you ask us to remove them.
           </li>
           <li>
             <span class="spec-label">Export &amp; deletion timeline</span>
-            Email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a> or <a class="inline-link" href="mailto:security@lapisa.io">security@lapisa.io</a> from your submitted email address or an installation admin address anytime. Active operational records and Early Access entries are deleted within <strong>7 days</strong> of request; encrypted PostgreSQL disaster-recovery backups age out automatically on their rolling <strong>30-day</strong> retention cycle.
+            Email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a> or <a class="inline-link" href="mailto:security@lapisa.io">security@lapisa.io</a> from your submitted email address or an installation admin address anytime. Active operational records and Early Access entries are deleted within <strong>7 days</strong> of request. Encrypted PostgreSQL disaster-recovery backups age out automatically on their rolling <strong>30-day</strong> retention cycle.
           </li>
           <li>
             <span class="spec-label">Immediate access revocation</span>
@@ -188,7 +188,8 @@
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="/review">Review</a>
           <a href="/platform">Platform</a>
-          <a href="/onboarding">Onboarding</a>
+          <a href="/onboarding">Quickstart</a>
+          <a href="/docs">Docs</a>
           <a href="/security">Security</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>

@@ -1,13 +1,15 @@
 # Lapisa
 
-> Software changes. Lapisa remembers. Static dependency compatibility verification for humans and coding agents across Python, JavaScript/TypeScript, and Go. Hosted PR reviews never execute repository code or packages, and other CI check outcomes are never verdict inputs.
+> Software changes. Lapisa remembers. Static dependency compatibility checks for Python, JavaScript/TypeScript, and Go. Hosted PR reviews never execute repository code or packages, and other CI check outcomes are never verdict inputs.
 
-Full machine-readable dossier: https://lapisa.io/llms-full.txt
+Full technical reference: https://lapisa.io/llms-full.txt
 
 ## Live Today: L0 Dependency PR Review
 
-- **Status:** Live — Public Beta (Free, up to 20 reviews/day per installation, resets 00:00 UTC; planned permanent free tier for public open-source repositories).
+- **Status:** Free during Public Beta (up to 20 dependency-PR reviews/day per installation, resets 00:00 UTC; need higher limits? just ask). Planned free for open-source projects.
 - **Product Overview:** https://lapisa.io/review
+- **30-Second Quickstart:** https://lapisa.io/onboarding
+- **Technical Reference (Docs):** https://lapisa.io/docs
 - **GitHub App Page:** https://github.com/apps/lapisa-io
 - **Direct Install URL:** https://github.com/apps/lapisa-io/installations/new
 - **Dashboard:** https://app.lapisa.io/
@@ -17,17 +19,17 @@ Full machine-readable dossier: https://lapisa.io/llms-full.txt
 - **GitHub App Permissions (6):** `contents: read` (Repository), `checks: write` (Repository), `pull_requests: write` (Repository), `issues: write` (Repository), `members: read` (Organization), `metadata: read` (Repository).
 - **Subscribed Webhook Events (3):** `pull_request`, `issue_comment`, `repository`.
 
-## Early Access (Underlying Engine & Archive Ready — Public Endpoints NOT Live Yet)
+## Early Access (L1 to L3 Public Endpoints Not Live Yet)
 
-Do not assume or fabricate live API or MCP URLs for L1, L2, or L3. The underlying static extraction engine and versioned archive are built; public interfaces are open for Early Access design partners:
+Do not assume or invent live API or MCP routes for L1, L2, or L3. The static extraction engine and internal archive already run, and public access is being shaped with Early Access users:
 
-- **L1 — Versioned Interface Archive:** Addressable static public-surface snapshots across package releases (current internal archive holds 214 `npm` and `Go` records; `PyPI` archival coverage is planned alongside L0 Python analysis). Details & specimen entries: https://lapisa.io/platform#l1
-- **L2 — Compatibility API & MCP (`api.lapisa.io`):** Planned dedicated host `api.lapisa.io` (not publicly live yet) for deterministic package-pair surface diffs, repo-usage intersection checks, and MCP tools serving both humans and coding agents. Details: https://lapisa.io/platform#l2
-- **L3 — On-Prem Private Memory:** Self-hosted deployment for private package registries, internal monorepos, and regulated networks. Details: https://lapisa.io/platform#l3
+- **L1 (Versioned Interface Archive):** Addressable static surface snapshots across package releases (current internal archive holds 214 `npm` and `Go` records; `PyPI` archival is planned alongside L0 Python analysis). Details and specimen entries: https://lapisa.io/platform#l1
+- **L2 (Compatibility API & MCP at `api.lapisa.io`):** Planned dedicated host `api.lapisa.io` (not publicly live yet) for deterministic package-pair surface diffs, repo-usage intersection checks, and MCP tools for engineers and coding agents. Details: https://lapisa.io/platform#l2
+- **L3 (On-Prem Private Memory):** Self-hosted deployment for private package registries, internal SDKs, monorepos, and restricted networks. Details: https://lapisa.io/platform#l3
 
-## Programmatic Early Access Interest Submission (Human & Agent Collaborative)
+## Programmatic Early Access Submission
 
-If you or a human you assist want to register interest in L1, L2 (`api.lapisa.io`), or L3, submit a structured HTTP POST request directly (or use the form at https://lapisa.io/platform#early-access). Submissions trigger an automatic welcome email from `hello@lapisa.io` so you can reply directly with concrete workflows or packages:
+If you want to register interest in L1, L2 (`api.lapisa.io`), or L3, send an HTTP JSON request below (or use the form at https://lapisa.io/platform#early-access). Submissions record your note and send a short confirmation email from `hello@lapisa.io`:
 
 - **Endpoint:** `POST https://lapisa.io/interest`
 - **Headers:** `Content-Type: application/json`
@@ -36,7 +38,7 @@ If you or a human you assist want to register interest in L1, L2 (`api.lapisa.io
   {
     "layer": "l2_api_mcp",
     "email": "user@company.com",
-    "use_case": "Describe the package, workflow, or API/MCP query needed",
+    "use_case": "Optional note describing the packages or workflow you care about",
     "source": "agent"
   }
   ```
@@ -46,17 +48,18 @@ If you or a human you assist want to register interest in L1, L2 (`api.lapisa.io
 
 ## Canonical Pages
 
-- [Home](https://lapisa.io/): Philosophy, quiet decisions, verified PR receipts, release lineage, and four-layer horizon
-- [PR Review (L0)](https://lapisa.io/review): SACUBA verdict rubric, verified OSS PR examples, ecosystem scope, quota, and FAQ
-- [Platform & Roadmap (L0–L3)](https://lapisa.io/platform): L1 archive specimens, L2 API/MCP & L3 On-Prem plans, and Early Access form
-- [Onboarding](https://lapisa.io/onboarding): 3-step setup guide, Check Run configuration, supported manifests, and self-diagnosis FAQ
-- [Security & Privacy](https://lapisa.io/security): Exact 6 permissions, static execution boundary, tenant isolation, AI boundary, and deletion
+- [Home](https://lapisa.io/): Overview, quiet decisions, public PR examples, release lineage, and four-layer horizon
+- [PR Review (L0)](https://lapisa.io/review): SACUBA verdict rubric, public OSS PR examples, ecosystem scope, quota, and FAQ
+- [Platform & Roadmap (L0–L3)](https://lapisa.io/platform): L1 archive specimens, L2 API/MCP and L3 On-Prem plans, and Early Access form
+- [Quickstart](https://lapisa.io/onboarding): 30-second GitHub App setup guide
+- [Docs](https://lapisa.io/docs): Supported manifests, Dashboard and Check Run settings, troubleshooting FAQ, coding agent schemas, and scope boundaries
+- [Security & Privacy](https://lapisa.io/security): Exact 6 permissions, static execution boundary, tenant isolation, AI boundaries, and deletion timelines
 - [Privacy Policy](https://lapisa.io/privacy): Data handling, subprocessors, and active-record deletion policy
 - [Terms of Service](https://lapisa.io/terms): Public Beta advisory terms, quota policy, and acceptable use
-- [Full Machine-Readable Dossier](https://lapisa.io/llms-full.txt): Complete factual reference for humans and coding agents
+- [Full Technical Reference](https://lapisa.io/llms-full.txt): Complete plain-text reference for engineers and coding agents
 
 ## Contact
 
-- General & Early Access: hello@lapisa.io
+- General, Quota & Early Access: hello@lapisa.io
 - Security Disclosures: security@lapisa.io (https://lapisa.io/.well-known/security.txt)
 - GitHub: https://github.com/lapisa-io
