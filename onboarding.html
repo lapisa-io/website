@@ -200,7 +200,7 @@ updates:
         <div class="guide-intro">
           <p class="eyebrow">Self-diagnosis</p>
           <h2 id="troubleshooting-title" class="section-title">Why didn't Lapisa comment?</h2>
-          <p>If an authorized repository has no comment on a pull request, check these four conditions in order.</p>
+          <p>If an authorized repository has no comment on a pull request, check these five conditions in order.</p>
         </div>
         <ol class="step-list">
           <li>
@@ -225,6 +225,12 @@ updates:
             <div>
               <h3>Is the dependency change inside current ecosystem scope?</h3>
               <p>Unsupported ecosystems (GitHub Actions, Docker, Rust, Maven/Gradle, Ruby, Terraform, Helm) and named exclusions (<code>Pipfile</code>, <code>setup.py</code>, standalone <code>go.sum</code>, or hash-only lockfile updates) are skipped without posting noise.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Did the installation reach the daily Beta review quota?</h3>
+              <p>During Beta, standard installations include up to <strong>20 reviews per day</strong> (resetting at <code>00:00 UTC</code>). Remaining quota and skipped PR reasons appear in the <a href="https://app.lapisa.io/" rel="noopener noreferrer">Lapisa Dashboard</a>; email <a href="mailto:hello@lapisa.io">hello@lapisa.io</a> anytime to raise your limit.</p>
             </div>
           </li>
         </ol>
