@@ -75,10 +75,10 @@
       <div class="shell guide-grid">
         <div class="guide-intro">
           <p class="eyebrow">01 · GitHub App scope</p>
-          <h2 id="permissions-title" class="section-title">Six permissions and three webhook events.</h2>
+          <h2 id="permissions-title" class="section-title">Seven permissions and three webhook events.</h2>
           <p>The table here matches the live <code>lapisa-io</code> GitHub App manifest one-to-one.</p>
           <div class="scope-note">
-            <p><strong>Dashboard Sign-In (User-to-Server OAuth):</strong> Signing into <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> uses GitHub App user-to-server OAuth without broad classic scopes like <code>repo</code> or <code>admin:org</code>. Repository source access is limited strictly to the repositories you select. Organization-level <code>members: read</code> is checked live to verify Dashboard admin roles.</p>
+            <p><strong>Dashboard Sign-In (User-to-Server OAuth):</strong> Signing into <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> uses GitHub App user-to-server OAuth without broad classic scopes like <code>repo</code> or <code>admin:org</code>. Repository source access is limited strictly to the repositories you select. Organization-level <code>members: read</code> is checked live to verify Dashboard admin roles, and account-level <code>emails: read</code> reads your verified primary email for a one-time welcome note, quota requests, and future multi-provider sign-in mapping.</p>
           </div>
         </div>
 
@@ -116,6 +116,11 @@
                 <td>members: read</td>
                 <td>Organization</td>
                 <td>Verify organization admin roles for Dashboard RBAC. Member lists are checked live against the GitHub API and are not stored in PostgreSQL.</td>
+              </tr>
+              <tr>
+                <td>emails: read</td>
+                <td>Account</td>
+                <td>Read your verified primary email address on Dashboard sign-in to send a one-time welcome note, follow up on quota increase requests, and map accounts cleanly as we add more sign-in providers later. Never sold or shared with ad networks.</td>
               </tr>
               <tr>
                 <td>metadata: read</td>

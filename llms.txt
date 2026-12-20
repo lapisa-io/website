@@ -16,7 +16,7 @@ Full technical reference: https://lapisa.io/llms-full.txt
 - **Supported Ecosystems:** Python (`pyproject.toml`, `requirements*.txt`, `uv.lock`, `poetry.lock`, `pixi.lock`), JavaScript/TypeScript (`package.json`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`), Go (`go.mod`, partial `go.work`).
 - **Four Fail-Closed Verdicts (SACUBA):** `safe`, `caution`, `breaking`, `unknown`.
 - **On-Demand Trigger:** Comment `@lapisa-io review` on an open dependency PR in an enabled repository.
-- **GitHub App Permissions (6):** `contents: read` (Repository), `checks: write` (Repository), `pull_requests: write` (Repository), `issues: write` (Repository), `members: read` (Organization), `metadata: read` (Repository).
+- **GitHub App Permissions (7):** `contents: read` (Repository), `checks: write` (Repository), `pull_requests: write` (Repository), `issues: write` (Repository), `members: read` (Organization), `emails: read` (Account), `metadata: read` (Repository).
 - **Subscribed Webhook Events (3):** `pull_request`, `issue_comment`, `repository`.
 
 ## Early Access (L1 to L3 Public Endpoints Not Live Yet)
@@ -53,7 +53,7 @@ If you want to register interest in L1, L2 (`api.lapisa.io`), or L3, send an HTT
 - [Platform & Roadmap (L0–L3)](https://lapisa.io/platform): L1 archive specimens, L2 API/MCP and L3 On-Prem plans, and Early Access form
 - [Quickstart](https://lapisa.io/onboarding): 30-second GitHub App setup guide
 - [Docs](https://lapisa.io/docs): Supported manifests, Dashboard and Check Run settings, troubleshooting FAQ, coding agent schemas, and scope boundaries
-- [Security & Privacy](https://lapisa.io/security): Exact 6 permissions, static execution boundary, tenant isolation, AI boundaries, and deletion timelines
+- [Security & Privacy](https://lapisa.io/security): Exact 7 permissions, static execution boundary, tenant isolation, AI boundaries, and deletion timelines
 - [Privacy Policy](https://lapisa.io/privacy): Data handling, subprocessors, and active-record deletion policy
 - [Terms of Service](https://lapisa.io/terms): Public Beta advisory terms, quota policy, and acceptable use
 - [Full Technical Reference](https://lapisa.io/llms-full.txt): Complete plain-text reference for engineers and coding agents

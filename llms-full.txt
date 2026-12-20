@@ -96,13 +96,14 @@ In Wildhunt r89 (2026-12-19, 78 public OSS PRs across Python, npm, and Go), `0` 
 
 ## 5. Security, Permissions, Execution & AI Boundaries
 
-### Exact GitHub App Permissions (6)
+### Exact GitHub App Permissions (7)
 1. `contents: read` (Repository): Read-only static access to manifests, lockfiles, and source files strictly on selected repositories.
 2. `checks: write` (Repository): Publish the `Lapisa` GitHub Check Run. Other CI check outcomes are never verdict inputs.
 3. `pull_requests: write` (Repository): Post and update the single sticky verdict comment on eligible dependency PRs. Never merges, approves, or edits PR code.
 4. `issues: write` (Repository): Requested alongside `pull_requests: write` for PR conversation comments and `@lapisa-io review`. GitHub's scope technically permits editing issues; Lapisa only comments on pull requests.
 5. `members: read` (Organization): Verify organization admin roles live against the GitHub API for Dashboard (`app.lapisa.io`) RBAC; member lists are not stored in PostgreSQL.
-6. `metadata: read` (Repository): Baseline GitHub App permission required by GitHub.
+6. `emails: read` (Account): Read verified primary email address on Dashboard sign-in for a one-time welcome note, quota increase requests, and future multi-provider account mapping. Never sold or shared with ad networks.
+7. `metadata: read` (Repository): Baseline GitHub App permission required by GitHub.
 
 ### Subscribed Webhook Events (3)
 - `pull_request`: Detect eligible dependency PRs when opened or updated.
