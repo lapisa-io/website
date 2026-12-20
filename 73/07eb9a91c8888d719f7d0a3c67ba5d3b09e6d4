@@ -1,0 +1,14 @@
+_redirects
+  h_8bafa3c1715b8c 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7307eb9a91c8888d719f7d0a3c67ba5d3b09e6d4",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
