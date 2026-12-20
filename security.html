@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security &amp; Privacy — Lapisa</title>
+  <meta name="description" content="What Lapisa can access, how it analyzes dependency updates statically without code execution, private repository isolation, AI model boundaries, and how to remove it.">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="canonical" href="https://lapisa.io/security">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Security &amp; Privacy — Lapisa">
+  <meta property="og:description" content="Exact GitHub App permissions, pure static analysis guarantees, private tenant isolation, infrastructure, and data deletion.">
+  <meta property="og:url" content="https://lapisa.io/security">
+  <meta property="og:image" content="https://lapisa.io/assets/social-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="wordmark" href="/" aria-label="Lapisa home">Lapisa</a>
+      <div class="nav-links">
+        <a href="/#examples">Examples</a>
+        <a href="/onboarding">Onboarding</a>
+        <a href="/security" aria-current="page">Security</a>
+        <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
+      </div>
+      <a class="nav-cta" href="https://github.com/apps/lapisa-io" rel="noopener noreferrer">Install on GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="security-title">
+      <div class="shell page-hero-grid">
+        <div>
+          <p class="eyebrow">Trust &amp; privacy · Last updated December 20, 2026</p>
+          <h1 id="security-title" class="page-title">Security &amp; privacy</h1>
+          <p class="lead">What Lapisa can access, how it analyzes dependency updates, and how to remove it.</p>
+          <nav class="jump-links" aria-label="On-page navigation">
+            <a href="#permissions">Permissions</a>
+            <a href="#static-analysis">Static Analysis</a>
+            <a href="#isolation">Isolation &amp; AI</a>
+            <a href="#infrastructure">Infrastructure</a>
+            <a href="#removal">Removal &amp; Deletion</a>
+            <a href="#zero-egress">Zero-Egress</a>
+          </nav>
+        </div>
+
+        <aside class="summary-card" aria-label="Security facts at a glance">
+          <p class="summary-card-label">Verified production facts</p>
+          <ol class="summary-steps">
+            <li>
+              <span class="step-num">01</span>
+              <div>
+                <strong>6 GitHub App permissions · 3 events</strong>
+                <span>Read-only source access on selected repos only; no classic <code>repo</code> or <code>admin:org</code> OAuth scopes.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">02</span>
+              <div>
+                <strong>Zero code execution</strong>
+                <span>Static parsing only — never runs package installers, builds, tests, or repository scripts.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">03</span>
+              <div>
+                <strong>No model training on your code</strong>
+                <span>Private usage facts stay isolated per tenant; auxiliary LLM calls use Google Cloud Vertex AI (primary) and OpenRouter (shadow eval).</span>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section id="permissions" class="section" aria-labelledby="permissions-title">
+      <div class="shell guide-grid">
+        <div class="guide-intro">
+          <p class="eyebrow">01 · GitHub App scope</p>
+          <h2 id="permissions-title" class="section-title">Exact GitHub App permissions &amp; webhook events</h2>
+          <p>The specification below matches the live <code>lapisa-io</code> GitHub App manifest 1:1 — six permissions and three subscribed webhook events.</p>
+          <div class="callout-box">
+            <p><strong>Dashboard Sign-In (GitHub App User-to-Server OAuth):</strong> Signing into <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> uses GitHub App user-to-server OAuth without broad classic scopes like <code>repo</code> or <code>admin:org</code>. Repository source access is limited strictly to the repositories you select. Separately, organization-level <code>members: read</code> is used live to verify Dashboard admin roles. Removing a repository revokes source access for that repository; uninstall the App on GitHub to revoke all remaining installation access.</p>
+          </div>
+        </div>
+
+        <div>
+          <ul class="spec-list" aria-label="Exact GitHub App permissions">
+            <li>
+              <span class="spec-label">contents: read <span class="spec-tag">Repository</span></span><br>
+              Read dependency manifests, lockfiles, and source files statically to identify which package symbols your repository uses. <strong>Clarification:</strong> this is read-only source access strictly for the repositories you select.
+            </li>
+            <li>
+              <span class="spec-label">checks: write <span class="spec-tag">Repository</span></span><br>
+              Publish the <code>Lapisa</code> GitHub Check Run (<code>advisory</code> or <code>strict</code> mode) on reviewed pull requests. <strong>Honest boundary:</strong> while GitHub's <code>checks: write</code> scope technically allows reading check runs, other CI check outcomes are never verdict inputs (engineering guarantee).
+            </li>
+            <li>
+              <span class="spec-label">pull_requests: write <span class="spec-tag">Repository</span></span><br>
+              Post and update the single sticky verdict comment on eligible dependency pull requests. <strong>Honest boundary:</strong> Lapisa only posts/updates its single sticky verdict comment and never merges, approves, or edits PR code.
+            </li>
+            <li>
+              <span class="spec-label">issues: write <span class="spec-tag">Repository</span></span><br>
+              Requested alongside <code>pull_requests: write</code> for PR conversation comments and responding to <code class="nowrap">@lapisa-io review</code> (<code>issue_comment</code> event). <strong>Honest boundary:</strong> GitHub's <code>issues: write</code> scope technically permits modifying repository issues; Lapisa only comments on pull requests.
+            </li>
+            <li>
+              <span class="spec-label">members: read <span class="spec-tag">Organization</span></span><br>
+              Verify organization admin roles for Dashboard (<code>app.lapisa.io</code>) RBAC. Organization member lists are checked live against the GitHub API and are not stored in Lapisa's PostgreSQL database.
+            </li>
+            <li>
+              <span class="spec-label">metadata: read <span class="spec-tag">Repository</span></span><br>
+              Mandatory baseline permission required by GitHub for all GitHub Apps.
+            </li>
+          </ul>
+
+          <h3 class="spec-subhead">Subscribed webhook events (3)</h3>
+          <ul class="spec-list" aria-label="Subscribed webhook events">
+            <li>
+              <span class="spec-label">pull_request</span><br>
+              Discover eligible dependency pull requests when opened or synchronized.
+            </li>
+            <li>
+              <span class="spec-label">issue_comment</span><br>
+              Respond to <code class="nowrap">@lapisa-io review</code> on-demand review commands on open dependency pull requests.
+            </li>
+            <li>
+              <span class="spec-label">repository</span><br>
+              Track repository lifecycle updates (renames, archiving, deletions); selected-repository list changes arrive via GitHub's automatic <code>installation_repositories</code> event.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="static-analysis" class="section" aria-labelledby="static-title">
+      <div class="shell guide-grid">
+        <div class="guide-intro">
+          <p class="eyebrow">02 · Execution boundary</p>
+          <h2 id="static-title" class="section-title">Hosted PR reviews never execute repository code or packages</h2>
+          <p>Lapisa inspects package surfaces and repository source files without running a single line of untrusted code.</p>
+        </div>
+
+        <ul class="spec-list" aria-label="Static analysis guarantees">
+          <li>
+            <strong>Static parsing only:</strong> Lapisa statically parses dependency manifests, lockfiles, public package APIs, and repository import and call sites.
+          </li>
+          <li>
+            <strong>Zero command or package execution:</strong> Lapisa never executes <code>pip install</code>, <code>npm install</code>, <code>go build</code>, test suites, build plugins, or arbitrary repository scripts.
+          </li>
+          <li>
+            <strong>Independent of CI status:</strong> Lapisa never uses your CI check outcomes to alter or approve verdicts. Runtime behavior changes behind unchanged public signatures remain for your test suite to verify.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="isolation" class="section" aria-labelledby="isolation-title">
+      <div class="shell guide-grid">
+        <div class="guide-intro">
+          <p class="eyebrow">03 · Tenant &amp; AI boundary</p>
+          <h2 id="isolation-title" class="section-title">Private repository isolation &amp; AI model boundary</h2>
+          <p>We keep shared public registry knowledge strictly separated from private tenant usage facts, and document where language models are and are not used.</p>
+        </div>
+
+        <ul class="spec-list" aria-label="Isolation and AI model policies">
+          <li>
+            <strong>Shared public package cache:</strong> Public package release surfaces from PyPI, npm, and Go modules are cached globally to avoid redundant extraction.
+          </li>
+          <li>
+            <strong>Strict private tenant isolation:</strong> Private repository usage facts are isolated per installation/tenant and are never written to shared public layers.
+          </li>
+          <li>
+            <strong>Deterministic core + bounded auxiliary LLM usage:</strong> Core API-diff and call-site intersection are deterministic static analysis. Primary auxiliary calls run on <strong>Google Cloud Vertex AI</strong> (enterprise data governance; zero model training on customer data) and receive public package release notes, package API-diff findings, and matched repository symbol/call-site context (file path, line, and short surrounding call context when evaluating affected usage — never a full source mirror; avoid hardcoding secrets directly on source call lines). Auxiliary shadow evaluation routes run on <strong>OpenRouter</strong> with zero verdict authority, configured with <code>provider.data_collection: "deny"</code> (note that <code>data_collection: "deny"</code> is a provider routing policy, not a separate audited ZDR contract); they receive bounded review summaries (&le; 8,000 chars) containing package/version metadata, verdict stage and dependency scope, finding <code>(kind, detector)</code> counts, touched third-party package symbol names, verdict basis/notes, and named gaps (with token/URL-userinfo redaction and without full repository source files or raw PR bodies). <strong>Lapisa never trains models on your private repository code or usage data.</strong>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="infrastructure" class="section" aria-labelledby="infra-title">
+      <div class="shell guide-grid">
+        <div class="guide-intro">
+          <p class="eyebrow">04 · Storage &amp; retention</p>
+          <h2 id="infra-title" class="section-title">Storage, infrastructure &amp; ephemeral source handling</h2>
+          <p>Lapisa persists the operational state needed to run reviews, enforce quotas, show Dashboard activity, and evaluate verdict accuracy.</p>
+        </div>
+
+        <ul class="spec-list" aria-label="Storage and infrastructure details">
+          <li>
+            <strong>Edge &amp; compute infrastructure:</strong> Public web, webhook ingestion, and Dashboard traffic run behind Cloudflare edge (<code>lapisa.io</code>, <code>hooks.lapisa.io</code>, <code>app.lapisa.io</code>), backed by Google Cloud Platform (<code>asia-east1</code>).
+          </li>
+          <li>
+            <strong>Database &amp; backups:</strong> PostgreSQL 16 stores installation and repository settings, verdict summaries, activity and audit logs, daily quota counters, and encrypted Dashboard sessions, protected by automated encrypted 3-2-1 backups.
+          </li>
+          <li>
+            <strong>Ephemeral source processing:</strong> Source files fetched for static analysis are processed ephemerally in-memory or temporary workspaces per review rather than mirrored as a permanent source archive.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="removal" class="section" aria-labelledby="removal-title">
+      <div class="shell guide-grid">
+        <div class="guide-intro">
+          <p class="eyebrow">05 · Control &amp; exit</p>
+          <h2 id="removal-title" class="section-title">Removing Lapisa &amp; data deletion</h2>
+          <p>You can pause reviews, revoke GitHub access, or request full deletion of stored installation records at any time.</p>
+        </div>
+
+        <ul class="spec-list" aria-label="Removal and deletion options">
+          <li>
+            <strong>Pause reviews without revoking GitHub access:</strong> Pause any repository or installation anytime in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a>. Reviews stop immediately.
+          </li>
+          <li>
+            <strong>Revoke GitHub access immediately:</strong> Repository source access is limited strictly to the repositories you select. Separately, organization-level <code>members: read</code> is used live to verify Dashboard admin roles. Removing a repository revokes source access for that repository; uninstall the App on GitHub to revoke all remaining installation access.
+          </li>
+          <li>
+            <strong>Delete stored installation metadata &amp; logs:</strong> Email <a class="inline-link" href="mailto:hello@lapisa.io?subject=Lapisa%20tenant%20data%20deletion%20request">hello@lapisa.io</a> from an installation admin email address to request full tenant record deletion.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="zero-egress" class="section" aria-labelledby="zero-egress-title">
+      <div class="shell guide-grid">
+        <div class="guide-intro">
+          <p class="eyebrow">06 · Coming soon</p>
+          <h2 id="zero-egress-title" class="section-title">Runner-side zero-source-egress mode</h2>
+        </div>
+
+        <div class="callout-box">
+          <p>A GitHub Action mode that extracts symbol usage inside your own runner and uploads only a reviewable usage manifest via GitHub OIDC is in development and not yet generally available. If your policy prohibits hosted source read access today, do not install the hosted App; email <a class="inline-link" href="mailto:hello@lapisa.io?subject=Lapisa%20zero-source-egress%20updates">hello@lapisa.io</a> for early access updates.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="shell guide-grid">
+        <div class="guide-intro">
+          <p class="eyebrow">07 · Contact &amp; Beta terms</p>
+          <h2 id="contact-title" class="section-title">Security disclosures &amp; Public Beta notice</h2>
+        </div>
+
+        <ul class="spec-list" aria-label="Contact and Beta notice">
+          <li>
+            <strong>Direct contact:</strong> Email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a> for security vulnerability disclosures, daily quota increases, enterprise questions, or tenant data deletion requests.
+          </li>
+          <li>
+            <strong>Public Beta notice:</strong> Lapisa is currently offered in Public Beta (free up to 20 reviews/day per installation) as a static review aid on an as-is basis. Lapisa does not claim third-party compliance certifications (such as SOC 2 or ISO 27001) during Beta; maintainers remain responsible for final merge decisions and test verification.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-row">
+        <a class="wordmark" href="/">Lapisa</a>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/">Overview</a>
+          <a href="/onboarding">Onboarding</a>
+          <a href="/security">Security &amp; Privacy</a>
+          <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
+          <a href="https://github.com/apps/lapisa-io" rel="noopener noreferrer">Install App</a>
+          <a href="https://github.com/lapisa-io" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:hello@lapisa.io">hello@lapisa.io</a>
+        </nav>
+      </div>
+      <p class="footer-note">Lapisa · Static compatibility verification for Python, JavaScript/TypeScript, and Go.</p>
+    </div>
+  </footer>
+</body>
+</html>
