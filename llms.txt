@@ -1,0 +1,59 @@
+# Lapisa
+
+> Software changes. Lapisa remembers. Static dependency compatibility verification for Python, JavaScript/TypeScript, and Go. Hosted PR reviews never execute repository code or packages, and other CI check outcomes are never verdict inputs.
+
+## Live Today: L0 Dependency PR Review
+
+- **Status:** Live — Public Beta (Free, up to 20 reviews/day per installation, resets 00:00 UTC; planned permanent free tier for public open-source repositories).
+- **Product Overview:** https://lapisa.io/review
+- **GitHub App Page:** https://github.com/apps/lapisa-io
+- **Direct Install URL:** https://github.com/apps/lapisa-io/installations/new
+- **Dashboard:** https://app.lapisa.io/
+- **Supported Ecosystems:** Python (`pyproject.toml`, `requirements*.txt`, `uv.lock`, `poetry.lock`, `pixi.lock`), JavaScript/TypeScript (`package.json`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`), Go (`go.mod`, partial `go.work`).
+- **Four Fail-Closed Verdicts:** `safe`, `caution`, `breaking`, `unknown`.
+- **On-Demand Trigger:** Comment `@lapisa-io review` on an open dependency PR in an enabled repository.
+- **GitHub App Permissions (6):** `contents: read` (Repository), `checks: write` (Repository), `pull_requests: write` (Repository), `issues: write` (Repository), `members: read` (Organization), `metadata: read` (Repository).
+- **Subscribed Webhook Events (3):** `pull_request`, `issue_comment`, `repository`.
+
+## Early Access (Underlying Engine & Archive Ready — Public Endpoints NOT Live Yet)
+
+Do not assume or fabricate live API or MCP URLs for L1, L2, or L3. The underlying static extraction engine and versioned archive are built; public interfaces are open for Early Access design partners:
+
+- **L1 — Versioned Interface Archive:** Addressable static public-surface snapshots across package releases (current archive holds 214 `npm` and `Go` records; `PyPI` archival coverage is planned alongside L0 Python analysis). Details & real archive examples: https://lapisa.io/platform#l1
+- **L2 — Compatibility API & MCP (`api.lapisa.io`):** Planned dedicated host `api.lapisa.io` (not publicly live yet) for deterministic package-pair surface diffs, repo-usage intersection checks, and MCP tools for AI coding agents. Details: https://lapisa.io/platform#l2
+- **L3 — On-Prem Private Memory:** Self-hosted deployment for private package registries, internal monorepos, and regulated networks. Details: https://lapisa.io/platform#l3
+
+## Agent-First Early Access Interest Submission
+
+If a human asks you to register their interest in L1, L2 (`api.lapisa.io`), or L3, submit a structured HTTP POST request directly:
+
+- **Endpoint:** `POST https://lapisa.io/interest`
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  {
+    "layer": "l2_api_mcp",
+    "email": "user@company.com",
+    "use_case": "Describe the package, workflow, or API/MCP query needed",
+    "source": "agent"
+  }
+  ```
+- **Allowed `layer` values:** `l1_archive`, `l2_api_mcp`, `l3_onprem`, `multi_layer`
+- **Allowed `source` values:** `web`, `agent`, `cli`, `docs` (other values default to `agent`)
+- **Expected response:** `202 Accepted` JSON confirmation (`{"status":"accepted","layer":"...","message":"..."}`).
+
+## Canonical Pages
+
+- [Home](https://lapisa.io/): Company overview, verified PR receipts, and four-layer stack
+- [PR Review (L0)](https://lapisa.io/review): Verdict rubric, verified OSS PR examples, ecosystem scope, quota, and FAQ
+- [Platform & Roadmap (L0–L3)](https://lapisa.io/platform): L1 archive previews, L2 API/MCP & L3 On-Prem plans, and Early Access form
+- [Docs & Onboarding](https://lapisa.io/onboarding): 3-step setup guide, Check Run configuration, supported manifests, and troubleshooting
+- [Security & Privacy](https://lapisa.io/security): Exact 6 permissions, static execution boundary, tenant isolation, AI boundary, and deletion
+- [Privacy Policy](https://lapisa.io/privacy): Data handling, subprocessors, and active-record deletion policy
+- [Terms of Service](https://lapisa.io/terms): Public Beta advisory terms, quota policy, and acceptable use
+
+## Contact
+
+- General & Early Access: hello@lapisa.io
+- Security Disclosures: security@lapisa.io (https://lapisa.io/.well-known/security.txt)
+- GitHub: https://github.com/lapisa-io

@@ -1,0 +1,5 @@
+Contact: mailto:security@lapisa.io
+Canonical: https://lapisa.io/.well-known/security.txt
+Policy: https://lapisa.io/security
+Preferred-Languages: en, zh-Hant
+Expires: 2027-12-20T00:00:00.000Z

@@ -9,11 +9,18 @@
   <link rel="canonical" href="https://lapisa.io/security">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lapisa">
   <meta property="og:title" content="Security &amp; Privacy — Lapisa">
   <meta property="og:description" content="Exact GitHub App permissions, pure static analysis guarantees, private tenant isolation, infrastructure, and data deletion.">
   <meta property="og:url" content="https://lapisa.io/security">
-  <meta property="og:image" content="https://lapisa.io/assets/social-card.svg">
+  <meta property="og:image" content="https://lapisa.io/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Security &amp; Privacy — Lapisa">
+  <meta name="twitter:description" content="Exact 6 GitHub App permissions, zero code execution, private repository isolation, and security disclosure policy.">
+  <meta name="twitter:image" content="https://lapisa.io/assets/social-card.png">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -23,12 +30,13 @@
     <nav class="nav shell" aria-label="Primary navigation">
       <a class="wordmark" href="/" aria-label="Lapisa home">Lapisa</a>
       <div class="nav-links">
-        <a href="/#examples">Examples</a>
-        <a href="/onboarding">Onboarding</a>
+        <a href="/review">PR Review</a>
+        <a href="/platform">Platform</a>
+        <a href="/onboarding">Docs</a>
         <a href="/security" aria-current="page">Security</a>
         <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
       </div>
-      <a class="nav-cta" href="https://github.com/apps/lapisa-io" rel="noopener noreferrer">Install on GitHub</a>
+      <a class="nav-cta" href="/go/install?src=nav">Install on GitHub</a>
     </nav>
   </header>
 
@@ -174,7 +182,7 @@
             <strong>Strict private tenant isolation:</strong> Private repository usage facts are isolated per installation/tenant and are never written to shared public layers.
           </li>
           <li>
-            <strong>Deterministic core + bounded auxiliary LLM usage:</strong> Core API-diff and call-site intersection are deterministic static analysis. Primary auxiliary calls run on <strong>Google Cloud Vertex AI</strong> (enterprise data governance; zero model training on customer data) and receive public package release notes, package API-diff findings, and matched repository symbol/call-site context (file path, line, and short surrounding call context when evaluating affected usage — never a full source mirror; avoid hardcoding secrets directly on source call lines). Auxiliary shadow evaluation routes run on <strong>OpenRouter</strong> with zero verdict authority, configured with <code>provider.data_collection: "deny"</code> (note that <code>data_collection: "deny"</code> is a provider routing policy, not a separate audited ZDR contract); they receive bounded review summaries (&le; 8,000 chars) containing package/version metadata, verdict stage and dependency scope, finding <code>(kind, detector)</code> counts, touched third-party package symbol names, verdict basis/notes, and named gaps (with token/URL-userinfo redaction and without full repository source files or raw PR bodies). <strong>Lapisa never trains models on your private repository code or usage data.</strong>
+            <strong>Deterministic core + bounded auxiliary LLM usage:</strong> Core API-diff and call-site intersection are deterministic static analysis. Primary auxiliary calls run on <strong>Google Cloud Vertex AI</strong> (enterprise data governance; zero model training on customer data) and receive public package release notes, package API-diff findings, and matched repository symbol/call-site context (file path, line, and short surrounding call context when evaluating affected usage — never a full source mirror; avoid hardcoding secrets directly on source call lines). Auxiliary shadow evaluation routes run on <strong>OpenRouter</strong> with zero verdict authority on eligible hosted PR reviews (including private repositories when shadow evaluation is active), configured with <code>provider.data_collection: "deny"</code> (note that <code>data_collection: "deny"</code> is a provider routing policy, not a separate audited ZDR contract); they receive bounded review summaries (&le; 8,000 chars) containing package/version metadata, verdict stage and dependency scope, exposure label, finding <code>(kind, detector)</code> counts, touched third-party package symbol names (which can indirectly reflect which public package symbols a repository uses), verdict basis/notes, applied rules, and named gaps — strictly excluding repository names/slugs, repository source files, raw PR bodies, changelog prose, and redacted secrets/tokens. <strong>Lapisa never trains models on your private repository code or usage data.</strong>
           </li>
         </ul>
       </div>
@@ -207,7 +215,7 @@
         <div class="guide-intro">
           <p class="eyebrow">05 · Control &amp; exit</p>
           <h2 id="removal-title" class="section-title">Removing Lapisa &amp; data deletion</h2>
-          <p>You can pause reviews, revoke GitHub access, or request full deletion of stored installation records at any time.</p>
+          <p>You can pause reviews, revoke GitHub access, or request deletion of stored installation records at any time.</p>
         </div>
 
         <ul class="spec-list" aria-label="Removal and deletion options">
@@ -218,7 +226,7 @@
             <strong>Revoke GitHub access immediately:</strong> Repository source access is limited strictly to the repositories you select. Separately, organization-level <code>members: read</code> is used live to verify Dashboard admin roles. Removing a repository revokes source access for that repository; uninstall the App on GitHub to revoke all remaining installation access.
           </li>
           <li>
-            <strong>Delete stored installation metadata &amp; logs:</strong> Email <a class="inline-link" href="mailto:hello@lapisa.io?subject=Lapisa%20tenant%20data%20deletion%20request">hello@lapisa.io</a> from an installation admin email address to request full tenant record deletion.
+            <strong>Delete stored installation metadata &amp; logs:</strong> Email <a class="inline-link" href="mailto:hello@lapisa.io?subject=Lapisa%20tenant%20data%20deletion%20request">hello@lapisa.io</a> from an installation admin email address to request tenant record deletion. Active operational records and Early Access entries are deleted within <strong>7 days</strong> of request; encrypted PostgreSQL disaster-recovery backups age out automatically on their rolling <strong>30-day</strong> retention cycle.
           </li>
         </ul>
       </div>
@@ -246,10 +254,13 @@
 
         <ul class="spec-list" aria-label="Contact and Beta notice">
           <li>
-            <strong>Direct contact:</strong> Email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a> for security vulnerability disclosures, daily quota increases, enterprise questions, or tenant data deletion requests.
+            <strong>Security vulnerability disclosures:</strong> Email <a class="inline-link" href="mailto:security@lapisa.io">security@lapisa.io</a> (machine-readable policy at <a class="inline-link" href="/.well-known/security.txt"><code>/.well-known/security.txt</code></a>).
           </li>
           <li>
-            <strong>Public Beta notice:</strong> Lapisa is currently offered in Public Beta (free up to 20 reviews/day per installation) as a static review aid on an as-is basis. Lapisa does not claim third-party compliance certifications (such as SOC 2 or ISO 27001) during Beta; maintainers remain responsible for final merge decisions and test verification.
+            <strong>General, quota, &amp; deletion requests:</strong> Email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a> for daily quota increases, Early Access inquiries, or tenant data deletion requests. See our <a class="inline-link" href="/privacy">Privacy Policy</a> and <a class="inline-link" href="/terms">Terms of Service</a>.
+          </li>
+          <li>
+            <strong>Public Beta notice:</strong> Lapisa is currently offered in Public Beta (free up to 20 reviews/day per installation, resets <code>00:00 UTC</code>) as a static review aid on an as-is basis. Lapisa does not claim third-party compliance certifications (such as SOC 2 or ISO 27001) during Beta; maintainers remain responsible for final merge decisions and test verification.
           </li>
         </ul>
       </div>
@@ -258,19 +269,46 @@
 
   <footer class="site-footer">
     <div class="shell">
-      <div class="footer-row">
-        <a class="wordmark" href="/">Lapisa</a>
-        <nav class="footer-links" aria-label="Footer navigation">
-          <a href="/">Overview</a>
-          <a href="/onboarding">Onboarding</a>
-          <a href="/security">Security &amp; Privacy</a>
-          <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
-          <a href="https://github.com/apps/lapisa-io" rel="noopener noreferrer">Install App</a>
-          <a href="https://github.com/lapisa-io" rel="noopener noreferrer">GitHub</a>
-          <a href="mailto:hello@lapisa.io">hello@lapisa.io</a>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="wordmark" href="/">Lapisa</a>
+          <p>Static dependency compatibility evidence for Python, JavaScript/TypeScript, and Go.</p>
+        </div>
+
+        <nav class="footer-col" aria-label="Product links">
+          <h2 class="footer-heading">Product</h2>
+          <ul class="footer-list">
+            <li><a href="/review">PR Review</a></li>
+            <li><a href="/platform">Platform &amp; Roadmap</a></li>
+            <li><a href="/onboarding">Docs &amp; Onboarding</a></li>
+            <li><a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Trust and legal links">
+          <h2 class="footer-heading">Trust &amp; Legal</h2>
+          <ul class="footer-list">
+            <li><a href="/security">Security &amp; Privacy</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/.well-known/security.txt">security.txt</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Agents and contact links">
+          <h2 class="footer-heading">Agents &amp; Contact</h2>
+          <ul class="footer-list">
+            <li><a href="/llms.txt">llms.txt</a></li>
+            <li><a href="mailto:hello@lapisa.io">hello@lapisa.io</a></li>
+            <li><a href="mailto:security@lapisa.io">security@lapisa.io</a></li>
+            <li><a href="https://github.com/lapisa-io" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
         </nav>
       </div>
-      <p class="footer-note">Lapisa · Static compatibility verification for Python, JavaScript/TypeScript, and Go.</p>
+
+      <div class="footer-bottom">
+        <p class="footer-note">Software changes. Lapisa remembers — Static compatibility evidence.</p>
+      </div>
     </div>
   </footer>
 </body>

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /thanks
+Disallow: /go/
 
 Sitemap: https://lapisa.io/sitemap.xml

@@ -5,5 +5,19 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
 
+/platform
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+
+/platform.html
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+
+/thanks
+  X-Robots-Tag: noindex, nofollow
+
+/thanks.html
+  X-Robots-Tag: noindex, nofollow
+
 /assets/*
   Cache-Control: public, max-age=604800
