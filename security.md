@@ -1,6 +1,6 @@
 ---
 title: "Security & Privacy — Lapisa"
-description: "Exact 6 GitHub App permissions, 3 webhook events, zero code execution boundary, private tenant isolation, AI model boundaries, and data deletion policy for Lapisa."
+description: "Exact 7 GitHub App permissions, 3 webhook events, zero code execution boundary, private tenant isolation, AI model boundaries, and data deletion policy for Lapisa."
 canonical: "https://lapisa.io/security"
 source_html: "security.html"
 content_signal: "ai-train=yes, search=yes, ai-input=yes"

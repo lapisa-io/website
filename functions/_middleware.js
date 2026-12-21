@@ -11,6 +11,8 @@ const CANONICAL_ROUTES = new Map([
   ["/platform.html", { mirrorPath: "/platform.md", canonical: `${ORIGIN}/platform` }],
   ["/pricing", { mirrorPath: "/pricing.md", canonical: `${ORIGIN}/pricing` }],
   ["/pricing.html", { mirrorPath: "/pricing.md", canonical: `${ORIGIN}/pricing` }],
+  ["/compare", { mirrorPath: "/compare.md", canonical: `${ORIGIN}/compare` }],
+  ["/compare.html", { mirrorPath: "/compare.md", canonical: `${ORIGIN}/compare` }],
   ["/onboarding", { mirrorPath: "/onboarding.md", canonical: `${ORIGIN}/onboarding` }],
   ["/onboarding.html", { mirrorPath: "/onboarding.md", canonical: `${ORIGIN}/onboarding` }],
   ["/docs", { mirrorPath: "/docs.md", canonical: `${ORIGIN}/docs` }],
@@ -119,7 +121,10 @@ export async function onRequest(context) {
       headers.set("Cache-Control", "public, max-age=0, must-revalidate");
       headers.set("Content-Signal", CONTENT_SIGNAL);
       headers.set("X-Content-Type-Options", "nosniff");
-      headers.set("Link", `<${canonical}>; rel="canonical", </llms.txt>; rel="llms-txt"`);
+      headers.set(
+        "Link",
+        `<${canonical}>; rel="canonical", </llms.txt>; rel="llms-txt", </.well-known/agent-skills/index.json>; rel="agent-skills"`
+      );
       headers.set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'");
       headers.set("X-Frame-Options", "DENY");
       headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -138,7 +143,7 @@ export async function onRequest(context) {
   headers.set("Content-Signal", CONTENT_SIGNAL);
   headers.set(
     "Link",
-    `<${ORIGIN}${mirrorPath}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="llms-txt"`
+    `<${ORIGIN}${mirrorPath}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="llms-txt", </.well-known/agent-skills/index.json>; rel="agent-skills"`
   );
 
   return new Response(request.method === "HEAD" ? null : resp.body, {

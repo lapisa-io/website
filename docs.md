@@ -30,7 +30,7 @@ Lapisa inspects manifests, lockfiles, public registry artifacts, and repository 
 
 ## Dashboard and PR settings.
 
-Manage organization and per-repository defaults in [app.lapisa.io](https://app.lapisa.io/) using GitHub App user-to-server OAuth. See [Security & Privacy](https://lapisa.io/security#permissions) for the exact 6 GitHub App permissions and 3 webhook events.
+Manage organization and per-repository defaults in [app.lapisa.io](https://app.lapisa.io/) using GitHub App user-to-server OAuth. See [Security & Privacy](https://lapisa.io/security#permissions) for the exact 7 GitHub App permissions and 3 webhook events.
 
 [Open Dashboard](https://app.lapisa.io/)
 

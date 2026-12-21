@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "lapisa",
+      "type": "skill-md",
+      "description": "Use when checking Python, JS/TS, or Go dependency PR compatibility with Lapisa, guiding GitHub App setup, interpreting verdicts, or registering Early Access.",
+      "url": "https://lapisa.io/skills/lapisa/SKILL.md",
+      "sha256": "9819b9f129edf3d6297c277a19f68bdb0479dd8e92a8239b581a7e0ef6698f70"
+    }
+  ]
+}
