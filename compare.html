@@ -173,18 +173,23 @@
           <p>Lapisa works on top of Dependabot, Renovate, and human dependency PRs. The bots create the queue; Lapisa tells you which PRs are statically clear to merge and which ones touch changed APIs.</p>
         </div>
 
-        <div class="scope-grid">
-          <article class="scope-card">
+        <div class="mode-grid">
+          <article class="mode-card">
             <h3>What Dependabot &amp; Renovate do well</h3>
             <p>Automated version discovery, lockfile updates, grouping rules, scheduling, and auto-merge wiring across dozens of ecosystems (including Docker, Terraform, GitHub Actions, Rust, and Java).</p>
           </article>
 
-          <article class="scope-card">
+          <article class="mode-card">
             <h3>Where Lapisa adds signal</h3>
             <p>Release notes are often missing, noisy, or written for a different major range. Lapisa ignores prose hype and compares the actual exported symbols, parameter defaults, <code>requires-python</code> / <code>engines.node</code> floors, and peer constraints between <code>from_version</code> and <code>to_version</code> against your repository imports.</p>
           </article>
 
-          <article class="scope-card">
+          <article class="mode-card">
+            <h3>Why Dependabot's Compatibility Score is not enough</h3>
+            <p>Dependabot's compatibility score badge aggregates whether <em>other</em> public repositories' CI runs passed for the same version jump. It never reads your code: a 98% crowd score still breaks you if your repo calls the one removed function, and brand-new or minor versions often show <code>unknown</code>. Lapisa checks your repository's own call sites statically.</p>
+          </article>
+
+          <article class="mode-card">
             <h3>When bots alone are enough</h3>
             <p>If your repository has a small dependency tree, fast CI with high coverage, and someone reads every bump before merging, Dependabot or Renovate on its own is enough.</p>
           </article>

@@ -43,6 +43,10 @@ Automated version discovery, lockfile updates, grouping rules, scheduling, and a
 
 Release notes are often missing, noisy, or written for a different major range. Lapisa ignores prose hype and compares the actual exported symbols, parameter defaults, `requires-python` / `engines.node` floors, and peer constraints between `from_version` and `to_version` against your repository imports.
 
+### Why Dependabot's Compatibility Score is not enough
+
+Dependabot's compatibility score badge aggregates whether *other* public repositories' CI runs passed for the same version jump. It never reads your code: a 98% crowd score still breaks you if your repo calls the one removed function, and brand-new or minor versions often show `unknown`. Lapisa checks your repository's own call sites statically.
+
 ### When bots alone are enough
 
 If your repository has a small dependency tree, fast CI with high coverage, and someone reads every bump before merging, Dependabot or Renovate on its own is enough.
