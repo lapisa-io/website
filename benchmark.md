@@ -68,7 +68,7 @@ Eight real public dependency PRs from well-known open-source repositories (1.4k�
 | [authelia/authelia#14206](https://github.com/authelia/authelia/pull/14206)30.0k stars · TypeScript | `@tanstack/react-table` 
 `9.3.1 → 9.3.3` | Safe | Exported contract face intact and unchanged across `web/` workspace. **Observed:** 24/24 CI checks passed and merged cleanly. |
 | [open-telemetry/opentelemetry-collector#15871](https://github.com/open-telemetry/opentelemetry-collector/pull/15871)7.9k stars · Go | `golangci-lint/v2` 
-`→ v2.13.2` | Safe | Upstream removals present but disjoint from repository imports. **Observed:** 50/50 CI checks passed and merged cleanly. |
+`v2.13.1 → v2.13.2` | Safe | Upstream removals present but disjoint from repository imports. **Observed:** 50/50 CI checks passed and merged cleanly. |
 
 03 · Repo-specific proof vs. crowd averages
 

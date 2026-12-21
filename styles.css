@@ -1857,9 +1857,13 @@ a {
   white-space: nowrap;
 }
 
-.spec-table .verdict-tag.is-breaking { color: var(--terracotta); }
+.spec-table .verdict-tag.is-breaking { color: var(--breaking); }
 .spec-table .verdict-tag.is-caution { color: var(--amber-text); }
 .spec-table .verdict-tag.is-safe { color: var(--mineral); }
+
+.spec-table td:first-child {
+  padding-right: var(--space-6);
+}
 
 .example-receipt {
   display: flex;

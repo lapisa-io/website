@@ -81,7 +81,7 @@ Static package-surface diff confirmed zero removed symbols, type changes, or pee
 
 Observed outcome: 24 CI checks passed and the pull request merged cleanly.
 
-### [open-telemetry/opentelemetry-collector#15871](https://github.com/open-telemetry/opentelemetry-collector/pull/15871) · 7.9k★ · Go · golangci-lint/v2 → v2.13.2
+### [open-telemetry/opentelemetry-collector#15871](https://github.com/open-telemetry/opentelemetry-collector/pull/15871) · 7.9k★ · Go · golangci-lint/v2 v2.13.1 → v2.13.2
 
 - ✓ **Safe — Ready to merge** — Upstream removals are completely disjoint from the collector's Go import graph.
 
