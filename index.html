@@ -163,15 +163,15 @@
             <h2 id="examples-title" class="section-title">Static evidence on real updates.</h2>
           </div>
           <div class="examples-meta">
-            <p class="lead">Four public open-source dependency pull requests checked strictly from package surfaces and repository usage, without running builds or reading CI checks.</p>
-            <p class="baseline-note">Wildhunt r89 (2026-12-19, 78 public OSS PRs across Python, npm, and Go): <code>0</code> false-safe verdicts and a <code>3.8%</code> over-strict rate. Analysis is purely static and never reads CI. Daily audits continue as we fix edge cases.</p>
+            <p class="lead">Four public open-source dependency pull requests (4.4k★ to 31.5k★) checked strictly from package surfaces and repository usage, without running builds or reading CI checks.</p>
+            <p class="baseline-note">Balanced wildhunt audits <code>r93–r94</code> (2026-12-22, 161 public OSS cards across Python, npm, and Go): <code>65.4%</code> safe auto-triage and <code>4.9%–7.4%</code> over-strict rate across two consecutive independent rounds. <a href="/benchmark">Read the full benchmark &amp; receipts →</a></p>
           </div>
         </div>
         <div class="examples-grid">
           <article class="receipt example-receipt" aria-label="Example pull request openai/openai-agents-python#6750">
             <div class="receipt-meta">
               <a href="https://github.com/openai/openai-agents-python/pull/6750" rel="noopener noreferrer">openai/openai-agents-python#6750</a>
-              <span>Python · daytona 0.226.1 → 2.9.0</span>
+              <span>31.5k★ · Python · daytona 0.226.1 → 2.9.0</span>
             </div>
             <ul class="verdict-list">
               <li class="verdict-row verdict-breaking">
@@ -192,7 +192,7 @@
           <article class="receipt example-receipt" aria-label="Example pull request camunda/camunda#71742">
             <div class="receipt-meta">
               <a href="https://github.com/camunda/camunda/pull/71742" rel="noopener noreferrer">camunda/camunda#71742</a>
-              <span>TypeScript · react-router 5 → 7.18.5</span>
+              <span>4.4k★ · TypeScript · react-router 5 → 7.18.5</span>
             </div>
             <ul class="verdict-list">
               <li class="verdict-row verdict-caution">
@@ -210,45 +210,45 @@
             </details>
           </article>
 
-          <article class="receipt example-receipt" aria-label="Example pull request anchore/kubernetes-admission-controller#320">
+          <article class="receipt example-receipt" aria-label="Example pull request authelia/authelia#14206">
             <div class="receipt-meta">
-              <a href="https://github.com/anchore/kubernetes-admission-controller/pull/320" rel="noopener noreferrer">anchore/kubernetes-admission-controller#320</a>
-              <span>Go · k8s.io/apimachinery v0.34.1 → v0.37.3</span>
-            </div>
-            <ul class="verdict-list">
-              <li class="verdict-row verdict-caution">
-                <span class="verdict-mark">−</span>
-                <div>
-                  <strong>Caution — Review compatibility</strong>
-                  <small>Direct requirement <code>k8s.io/apiserver@v0.34.1</code> hits an incompatible parameter type after the bump.</small>
-                </div>
-              </li>
-            </ul>
-            <details class="evidence">
-              <summary>Static evidence and observed outcome</summary>
-              <p>Static <code>go/types</code> check caught the type mismatch between <code>k8s.io/apiserver@v0.34.1</code> and the bumped <code>apimachinery</code> version.</p>
-              <p class="example-outcome">Observed outcome: Build-Snapshot failed to compile at <code>validate.go:138</code>, and the pull request was closed unmerged.</p>
-            </details>
-          </article>
-
-          <article class="receipt example-receipt" aria-label="Example pull request Kong/kong-operator#7103">
-            <div class="receipt-meta">
-              <a href="https://github.com/Kong/kong-operator/pull/7103" rel="noopener noreferrer">Kong/kong-operator#7103</a>
-              <span>Go · github.com/moby/moby/api v1.57.0 → v1.57.1</span>
+              <a href="https://github.com/authelia/authelia/pull/14206" rel="noopener noreferrer">authelia/authelia#14206</a>
+              <span>30.0k★ · TypeScript · @tanstack/react-table 9.3.1 → 9.3.3</span>
             </div>
             <ul class="verdict-list">
               <li class="verdict-row verdict-safe">
                 <span class="verdict-mark">✓</span>
                 <div>
                   <strong>Safe — Ready to merge</strong>
-                  <small>Cross-build-tag AST closure proved <code>types/container.Ulimit</code> unchanged, with <code>go.sum</code> verified.</small>
+                  <small>Exported contract surface intact and unchanged across <code>web/</code> workspace imports.</small>
                 </div>
               </li>
             </ul>
             <details class="evidence">
               <summary>Static evidence and observed outcome</summary>
-              <p>Static AST closure across build tags confirmed <code>types/container.Ulimit</code> and its transitive closure were unchanged, with all <code>go.sum</code> <code>h1:</code> checksums verified.</p>
-              <p class="example-outcome">Observed outcome: 109 CI checks passed and the pull request merged cleanly.</p>
+              <p>Static package-surface diff confirmed zero removed symbols, type changes, or peer-range shifts touching the repository's <code>web/</code> workspace.</p>
+              <p class="example-outcome">Observed outcome: 24 CI checks passed and the pull request merged cleanly.</p>
+            </details>
+          </article>
+
+          <article class="receipt example-receipt" aria-label="Example pull request open-telemetry/opentelemetry-collector#15871">
+            <div class="receipt-meta">
+              <a href="https://github.com/open-telemetry/opentelemetry-collector/pull/15871" rel="noopener noreferrer">open-telemetry/opentelemetry-collector#15871</a>
+              <span>7.9k★ · Go · golangci-lint/v2 → v2.13.2</span>
+            </div>
+            <ul class="verdict-list">
+              <li class="verdict-row verdict-safe">
+                <span class="verdict-mark">✓</span>
+                <div>
+                  <strong>Safe — Ready to merge</strong>
+                  <small>Upstream removals are completely disjoint from the collector's Go import graph.</small>
+                </div>
+              </li>
+            </ul>
+            <details class="evidence">
+              <summary>Static evidence and observed outcome</summary>
+              <p>Static module-surface diff verified that removed symbols in <code>golangci-lint/v2</code> were not imported anywhere in the repository.</p>
+              <p class="example-outcome">Observed outcome: 50 CI checks passed and the pull request merged cleanly.</p>
             </details>
           </article>
         </div>
@@ -332,6 +332,7 @@
               <a href="/platform">Platform</a>
               <a href="/pricing">Pricing</a>
               <a href="/compare">Compare</a>
+              <a href="/benchmark">Benchmark</a>
               <a href="/onboarding">Quickstart</a>
               <a href="/docs">Docs</a>
               <a href="/security">Security</a>

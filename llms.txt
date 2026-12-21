@@ -22,7 +22,7 @@ Agent setup & diagnostics runbook: https://lapisa.io/setup.md
 - **Executable Setup Runbook:** https://lapisa.io/setup.md (local manifest pre-check, human GitHub App install handoff, SACUBA troubleshooting, and Early Access submission).
 - **Agent Support & Pre-Diagnosis Runbook:** https://lapisa.io/support/agent.md (5-step pre-diagnosis, policy wall, and redacted human escalation template).
 - **Agent Skill & Discovery Index (v0.2.0):** https://lapisa.io/.well-known/agent-skills/index.json → https://lapisa.io/skills/lapisa/SKILL.md
-- **Markdown Negotiation:** Any canonical page supports HTTP `Accept: text/markdown` or direct `.md` mirrors: `/index.md`, `/review.md`, `/platform.md`, `/pricing.md`, `/compare.md`, `/onboarding.md`, `/docs.md`, `/security.md`, `/privacy.md`, and `/terms.md`.
+- **Markdown Negotiation:** Any canonical page supports HTTP `Accept: text/markdown` or direct `.md` mirrors: `/index.md`, `/review.md`, `/platform.md`, `/pricing.md`, `/compare.md`, `/benchmark.md`, `/onboarding.md`, `/docs.md`, `/security.md`, `/privacy.md`, and `/terms.md`.
 
 ## Live Today: L0 Dependency PR Review
 
@@ -73,6 +73,7 @@ If you want to register interest in L1, L2 (`api.lapisa.io`), or L3, send an HTT
 - [Platform & Roadmap (L0–L3)](https://lapisa.io/platform): L1 archive specimens, L2 API/MCP and L3 On-Prem plans, and Early Access form
 - [Pricing & Quota](https://lapisa.io/pricing): Free Public Beta ($0, 20 dependency-PR reviews/day per installation resetting 00:00 UTC), planned OSS free tier, and Early Access status (Markdown: https://lapisa.io/pricing.md)
 - [Compare](https://lapisa.io/compare): Side-by-side comparison of Lapisa vs. Dependabot/Renovate, Snyk/Socket/OSV-Scanner, and runtime CI test suites (Markdown: https://lapisa.io/compare.md)
+- [Public OSS Benchmark](https://lapisa.io/benchmark): Balanced wildhunt audit numbers (r93–r94, 161 public OSS cards across Python, npm, and Go), clickable high-star PR receipts, Dependabot Compatibility Score comparison, and explicit failure boundaries (Markdown: https://lapisa.io/benchmark.md)
 - [Quickstart](https://lapisa.io/onboarding): 30-second GitHub App setup guide
 - [Docs](https://lapisa.io/docs): Supported manifests, Dashboard and Check Run settings, troubleshooting FAQ, coding agent schemas, and scope boundaries
 - [Security & Privacy](https://lapisa.io/security): Exact 7 permissions, static execution boundary, tenant isolation, AI boundaries, and deletion timelines

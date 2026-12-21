@@ -174,6 +174,7 @@ Humans, CLI tools, and coding agents can register Early Access interest for L1, 
 - Platform & Roadmap (L0–L3): https://lapisa.io/platform
 - Pricing & Quota: https://lapisa.io/pricing (Markdown: https://lapisa.io/pricing.md)
 - Compare (vs. Bots, Security Scanners & CI): https://lapisa.io/compare (Markdown: https://lapisa.io/compare.md)
+- Public OSS Benchmark & High-Star PR Receipts: https://lapisa.io/benchmark (Markdown: https://lapisa.io/benchmark.md)
 - Agent Skill Discovery Index (v0.2.0): https://lapisa.io/.well-known/agent-skills/index.json
 - Agent Skill (`SKILL.md`): https://lapisa.io/skills/lapisa/SKILL.md
 - Quickstart: https://lapisa.io/onboarding

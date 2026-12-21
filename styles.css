@@ -1811,6 +1811,7 @@ a {
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  vertical-align: bottom;
 }
 
 .spec-table tbody tr:last-child td {

@@ -13,6 +13,8 @@ const CANONICAL_ROUTES = new Map([
   ["/pricing.html", { mirrorPath: "/pricing.md", canonical: `${ORIGIN}/pricing` }],
   ["/compare", { mirrorPath: "/compare.md", canonical: `${ORIGIN}/compare` }],
   ["/compare.html", { mirrorPath: "/compare.md", canonical: `${ORIGIN}/compare` }],
+  ["/benchmark", { mirrorPath: "/benchmark.md", canonical: `${ORIGIN}/benchmark` }],
+  ["/benchmark.html", { mirrorPath: "/benchmark.md", canonical: `${ORIGIN}/benchmark` }],
   ["/onboarding", { mirrorPath: "/onboarding.md", canonical: `${ORIGIN}/onboarding` }],
   ["/onboarding.html", { mirrorPath: "/onboarding.md", canonical: `${ORIGIN}/onboarding` }],
   ["/docs", { mirrorPath: "/docs.md", canonical: `${ORIGIN}/docs` }],

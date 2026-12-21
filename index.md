@@ -47,11 +47,11 @@ Public pull requests
 
 ## Static evidence on real updates.
 
-Four public open-source dependency pull requests checked strictly from package surfaces and repository usage, without running builds or reading CI checks.
+Four public open-source dependency pull requests (4.4k★ to 31.5k★) checked strictly from package surfaces and repository usage, without running builds or reading CI checks.
 
-Wildhunt r89 (2026-12-19, 78 public OSS PRs across Python, npm, and Go): `0` false-safe verdicts and a `3.8%` over-strict rate. Analysis is purely static and never reads CI. Daily audits continue as we fix edge cases.
+Balanced wildhunt audits `r93–r94` (2026-12-22, 161 public OSS cards across Python, npm, and Go): `65.4%` safe auto-triage and `4.9%–7.4%` over-strict rate across two consecutive independent rounds. [Read the full benchmark & receipts →](https://lapisa.io/benchmark)
 
-### [openai/openai-agents-python#6750](https://github.com/openai/openai-agents-python/pull/6750) · Python · daytona 0.226.1 → 2.9.0
+### [openai/openai-agents-python#6750](https://github.com/openai/openai-agents-python/pull/6750) · 31.5k★ · Python · daytona 0.226.1 → 2.9.0
 
 - × **Breaking — Close for now** — Major 0.x to 2.x surface changes intersect repository calls, with yanked releases `1.0.1` and `2.0.0rc1` in the upgrade window.
 
@@ -61,7 +61,7 @@ Static diff flagged changed and removed symbols used by the repository alongside
 
 Observed outcome: `mypy` failed on `2.9.0`; maintainers rolled back the PR to `0.240.0` and later closed it unmerged.
 
-### [camunda/camunda#71742](https://github.com/camunda/camunda/pull/71742) · TypeScript · react-router 5 → 7.18.5
+### [camunda/camunda#71742](https://github.com/camunda/camunda/pull/71742) · 4.4k★ · TypeScript · react-router 5 → 7.18.5
 
 - − **Caution — Review compatibility** — Major router interface change intersects Optimize frontend usage.
 
@@ -71,25 +71,25 @@ Static surface comparison flagged incompatible `react-router` major-version chan
 
 Observed outcome: 4 frontend build and unit checks failed (`Header.tsx` TS2345), and the pull request was closed unmerged.
 
-### [anchore/kubernetes-admission-controller#320](https://github.com/anchore/kubernetes-admission-controller/pull/320) · Go · k8s.io/apimachinery v0.34.1 → v0.37.3
+### [authelia/authelia#14206](https://github.com/authelia/authelia/pull/14206) · 30.0k★ · TypeScript · @tanstack/react-table 9.3.1 → 9.3.3
 
-- − **Caution — Review compatibility** — Direct requirement `k8s.io/apiserver@v0.34.1` hits an incompatible parameter type after the bump.
-
-**Static evidence and observed outcome**
-
-Static `go/types` check caught the type mismatch between `k8s.io/apiserver@v0.34.1` and the bumped `apimachinery` version.
-
-Observed outcome: Build-Snapshot failed to compile at `validate.go:138`, and the pull request was closed unmerged.
-
-### [Kong/kong-operator#7103](https://github.com/Kong/kong-operator/pull/7103) · Go · github.com/moby/moby/api v1.57.0 → v1.57.1
-
-- ✓ **Safe — Ready to merge** — Cross-build-tag AST closure proved `types/container.Ulimit` unchanged, with `go.sum` verified.
+- ✓ **Safe — Ready to merge** — Exported contract surface intact and unchanged across `web/` workspace imports.
 
 **Static evidence and observed outcome**
 
-Static AST closure across build tags confirmed `types/container.Ulimit` and its transitive closure were unchanged, with all `go.sum` `h1:` checksums verified.
+Static package-surface diff confirmed zero removed symbols, type changes, or peer-range shifts touching the repository's `web/` workspace.
 
-Observed outcome: 109 CI checks passed and the pull request merged cleanly.
+Observed outcome: 24 CI checks passed and the pull request merged cleanly.
+
+### [open-telemetry/opentelemetry-collector#15871](https://github.com/open-telemetry/opentelemetry-collector/pull/15871) · 7.9k★ · Go · golangci-lint/v2 → v2.13.2
+
+- ✓ **Safe — Ready to merge** — Upstream removals are completely disjoint from the collector's Go import graph.
+
+**Static evidence and observed outcome**
+
+Static module-surface diff verified that removed symbols in `golangci-lint/v2` were not imported anywhere in the repository.
+
+Observed outcome: 50 CI checks passed and the pull request merged cleanly.
 
 Versioned surfaces
 

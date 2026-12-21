@@ -24,6 +24,7 @@ PAGES: list[tuple[str, str, str]] = [
     ("platform.html", "platform.md", f"{ORIGIN}/platform"),
     ("pricing.html", "pricing.md", f"{ORIGIN}/pricing"),
     ("compare.html", "compare.md", f"{ORIGIN}/compare"),
+    ("benchmark.html", "benchmark.md", f"{ORIGIN}/benchmark"),
     ("onboarding.html", "onboarding.md", f"{ORIGIN}/onboarding"),
     ("docs.html", "docs.md", f"{ORIGIN}/docs"),
     ("security.html", "security.md", f"{ORIGIN}/security"),
