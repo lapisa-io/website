@@ -202,57 +202,57 @@
               <tr>
                 <th scope="col">Repository &amp; PR</th>
                 <th scope="col">Package bump</th>
-                <th scope="col">Lapisa verdict</th>
+                <th scope="col">Verdict</th>
                 <th scope="col">Static evidence &amp; observed GitHub outcome</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><a href="https://github.com/openai/openai-agents-python/pull/6750" rel="noopener noreferrer">openai/openai-agents-python#6750</a><br>31.5k★ · Python</td>
-                <td data-label="Package bump"><code>daytona 0.226.1 → 2.9.0</code></td>
-                <td data-label="Lapisa verdict"><strong>Breaking</strong></td>
-                <td data-label="Static evidence &amp; observed GitHub outcome">Major 0.x→2.x symbol removals intersected repo calls (+ yanked <code>1.0.1</code> / <code>2.0.0rc1</code> in window). <strong>Observed:</strong> <code>mypy</code> failed; maintainers rolled back and closed unmerged.</td>
+                <td><a href="https://github.com/openai/openai-agents-python/pull/6750" rel="noopener noreferrer">openai/openai-agents-python#6750</a><span class="row-meta">31.5k stars · Python</span></td>
+                <td data-label="Package bump"><code>daytona</code><br><code class="nowrap">0.226.1 → 2.9.0</code></td>
+                <td data-label="Verdict"><span class="verdict-tag is-breaking">Breaking</span></td>
+                <td data-label="Static evidence &amp; observed GitHub outcome">Major <code>0.x → 2.x</code> symbol removals intersected repo calls (+ yanked <code>1.0.1</code> / <code>2.0.0rc1</code> in window). <strong>Observed:</strong> <code>mypy</code> failed; maintainers rolled back and closed unmerged.</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/TriliumNext/Trilium/pull/13320" rel="noopener noreferrer">TriliumNext/Trilium#13320</a><br>39.6k★ · TypeScript</td>
-                <td data-label="Package bump"><code>mermaid 12.4.1 → 13.0.0</code></td>
-                <td data-label="Lapisa verdict"><strong>Caution</strong></td>
-                <td data-label="Static evidence &amp; observed GitHub outcome">Removed package surface intersected workspace usage across <code>apps/client</code>. <strong>Observed:</strong> 5 E2E checks failed on Linux x64/arm64.</td>
+                <td><a href="https://github.com/TriliumNext/Trilium/pull/13320" rel="noopener noreferrer">TriliumNext/Trilium#13320</a><span class="row-meta">39.6k stars · TypeScript</span></td>
+                <td data-label="Package bump"><code>mermaid</code><br><code class="nowrap">12.4.1 → 13.0.0</code></td>
+                <td data-label="Verdict"><span class="verdict-tag is-caution">Caution</span></td>
+                <td data-label="Static evidence &amp; observed GitHub outcome">Removed package surface intersected workspace usage across <code>apps/client</code>. <strong>Observed:</strong> 5&nbsp;E2E checks failed on Linux x64/arm64.</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/camunda/camunda/pull/71742" rel="noopener noreferrer">camunda/camunda#71742</a><br>4.4k★ · TypeScript</td>
-                <td data-label="Package bump"><code>react-router 5 → 7.18.5</code></td>
-                <td data-label="Lapisa verdict"><strong>Caution</strong></td>
-                <td data-label="Static evidence &amp; observed GitHub outcome">Major router exports removed across Optimize client usage face. <strong>Observed:</strong> 4 frontend build/unit checks failed (<code>Header.tsx</code> TS2345); closed unmerged.</td>
+                <td><a href="https://github.com/camunda/camunda/pull/71742" rel="noopener noreferrer">camunda/camunda#71742</a><span class="row-meta">4.4k stars · TypeScript</span></td>
+                <td data-label="Package bump"><code>react-router</code><br><code class="nowrap">5 → 7.18.5</code></td>
+                <td data-label="Verdict"><span class="verdict-tag is-caution">Caution</span></td>
+                <td data-label="Static evidence &amp; observed GitHub outcome">Major router exports removed across Optimize client usage face. <strong>Observed:</strong> 4&nbsp;frontend build/unit checks failed (<code>Header.tsx</code> TS2345); closed unmerged.</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/uxlfoundation/scikit-learn-intelex/pull/3632" rel="noopener noreferrer">uxlfoundation/scikit-learn-intelex#3632</a><br>1.4k★ · Python</td>
-                <td data-label="Package bump"><code>xgboost 3.4.1 → 3.5.0</code></td>
-                <td data-label="Lapisa verdict"><strong>Breaking</strong></td>
+                <td><a href="https://github.com/uxlfoundation/scikit-learn-intelex/pull/3632" rel="noopener noreferrer">uxlfoundation/scikit-learn-intelex#3632</a><span class="row-meta">1.4k stars · Python</span></td>
+                <td data-label="Package bump"><code>xgboost</code><br><code class="nowrap">3.4.1 → 3.5.0</code></td>
+                <td data-label="Verdict"><span class="verdict-tag is-breaking">Breaking</span></td>
                 <td data-label="Static evidence &amp; observed GitHub outcome">Changed symbols intersected 2 repository call sites (<code>intersect-v2: MATCH=2</code>). <strong>Observed:</strong> <code>CI (LinuxCondaRecipe Python3.12)</code> failed.</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/home-assistant/core/pull/197820" rel="noopener noreferrer">home-assistant/core#197820</a><br>93.1k★ · Python</td>
-                <td data-label="Package bump">type stubs update</td>
-                <td data-label="Lapisa verdict"><strong>Safe</strong></td>
+                <td><a href="https://github.com/home-assistant/core/pull/197820" rel="noopener noreferrer">home-assistant/core#197820</a><span class="row-meta">93.1k stars · Python</span></td>
+                <td data-label="Package bump"><code>types-*</code><br><code class="nowrap">type stubs</code></td>
+                <td data-label="Verdict"><span class="verdict-tag is-safe">Safe</span></td>
                 <td data-label="Static evidence &amp; observed GitHub outcome">Static stub-only shape (<code>.pyi</code> only, zero runtime surface). <strong>Observed:</strong> 51/51 CI checks passed and merged cleanly.</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/apache/superset/pull/46070" rel="noopener noreferrer">apache/superset#46070</a><br>76.1k★ · Python</td>
-                <td data-label="Package bump"><code>xlsxwriter 3.2.9 → 3.3.1</code></td>
-                <td data-label="Lapisa verdict"><strong>Safe</strong></td>
+                <td><a href="https://github.com/apache/superset/pull/46070" rel="noopener noreferrer">apache/superset#46070</a><span class="row-meta">76.1k stars · Python</span></td>
+                <td data-label="Package bump"><code>xlsxwriter</code><br><code class="nowrap">3.2.9 → 3.3.1</code></td>
+                <td data-label="Verdict"><span class="verdict-tag is-safe">Safe</span></td>
                 <td data-label="Static evidence &amp; observed GitHub outcome">Zero touched surface changes across repository imports. <strong>Observed:</strong> 80/80 CI checks passed and merged cleanly.</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/authelia/authelia/pull/14206" rel="noopener noreferrer">authelia/authelia#14206</a><br>30.0k★ · TypeScript</td>
-                <td data-label="Package bump"><code>@tanstack/react-table 9.3.1 → 9.3.3</code></td>
-                <td data-label="Lapisa verdict"><strong>Safe</strong></td>
+                <td><a href="https://github.com/authelia/authelia/pull/14206" rel="noopener noreferrer">authelia/authelia#14206</a><span class="row-meta">30.0k stars · TypeScript</span></td>
+                <td data-label="Package bump"><code>@tanstack/react-table</code><br><code class="nowrap">9.3.1 → 9.3.3</code></td>
+                <td data-label="Verdict"><span class="verdict-tag is-safe">Safe</span></td>
                 <td data-label="Static evidence &amp; observed GitHub outcome">Exported contract face intact and unchanged across <code>web/</code> workspace. <strong>Observed:</strong> 24/24 CI checks passed and merged cleanly.</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/open-telemetry/opentelemetry-collector/pull/15871" rel="noopener noreferrer">open-telemetry/opentelemetry-collector#15871</a><br>7.9k★ · Go</td>
-                <td data-label="Package bump"><code>golangci-lint/v2 → v2.13.2</code></td>
-                <td data-label="Lapisa verdict"><strong>Safe</strong></td>
+                <td><a href="https://github.com/open-telemetry/opentelemetry-collector/pull/15871" rel="noopener noreferrer">open-telemetry/opentelemetry-collector#15871</a><span class="row-meta">7.9k stars · Go</span></td>
+                <td data-label="Package bump"><code>golangci-lint/v2</code><br><code class="nowrap">→ v2.13.2</code></td>
+                <td data-label="Verdict"><span class="verdict-tag is-safe">Safe</span></td>
                 <td data-label="Static evidence &amp; observed GitHub outcome">Upstream removals present but disjoint from repository imports. <strong>Observed:</strong> 50/50 CI checks passed and merged cleanly.</td>
               </tr>
             </tbody>

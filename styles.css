@@ -1841,6 +1841,35 @@ a {
   overflow-wrap: anywhere;
 }
 
+.spec-table .row-meta {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+}
+
+.spec-table .nowrap {
+  white-space: nowrap;
+}
+
+.spec-table .verdict-tag {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.spec-table .verdict-tag.is-breaking { color: var(--terracotta); }
+.spec-table .verdict-tag.is-caution { color: var(--amber-text); }
+.spec-table .verdict-tag.is-safe { color: var(--mineral); }
+
+.example-receipt {
+  display: flex;
+  flex-direction: column;
+}
+
+.example-receipt .evidence {
+  margin-top: auto;
+}
+
 .status-note {
   display: inline-block;
   margin-bottom: var(--space-3);
