@@ -1,0 +1,16 @@
+compare.html
+  h_8bafa3c1715b8c 140-142,146-148,152-154,158-160,215-216,220-221,225-226,230-231,235-236
+styles.css
+  h_8bafa3c1715b8c 2147-2157
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0b906caac0c503b7ea81e29eacd633f6834f7644",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
