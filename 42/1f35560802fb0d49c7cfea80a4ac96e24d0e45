@@ -1,0 +1,21 @@
+benchmark.html
+  s_83a2420ef0d95e::t_53d3f062a476d7 205,211-214,217-220,223-226,229-231,235-237,241-243,247-249,253-255
+styles.css
+  s_83a2420ef0d95e::t_323c1ad3bdbdcb 1844-1872
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "421f35560802fb0d49c7cfea80a4ac96e24d0e45",
+  "prompts": {},
+  "sessions": {
+    "s_83a2420ef0d95e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec7d4383-0a97-43dc-a39e-64f611f70b6a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
