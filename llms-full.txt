@@ -90,7 +90,7 @@ Evaluated strictly from static package surfaces and repository usage (CI and mer
    - **Observed outcome:** 109 CI checks passed and the pull request merged cleanly.
 
 ### Daily Public Audit Baseline
-In Wildhunt r89 (2026-12-19, 78 public OSS PRs across Python, npm, and Go), `0` updates were wrongly marked safe and `3.8%` were held more strictly than needed (a second Dec 19 round measured `10.4%` over-strict with `0` false-safe). On Dec 20, our daily audit caught `1` false-safe (an Expo SDK React Native version pin) and shipped a fix the same day.
+In balanced Wildhunt rounds `r93–r94` (2026-12-22, 161 public OSS cards across Python, npm, and Go), Lapisa measured `65.4%` safe auto-triage and a `4.9%–7.4%` over-strict rate across two consecutive independent rounds, shipping same-day fixes for every edge case surfaced (Expo SDK pins on Dec 20; compiled-CLI launcher shims such as `pyrefly`/`ty` on Dec 22). Full numbers, clickable high-star PR receipts, and explicit failure boundaries: https://lapisa.io/benchmark (Markdown: https://lapisa.io/benchmark.md).
 
 ---
 

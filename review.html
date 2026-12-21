@@ -187,7 +187,7 @@
           </div>
           <div class="examples-meta">
             <p class="lead">Four public open-source pull requests evaluated strictly from static package surfaces and repository usage. GitHub CI and merge state are recorded separately afterward.</p>
-            <p class="baseline-note">Daily public audit: in Wildhunt r89 (2026-12-19, 78 public OSS PRs), <code>0</code> updates were wrongly marked safe and <code>3.8%</code> were held more strictly than needed (a second Dec 19 round measured <code>10.4%</code> over-strict with <code>0</code> false-safe). On Dec 20 our daily audit caught <code>1</code> false-safe (an Expo SDK React Native version pin) and we shipped a fix the same day.</p>
+            <p class="baseline-note">Daily public audit: balanced wildhunt rounds <code>r93–r94</code> (2026-12-22, 161 public OSS cards across Python, npm, and Go) measured <code>65.4%</code> safe auto-triage and a <code>4.9%–7.4%</code> over-strict rate across two consecutive independent rounds, with same-day fixes for every edge case surfaced (including Expo SDK pins on Dec 20 and compiled-CLI launcher shims on Dec 22). <a href="/benchmark">See full benchmark &amp; clickable PR receipts →</a></p>
           </div>
         </div>
 
@@ -391,6 +391,7 @@
               <a href="/platform">Platform</a>
               <a href="/pricing">Pricing</a>
               <a href="/compare">Compare</a>
+              <a href="/benchmark">Benchmark</a>
               <a href="/onboarding">Quickstart</a>
               <a href="/docs">Docs</a>
               <a href="/security">Security</a>
