@@ -20,7 +20,8 @@ Agent setup & diagnostics runbook: https://lapisa.io/setup.md
 ## Agent Setup & Markdown Mirrors
 
 - **Executable Setup Runbook:** https://lapisa.io/setup.md (local manifest pre-check, human GitHub App install handoff, SACUBA troubleshooting, and Early Access submission).
-- **Markdown Negotiation:** Any canonical page supports HTTP `Accept: text/markdown` or direct `.md` mirrors: `/index.md`, `/review.md`, `/platform.md`, `/onboarding.md`, `/docs.md`, `/security.md`, `/privacy.md`, and `/terms.md`.
+- **Agent Support & Pre-Diagnosis Runbook:** https://lapisa.io/support/agent.md (5-step pre-diagnosis, policy wall, and redacted human escalation template).
+- **Markdown Negotiation:** Any canonical page supports HTTP `Accept: text/markdown` or direct `.md` mirrors: `/index.md`, `/review.md`, `/platform.md`, `/pricing.md`, `/onboarding.md`, `/docs.md`, `/security.md`, `/privacy.md`, and `/terms.md`.
 
 ## Live Today: L0 Dependency PR Review
 
@@ -69,6 +70,7 @@ If you want to register interest in L1, L2 (`api.lapisa.io`), or L3, send an HTT
 - [Home](https://lapisa.io/): Overview, quiet decisions, public PR examples, release lineage, and four-layer horizon
 - [PR Review (L0)](https://lapisa.io/review): SACUBA verdict rubric, public OSS PR examples, ecosystem scope, quota, and FAQ
 - [Platform & Roadmap (L0–L3)](https://lapisa.io/platform): L1 archive specimens, L2 API/MCP and L3 On-Prem plans, and Early Access form
+- [Pricing & Quota](https://lapisa.io/pricing): Free Public Beta ($0, 20 dependency-PR reviews/day per installation resetting 00:00 UTC), planned OSS free tier, and Early Access status (Markdown: https://lapisa.io/pricing.md)
 - [Quickstart](https://lapisa.io/onboarding): 30-second GitHub App setup guide
 - [Docs](https://lapisa.io/docs): Supported manifests, Dashboard and Check Run settings, troubleshooting FAQ, coding agent schemas, and scope boundaries
 - [Security & Privacy](https://lapisa.io/security): Exact 7 permissions, static execution boundary, tenant isolation, AI boundaries, and deletion timelines

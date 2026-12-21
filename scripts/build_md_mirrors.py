@@ -22,6 +22,7 @@ PAGES: list[tuple[str, str, str]] = [
     ("index.html", "index.md", f"{ORIGIN}/"),
     ("review.html", "review.md", f"{ORIGIN}/review"),
     ("platform.html", "platform.md", f"{ORIGIN}/platform"),
+    ("pricing.html", "pricing.md", f"{ORIGIN}/pricing"),
     ("onboarding.html", "onboarding.md", f"{ORIGIN}/onboarding"),
     ("docs.html", "docs.md", f"{ORIGIN}/docs"),
     ("security.html", "security.md", f"{ORIGIN}/security"),

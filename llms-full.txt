@@ -172,8 +172,11 @@ Humans, CLI tools, and coding agents can register Early Access interest for L1, 
 - Home: https://lapisa.io/
 - Dependency PR Review (L0): https://lapisa.io/review
 - Platform & Roadmap (L0–L3): https://lapisa.io/platform
+- Pricing & Quota: https://lapisa.io/pricing (Markdown: https://lapisa.io/pricing.md)
 - Quickstart: https://lapisa.io/onboarding
 - Technical Reference (Docs): https://lapisa.io/docs
+- Agent Setup Runbook: https://lapisa.io/setup.md
+- Agent Support & Pre-Diagnosis Runbook: https://lapisa.io/support/agent.md
 - Security & Privacy: https://lapisa.io/security
 - Privacy Policy: https://lapisa.io/privacy
 - Terms of Service: https://lapisa.io/terms
