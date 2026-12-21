@@ -137,27 +137,27 @@
             <tbody>
               <tr>
                 <td>Lapisa</td>
-                <td>Does this Python, JS/TS, or Go bump break symbols, signatures, or manifest contracts our repo uses?</td>
-                <td><strong>Yes.</strong> Static AST, <code>.d.ts</code>, Go <code>go/types</code>, floor, and peer-range intersection with <code>safe</code> / <code>caution</code> / <code>breaking</code> / <code>unknown</code> verdicts.</td>
-                <td><strong>No.</strong> Static inspection of wheels, tarballs, module archives, and repo files only.</td>
+                <td data-label="Primary question answered">Does this Python, JS/TS, or Go bump break symbols, signatures, or manifest contracts our repo uses?</td>
+                <td data-label="Diffs package API vs. your call sites?"><strong>Yes.</strong> Static AST, <code>.d.ts</code>, Go <code>go/types</code>, floor, and peer-range intersection with <code>safe</code> / <code>caution</code> / <code>breaking</code> / <code>unknown</code> verdicts.</td>
+                <td data-label="Runs repo or package code?"><strong>No.</strong> Static inspection of wheels, tarballs, module archives, and repo files only.</td>
               </tr>
               <tr>
                 <td>Dependabot &amp; Renovate</td>
-                <td>Which dependencies have newer versions, and what PR updates our lockfile?</td>
-                <td><strong>No.</strong> Opens PRs and attaches release notes or aggregate community CI compatibility scores, without inspecting your symbol calls.</td>
-                <td>Runs package managers to resolve and rewrite lockfiles.</td>
+                <td data-label="Primary question answered">Which dependencies have newer versions, and what PR updates our lockfile?</td>
+                <td data-label="Diffs package API vs. your call sites?"><strong>No.</strong> Opens PRs and attaches release notes or aggregate community CI compatibility scores, without inspecting your symbol calls.</td>
+                <td data-label="Runs repo or package code?">Runs package managers to resolve and rewrite lockfiles.</td>
               </tr>
               <tr>
                 <td>Snyk, Socket &amp; OSV-Scanner</td>
-                <td>Does this version contain a CVE, malware, install-script risk, or license issue?</td>
-                <td><strong>No.</strong> Flags advisories and supply-chain signals; does not check routine breaking API removals or signature drift.</td>
-                <td>Static / metadata scanning (some Snyk modes resolve build graphs).</td>
+                <td data-label="Primary question answered">Does this version contain a CVE, malware, install-script risk, or license issue?</td>
+                <td data-label="Diffs package API vs. your call sites?"><strong>No.</strong> Flags advisories and supply-chain signals; does not check routine breaking API removals or signature drift.</td>
+                <td data-label="Runs repo or package code?">Static / metadata scanning (some Snyk modes resolve build graphs).</td>
               </tr>
               <tr>
                 <td>GitHub Actions / CI</td>
-                <td>Do our configured build, lint, and test suites pass right now?</td>
-                <td><strong>Indirectly.</strong> Catches breakage only along code paths your tests execute and compile.</td>
-                <td><strong>Yes.</strong> Executes installers, compilers, and test runners.</td>
+                <td data-label="Primary question answered">Do our configured build, lint, and test suites pass right now?</td>
+                <td data-label="Diffs package API vs. your call sites?"><strong>Indirectly.</strong> Catches breakage only along code paths your tests execute and compile.</td>
+                <td data-label="Runs repo or package code?"><strong>Yes.</strong> Executes installers, compilers, and test runners.</td>
               </tr>
             </tbody>
           </table>
@@ -212,28 +212,28 @@
             <tbody>
               <tr>
                 <td>CVEs &amp; advisories</td>
-                <td>Core focus (multi-database CVE, reachability on paid tiers, triage workflows).</td>
-                <td>Checks OSV advisories for target versions so a <code>safe</code> verdict never clears a newly introduced advisory.</td>
+                <td data-label="Snyk / Socket / OSV-Scanner">Core focus (multi-database CVE, reachability on paid tiers, triage workflows).</td>
+                <td data-label="Lapisa">Checks OSV advisories for target versions so a <code>safe</code> verdict never clears a newly introduced advisory.</td>
               </tr>
               <tr>
                 <td>Malware &amp; supply chain</td>
-                <td>Core focus for Socket (install scripts, network calls, typosquatting, maintainer changes).</td>
-                <td>Out of scope. Keep Socket or your security scanner for supply-chain defense.</td>
+                <td data-label="Snyk / Socket / OSV-Scanner">Core focus for Socket (install scripts, network calls, typosquatting, maintainer changes).</td>
+                <td data-label="Lapisa">Out of scope. Keep Socket or your security scanner for supply-chain defense.</td>
               </tr>
               <tr>
                 <td>Breaking API &amp; type changes</td>
-                <td>Not covered.</td>
-                <td>Core focus: removed exports, signature/default changes, ESM/CJS <code>exports</code> shifts, Go struct/interface drift, intersected against your call sites.</td>
+                <td data-label="Snyk / Socket / OSV-Scanner">Not covered.</td>
+                <td data-label="Lapisa">Core focus: removed exports, signature/default changes, ESM/CJS <code>exports</code> shifts, Go struct/interface drift, intersected against your call sites.</td>
               </tr>
               <tr>
                 <td>Runtime floors &amp; peer ranges</td>
-                <td>Not covered.</td>
-                <td>Core focus: flags <code>requires-python</code>, <code>engines.node</code>, and npm peer conflicts against the repo's declared floor.</td>
+                <td data-label="Snyk / Socket / OSV-Scanner">Not covered.</td>
+                <td data-label="Lapisa">Core focus: flags <code>requires-python</code>, <code>engines.node</code>, and npm peer conflicts against the repo's declared floor.</td>
               </tr>
               <tr>
                 <td>Pricing today</td>
-                <td>Free tiers for OSS; per-seat or per-developer commercial tiers for private repos.</td>
-                <td><strong>$0 during Public Beta</strong> for public and private repos (up to 20 dependency-PR reviews/day per installation, resetting <code>00:00 UTC</code>); planned free for public OSS.</td>
+                <td data-label="Snyk / Socket / OSV-Scanner">Free tiers for OSS; per-seat or per-developer commercial tiers for private repos.</td>
+                <td data-label="Lapisa"><strong>$0 during Public Beta</strong> for public and private repos (up to 20 dependency-PR reviews/day per installation, resetting <code>00:00 UTC</code>); planned free for public OSS.</td>
               </tr>
             </tbody>
           </table>

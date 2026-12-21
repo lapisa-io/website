@@ -2144,4 +2144,15 @@ a {
   .spec-table td:first-child {
     white-space: normal;
   }
+
+  .spec-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-top: var(--space-2);
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
 }
