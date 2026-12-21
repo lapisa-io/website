@@ -26,9 +26,3 @@
 /*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
-  Content-Signal: ai-train=yes, search=yes, ai-input=yes
-
-/support/*.md
-  Content-Type: text/markdown; charset=utf-8
-  X-Robots-Tag: noindex
-  Content-Signal: ai-train=yes, search=yes, ai-input=yes
