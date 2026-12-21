@@ -1,0 +1,52 @@
+.well-known/agent-skills/index.json
+  h_8bafa3c1715b8c 1-12
+compare.html
+  h_8bafa3c1715b8c 1-345
+compare.md
+  h_8bafa3c1715b8c 1-101
+docs.html
+  h_8bafa3c1715b8c 158,314-315
+docs.md
+  h_8bafa3c1715b8c 33
+functions/_middleware.js
+  h_8bafa3c1715b8c 14-15,124-127,146
+index.html
+  h_8bafa3c1715b8c 333-334
+llms-full.txt
+  h_8bafa3c1715b8c 176-178
+llms.txt
+  h_8bafa3c1715b8c 24-25,75
+onboarding.html
+  h_8bafa3c1715b8c 161-162
+platform.html
+  h_8bafa3c1715b8c 331-332
+pricing.html
+  h_8bafa3c1715b8c 250
+privacy.html
+  h_8bafa3c1715b8c 191-192
+review.html
+  h_8bafa3c1715b8c 392-393
+scripts/build_md_mirrors.py
+  h_8bafa3c1715b8c 26
+security.html
+  h_8bafa3c1715b8c 7,23,302-303
+security.md
+  h_8bafa3c1715b8c 3
+sitemap.xml
+  h_8bafa3c1715b8c 19-22
+skills/lapisa/SKILL.md
+  h_8bafa3c1715b8c 1-72
+terms.html
+  h_8bafa3c1715b8c 174-175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "24ea66a5dd6b41860dde7fd75587e91eeacec41e",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
