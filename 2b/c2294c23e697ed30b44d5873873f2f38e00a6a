@@ -1,0 +1,40 @@
+404.html
+  h_8bafa3c1715b8c 37-64
+benchmark.html
+  h_8bafa3c1715b8c 85-112
+compare.html
+  h_8bafa3c1715b8c 93-120
+docs.html
+  h_8bafa3c1715b8c 95-122
+index.html
+  h_8bafa3c1715b8c 86-113
+onboarding.html
+  h_8bafa3c1715b8c 69-96
+platform.html
+  h_8bafa3c1715b8c 72-99
+pricing.html
+  h_8bafa3c1715b8c 108-135
+privacy.html
+  h_8bafa3c1715b8c 53-80
+review.html
+  h_8bafa3c1715b8c 106-133
+security.html
+  h_8bafa3c1715b8c 53-80
+styles.css
+  h_8bafa3c1715b8c 195-307,1607,1610,1614-1619
+terms.html
+  h_8bafa3c1715b8c 53-80
+thanks.html
+  h_8bafa3c1715b8c 37-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2bc2294c23e697ed30b44d5873873f2f38e00a6a",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
