@@ -1,0 +1,62 @@
+.well-known/agent-skills/index.json
+  h_8bafa3c1715b8c 9
+benchmark.html
+  h_8bafa3c1715b8c 64,67,311,318,323,328,333,366,393-394
+benchmark.md
+  h_8bafa3c1715b8c 79,104,122,124
+docs.html
+  h_8bafa3c1715b8c 283,290,310,318,323
+docs.md
+  h_8bafa3c1715b8c 96,98,103,110,117
+functions/interest.js
+  h_8bafa3c1715b8c 4-19,21-26,30-37,205,230-231,235,239,284,307,327
+index.html
+  h_8bafa3c1715b8c 53-55,319,327
+index.md
+  h_8bafa3c1715b8c 114,116-119
+llms-full.txt
+  h_8bafa3c1715b8c 28,128,130,132-133,136-137,143,151,157,163,173-174
+llms.txt
+  h_8bafa3c1715b8c 17,27,42,44,46-48,52,59,65,71-73
+platform.html
+  h_8bafa3c1715b8c 6-7,15-16,23-24,35-36,43-45,108,110,116,120-123,136,138,140-141,144-145,148-149,152-153,159-160,163-164,171,175,192-193,197-198,202,206,219,232,238-239,242-243,248,265-266,269-271,274,284,296,300,305,310,320,322-325
+platform.md
+  h_8bafa3c1715b8c 2-3,9,13,15,17,23,25-28,30,36,42,48,58,66,68,80,82,84,88,94,98,105,112,119
+pricing.html
+  h_8bafa3c1715b8c 44-46,99,155,157,178,191-192,263,274
+pricing.md
+  h_8bafa3c1715b8c 9,13,23,37,39,79,83
+review.html
+  h_8bafa3c1715b8c 6-7,15,23,33-35,142,172,406
+review.md
+  h_8bafa3c1715b8c 2-3,9,27,145
+security.html
+  h_8bafa3c1715b8c 294
+security.md
+  h_8bafa3c1715b8c 88
+setup.md
+  h_8bafa3c1715b8c 9,60,62,71,78
+skills/lapisa/SKILL.md
+  h_8bafa3c1715b8c 14,17,57,64
+styles.css
+  h_8bafa3c1715b8c 894-903,1038
+support/agent.md
+  h_8bafa3c1715b8c 47
+terms.html
+  h_8bafa3c1715b8c 90,130,143-144
+terms.md
+  h_8bafa3c1715b8c 13,31,35
+thanks.html
+  h_8bafa3c1715b8c 79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dc158762ce61765dfe8e33ef1e4f3ca57a5cccf1",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
