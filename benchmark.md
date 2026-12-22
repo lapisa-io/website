@@ -14,32 +14,32 @@ Every engine release is audited against fresh public GitHub dependency pull requ
 
 [Install on GitHub](https://lapisa.io/go/install?src=benchmark) · [Compare vs. bots & CI](https://lapisa.io/compare)
 
-Sections: [Latest balanced audit (r93–r94)](https://lapisa.io/benchmark#scorecard) · [High-star PR receipts](https://lapisa.io/benchmark#receipts) · [vs. Compatibility Score](https://lapisa.io/benchmark#compat-score) · [Honest limits & fixes](https://lapisa.io/benchmark#limits)
+Sections: [Latest 3-round audit (r96–r98)](https://lapisa.io/benchmark#scorecard) · [High-star PR receipts](https://lapisa.io/benchmark#receipts) · [vs. Compatibility Score](https://lapisa.io/benchmark#compat-score) · [Honest limits & fixes](https://lapisa.io/benchmark#limits)
 
 01 · Latest balanced wildhunt audit
 
-## Two consecutive independent rounds under 10% over-strict.
+## Three consecutive balanced rounds under 10% over-strict.
 
-Round `r94` (2026-12-22, engine `c0db1474e`) audited **81 dependency cards** across **58 live public PRs** and **49 repositories** with **0 overlap** with round `r93` (80 cards, 2026-12-22). Sampling strata are balanced across ecosystems: 30 Python (Dependabot, Renovate, web, data science), 30 npm/TypeScript (Dependabot, Renovate, TS apps), and 20 Go (Renovate, cloud/infra).
+Rounds `r96–r98` (2026-12-22, engine `cc7c09c35`) audited **235 unique dependency cards** across **180 live public PRs** and **141 repositories** (246 card flights across the three rounds). Sampling strata are balanced across ecosystems: 30 Python (Dependabot, Renovate, web, data science), 30 npm/TypeScript (Dependabot, Renovate, TS apps), and 20 Go (Renovate, cloud/infra).
 
-| Ecosystem (r94) | Cards | Safe | Breaking | Caution | Unknown |
+| Ecosystem (r96–r98) | Cards | Safe | Breaking | Caution | Unknown |
 | --- | --- | --- | --- | --- | --- |
-| Python | 29 | **19 (65.5%)** | 2 | 7 | 1 |
-| npm / TypeScript | 31 | **20 (64.5%)** | 0 | 7 | 4 |
-| Go | 21 | **14 (66.7%)** | 0 | 7 | 0 |
-| Total (r94) | **81** | **53 (65.4%)** | **2 (2.5%)** | **21 (25.9%)** | **5 (6.2%)** |
+| Python | 86 | **60 (69.8%)** | 2 | 23 | 1 |
+| npm / TypeScript | 91 | **57 (62.6%)** | 2 | 24 | 8 |
+| Go | 58 | **38 (65.5%)** | 0 | 19 | 1 |
+| Total (r96–r98) | **235** | **155 (66.0%)** | **4 (1.7%)** | **66 (28.1%)** | **10 (4.3%)** |
 
-### Over-strict rate: 4.9%–7.4%
+### Over-strict upper bound: 4.9% (3 rounds)
 
-Across the 81 cards in `r94`, 4 to 6 cautions (`4.9%–7.4%`) were over-strict on clean merges; the remaining 15–17 cautions flagged genuine compile breaks, failing CI suites, Go toolchain floor jumps, or unpinned binary linters. Paired with `r93` (`5.0%` across 80 cards), that is two independent rounds below our 10% ceiling.
+Counting every `caution` card whose PR passed CI as an upper bound on over-strictness: `r96` measured `3/90 (3.3%)`, `r97` measured `7/80 (8.8%)`, and `r98` measured `2/76 (2.6%)` — `12/246 (4.9%)` combined across three consecutive balanced rounds under our 10% ceiling.
 
-### 65% safe auto-triage across all 3 ecosystems
+### 66.0% safe auto-triage across all 3 ecosystems
 
-Roughly two-thirds of real Dependabot and Renovate bumps across Python (`65.5%`), npm/TypeScript (`64.5%`), and Go (`66.7%`) clear static surface checks cleanly, letting maintainers focus manual review on the minority that touch changed symbols, types, or floors.
+Two-thirds of real Dependabot and Renovate bumps across Python (`69.8%`), npm/TypeScript (`62.6%`), and Go (`65.5%`) clear static surface checks cleanly, letting maintainers focus review on the minority that touch changed symbols, types, or toolchain floors.
 
-### 0 new pathology classes
+### 122 tracked pathology classes
 
-Our automated pathology registry tracks 114 known static-analysis failure shapes. Round `r94` produced `0` new unmodeled pathology classes across 49 previously unseen repositories.
+Our automated pathology registry catalogs 122 distinct static-analysis failure shapes discovered in the wild — including whole-module TypeScript removals (`createSourceFile`, `transpileModule`) and Go interface method gains surfaced during `r96–r98`.
 
 ### Zero CI leakage by construction
 
@@ -83,15 +83,23 @@ GitHub's Dependabot Compatibility Score badge is a useful crowd signal — it sh
 | 98% crowd pass, 1% rare API | Badge stays green even if your repo calls the one removed or changed function. | Flags `breaking` or `caution` with the exact symbol and file path in your repo. |
 | Private / internal usage patterns | Cannot inspect private repositories' call graphs or toolchain floors. | Inspects your repository's own imports, `requires-python`, `engines.node`, and `go.mod` floors. |
 
-04 · Radical honesty & what r94 taught us
+04 · Radical honesty & what wildhunt taught us
 
-## Every audit surfaces edge cases — we publish them too.
+## Every audit surfaces edge cases — we publish and fix them too.
 
-Benchmarks that hide edge cases are marketing, not engineering. When we opened the real GitHub Actions logs for every `safe` card in round `r94` that had a red CI job, we found two instructive cases:
+Benchmarks that hide edge cases are marketing, not engineering. We open the real GitHub Actions logs for every `safe` card that has a failing CI job; every real static gap caught during `r94–r98` received a same-day deterministic engine fix:
 
-### Caught & fixed: compiled-CLI launcher shims (`pyrefly`, `ty`)
+### Caught & fixed: Python subclass method overrides (`cc7c09c35`)
 
-In [LedFx/LedFx#2376](https://github.com/LedFx/LedFx/pull/2376) (`pyrefly 1.3.2 → 1.5.2`), Meta's Rust type checker shipped a 2-file Python launcher shim (`__init__.py` / `__main__.py`) in front of a 34 MB binary in `*.data/scripts/`. That bypassed our compiled-tool gate while `pyrefly check` reported 61 new type errors. We fixed the entire class generically by detecting `[tool.maturin] bindings = "bin"` and native binaries in `*.data/scripts/` and routing them into our compiled-tool rule (C20-B).
+In `r95`, [disafronov/skilled#207](https://github.com/disafronov/skilled/pull/207) (`django-telegram-q2 1.1.2 → 2.0.1`) subclassed `BaseWorker` and overrode `def process(...)`, whose upstream signature changed (`raw_input → updates`). Our usage collector lacked `ClassDef` override tracking. Fixed the same day via `UsageScan.subclass_overrides` intersecting `signature_change` findings — flipping the live replay from `safe` to `breaking`.
+
+### Caught & fixed: dev-manifest sibling pin conflicts (`35825a31e`)
+
+In `r98`, [madcowGit/evohome-gui#19](https://github.com/madcowGit/evohome-gui/pull/19) bumped `pytest 9.0.3 → 9.1.1` inside `requirements_dev.txt` while sibling pin `pytest-homeassistant-custom-component==0.13.375` in the same file required `pytest==9.0.3` (`pip ResolutionImpossible`). Fixed the same day by checking exact sibling pins in the edited requirements manifest for unconditional `Requires-Dist` exclusions (`PARENT-RANGE-EXCLUDES`).
+
+### Caught & fixed: compiled-CLI launcher shims (`c16c204df`)
+
+In `r94`, [LedFx/LedFx#2376](https://github.com/LedFx/LedFx/pull/2376) (`pyrefly 1.3.2 → 1.5.2`) shipped a 2-file Python launcher shim in front of a 34 MB binary in `*.data/scripts/`, bypassing our compiled-tool gate. Fixed generically by detecting `[tool.maturin] bindings = "bin"` and native binaries in `*.data/scripts/` and routing them into our compiled-tool rule (C20-B).
 
 ### Explicit L0 boundary: wire-protocol behavior changes (`undici 6 → 8`)
 

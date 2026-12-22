@@ -49,7 +49,7 @@ Public pull requests
 
 Four public open-source dependency pull requests (4.4k★ to 31.5k★) checked strictly from package surfaces and repository usage, without running builds or reading CI checks.
 
-Balanced wildhunt audits `r93–r94` (2026-12-22, 161 public OSS cards across Python, npm, and Go): `65.4%` safe auto-triage and `4.9%–7.4%` over-strict rate across two consecutive independent rounds. [Read the full benchmark & receipts →](https://lapisa.io/benchmark)
+Balanced wildhunt audits `r96–r98` (2026-12-22, 235 unique public OSS cards across Python, npm, and Go): `66.0%` safe auto-triage and `4.9%` over-strict upper bound across three consecutive independent rounds. [Read the full benchmark & receipts →](https://lapisa.io/benchmark)
 
 ### [openai/openai-agents-python#6750](https://github.com/openai/openai-agents-python/pull/6750) · 31.5k★ · Python · daytona 0.226.1 → 2.9.0
 

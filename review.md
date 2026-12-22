@@ -41,7 +41,7 @@ Public pull requests
 
 Four public open-source pull requests evaluated strictly from static package surfaces and repository usage. GitHub CI and merge state are recorded separately afterward.
 
-Daily public audit: balanced wildhunt rounds `r93–r94` (2026-12-22, 161 public OSS cards across Python, npm, and Go) measured `65.4%` safe auto-triage and a `4.9%–7.4%` over-strict rate across two consecutive independent rounds, with same-day fixes for every edge case surfaced (including Expo SDK pins on Dec 20 and compiled-CLI launcher shims on Dec 22). [See full benchmark & clickable PR receipts →](https://lapisa.io/benchmark)
+Daily public audit: balanced wildhunt rounds `r96–r98` (2026-12-22, 235 unique public OSS cards across Python, npm, and Go) measured `66.0%` safe auto-triage and a `4.9%` over-strict upper bound across three consecutive rounds (`3.3%`, `8.8%`, `2.6%`), with same-day deterministic fixes for every static gap surfaced (compiled-CLI shims `c16c204df`, Python subclass overrides `cc7c09c35`, and dev-manifest sibling pins `35825a31e`). [See full benchmark & clickable PR receipts →](https://lapisa.io/benchmark)
 
 ### [openai/openai-agents-python#6750](https://github.com/openai/openai-agents-python/pull/6750) · Python · daytona 0.226.1 → 2.9.0
 
