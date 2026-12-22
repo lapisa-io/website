@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zero-cloaking SSOT HTML -> Markdown mirror compiler for lapisa.io.
 
-Compiles the 8 canonical public HTML pages into semantically identical static
+Compiles the 11 canonical public HTML pages into semantically identical static
 `.md` mirrors in the repository root using Python 3 stdlib only.
 """
 
@@ -290,8 +290,21 @@ def render_pre(node: Node) -> str:
     code_node = find_first(node, "code")
     text = raw_text(code_node if code_node is not None else node)
     text = text.strip("\n")
+    lang = ""
+    for candidate in (code_node, node):
+        if candidate is None:
+            continue
+        if candidate.attrs.get("data-lang", "").strip():
+            lang = candidate.attrs["data-lang"].strip()
+            break
+        for cls in sorted(candidate.classes()):
+            if cls.startswith("language-") and len(cls) > len("language-"):
+                lang = cls[len("language-"):]
+                break
+        if lang:
+            break
     fence = "````" if "```" in text else "```"
-    return f"{fence}\n{text}\n{fence}"
+    return f"{fence}{lang}\n{text}\n{fence}"
 
 
 def render_dl(node: Node, canonical: str) -> str:

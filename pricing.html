@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#f3efe6">
   <link rel="canonical" href="https://lapisa.io/pricing">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" href="/pricing.md" title="Markdown mirror">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Index">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
@@ -33,11 +34,14 @@
         "url": "https://lapisa.io/pricing",
         "name": "Pricing & Public Beta Quota — Lapisa",
         "description": "Plain Public Beta pricing, daily dependency-PR review quota, open-source commitment, and Early Access status for Lapisa.",
-        "dateModified": "2026-12-21"
+        "isPartOf": {
+          "@id": "https://lapisa.io/#website"
+        },
+        "dateModified": "2026-12-22"
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://lapisa.io/pricing#app",
+        "@id": "https://lapisa.io/#l0-pr-review",
         "name": "Lapisa Dependency PR Review",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "GitHub",
@@ -59,7 +63,7 @@
             "name": "How much does Lapisa cost today?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "$0 during Public Beta. Both public and private GitHub repositories are free with no credit card, no seat limits, and no per-repository fees, up to 20 dependency-PR reviews per GitHub App installation per day (resetting daily at 00:00 UTC)."
+              "text": "$0 during Public Beta. Both public and private GitHub repositories are free with no credit card, no seat limits, and no per-repository fees, up to 20 dependency-PR reviews per installation per day (resetting daily at 00:00 UTC)."
             }
           },
           {
@@ -80,10 +84,18 @@
           },
           {
             "@type": "Question",
-            "name": "How do I request a higher daily quota?",
+            "name": "What happens when an installation reaches 20 reviews in one day?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Organization and repository admins can click Request higher quota inside app.lapisa.io or email hello@lapisa.io with their GitHub organization or repository scope."
+              "text": "Additional dependency PR reviews wait until the daily reset at 00:00 UTC, or an admin can request a higher daily limit in one click inside app.lapisa.io (or via hello@lapisa.io). Lapisa never blocks your merge queue unexpectedly in default advisory mode."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are paid commercial plans or enterprise SLAs finalized yet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not yet. During Public Beta we are measuring real usage and working with Early Access teams on commercial team plans, Hosted API/MCP (api.lapisa.io), and self-hosted On-Prem deployments. We will give advance notice before any paid tier is introduced."
             }
           }
         ]

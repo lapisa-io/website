@@ -45,7 +45,7 @@ Manage organization and per-repository defaults in [app.lapisa.io](https://app.l
 
 Dependabot or Renovate is never required. If you want automated dependency PRs later, copy the relevant ecosystem blocks below or use the pre-filled link inside [app.lapisa.io](https://app.lapisa.io/) (Lapisa never commits to your repository):
 
-```
+```yaml
 version: 2
 updates:
   # Python
@@ -97,9 +97,12 @@ L0 Dependency PR Review is live today. L1 Archive, L2 Compatibility API & MCP (`
 
 - **/llms.txt:** Compact plain-text index of live L0 capabilities, Early Access layer status, and canonical URLs. [Read /llms.txt](https://lapisa.io/llms.txt)
 - **/llms-full.txt:** Full plain-text technical reference with verdict definitions, supported manifests, permissions, and verified OSS examples. [Read /llms-full.txt](https://lapisa.io/llms-full.txt)
+- **Accept: text/markdown:** Every canonical page supports HTTP `Accept: text/markdown` content negotiation and direct static `.md` mirrors (for example [/pricing.md](https://lapisa.io/pricing.md), [/benchmark.md](https://lapisa.io/benchmark.md), and [/docs.md](https://lapisa.io/docs.md)).
+- **/setup.md & /support/agent.md:** Executable agent setup runbook ([/setup.md](https://lapisa.io/setup.md)) and 5-step pre-diagnosis support checklist ([/support/agent.md](https://lapisa.io/support/agent.md)).
+- **Agent Skills Discovery:** Machine-readable v0.2.0 skill manifest at [/.well-known/agent-skills/index.json](https://lapisa.io/.well-known/agent-skills/index.json) pointing to [/skills/lapisa/SKILL.md](https://lapisa.io/skills/lapisa/SKILL.md) with `sha256` integrity hash.
 - **POST /interest:** Direct JSON intake for L1–L3 Early Access from scripts, CLI tools, or coding agents. Returns `202 Accepted` and triggers a short confirmation from `hello@lapisa.io`.
 
-```
+```http
 POST https://lapisa.io/interest
 Content-Type: application/json
 

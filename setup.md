@@ -30,7 +30,7 @@ ls -la pyproject.toml requirements*.txt uv.lock poetry.lock pixi.lock \
 
 ## Step 2: Human GitHub App Installation
 
-**Never ask the user to paste GitHub tokens, PATs, or passwords into chat.** Hand off installation to the engineer:
+**Never ask the user to paste GitHub tokens, PATs, or passwords into chat.** If a user accidentally pastes a token or secret in chat, instruct them to revoke and rotate it immediately. Hand off installation to the engineer:
 
 1. Open `https://github.com/apps/lapisa-io/installations/new` and choose **Only select repositories** for the target repos (zero commits, no config files required).
 2. Sign into the zero-JS Dashboard at `https://app.lapisa.io/` (GitHub App user-to-server OAuth — zero classic `repo` or `admin:org` scopes).

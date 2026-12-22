@@ -6,11 +6,11 @@ source_html: "security.html"
 content_signal: "ai-train=yes, search=yes, ai-input=yes"
 ---
 
-Security & privacy · Updated December 20, 2026
+Security & privacy · Updated December 22, 2026
 
 # What Lapisa accesses, and what it refuses to do.
 
-Six GitHub App permissions, three subscribed webhook events, purely static analysis with zero code execution, private tenant isolation, and clear deletion timelines.
+Seven GitHub App permissions, three subscribed webhook events, purely static analysis with zero code execution, private tenant isolation, and clear deletion timelines.
 
 Sections: [Permissions](https://lapisa.io/security#permissions) · [Execution Boundary](https://lapisa.io/security#static-analysis) · [Isolation & AI](https://lapisa.io/security#isolation) · [Infrastructure](https://lapisa.io/security#infrastructure) · [Deletion](https://lapisa.io/security#removal) · [Zero-Egress](https://lapisa.io/security#zero-egress) · [Disclosure](https://lapisa.io/security#contact)
 

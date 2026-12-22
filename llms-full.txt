@@ -25,7 +25,7 @@ Lapisa records versioned software interfaces and checks dependency updates stati
 
 ---
 
-## 2. Live Today: L0 Dependency PR Review (SACUBA Verdict Contract)
+## 2. Live Today: L0 Dependency PR Review (Four-State Verdict Contract)
 
 - **Availability:** Live in Public Beta.
 - **Pricing & Quota:** Free during Public Beta (up to **20 dependency-PR reviews/day** per GitHub App installation, resets daily at `00:00 UTC`; need higher limits? just ask via `app.lapisa.io` or `hello@lapisa.io`). Planned free for open-source projects. Unrelated code PRs do not count toward quota.
@@ -38,7 +38,7 @@ Lapisa records versioned software interfaces and checks dependency updates stati
   - Note on branch protection: Lapisa only posts a Check Run on reviewed dependency PRs, not on unrelated code PRs, paused repositories, or PRs skipped due to daily quota.
 - **Comment Policies:** `all` (comment on every reviewed PR), `non_safe_only` (comment only on `caution`, `unknown`, or `breaking`), or `check_only` (Check Run only, no PR comment). Sticky comments update in place.
 
-### Four-State SACUBA Verdicts
+### Four-State Fail-Closed Verdicts
 
 | Verdict | Action | Meaning |
 | --- | --- | --- |

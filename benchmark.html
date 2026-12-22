@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#f3efe6">
   <link rel="canonical" href="https://lapisa.io/benchmark">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" href="/benchmark.md" title="Markdown mirror">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Index">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
@@ -33,6 +34,9 @@
         "url": "https://lapisa.io/benchmark",
         "name": "Public OSS Benchmark & Real PR Receipts — Lapisa",
         "description": "Balanced open-source wildhunt audit results across Python, JavaScript/TypeScript, and Go dependency pull requests, with clickable GitHub PR receipts and explicit static-analysis limits.",
+        "isPartOf": {
+          "@id": "https://lapisa.io/#website"
+        },
         "dateModified": "2026-12-22"
       },
       {
@@ -131,6 +135,7 @@
           <a href="#receipts">High-star PR receipts</a>
           <a href="#compat-score">vs. Compatibility Score</a>
           <a href="#limits">Honest limits &amp; fixes</a>
+          <a href="#faq">FAQ</a>
         </nav>
       </div>
     </section>
@@ -361,6 +366,33 @@
             <h3>Explicit L0 boundary: wire-protocol behavior changes (<code>undici 6 → 8</code>)</h3>
             <p>In <a href="https://github.com/trailhq/coffeehouse/pull/279" rel="noopener noreferrer">trailhq/coffeehouse#279</a> (<code>undici 6.29.2 → 8.14.1</code>), <code>ProxyAgent</code> and <code>fetch</code> kept identical signatures and still returned <code>"hello"</code>, but switched plain HTTP proxy framing from <code>CONNECT</code> to standard proxy <code>GET</code> — failing a unit test asserting exact <code>CONNECT</code> count. Lapisa disclosed the internal body change in notes, and this remains an explicit static-analysis boundary: runtime wire behavior belongs to your test suite.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="story-section" aria-labelledby="benchmark-faq-title">
+      <div class="shell guide-grid">
+        <div class="guide-intro">
+          <p class="eyebrow">05 · Methodology FAQ</p>
+          <h2 id="benchmark-faq-title" class="section-title">How we run and audit benchmarks.</h2>
+          <p>See <a class="inline-link" href="/compare">Compare</a> for how Lapisa fits alongside Dependabot, Renovate, security scanners, and CI, or <a class="inline-link" href="/security">Security &amp; Privacy</a> for our execution boundary.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="evidence" open>
+            <summary>How are Lapisa wildhunt benchmark pull requests selected?</summary>
+            <p>Every wildhunt round samples live public GitHub dependency PRs across balanced strata: 30 Python (Dependabot, Renovate, web frameworks, data science), 30 JavaScript/TypeScript (Dependabot, Renovate, TypeScript apps), and 20 Go (Renovate, cloud/infra). Lapisa never reads CI status when computing verdicts; CI outcomes are inspected afterward solely to audit accuracy.</p>
+          </details>
+
+          <details class="evidence">
+            <summary>How does Lapisa differ from Dependabot's Compatibility Score?</summary>
+            <p>Dependabot's Compatibility Score aggregates whether other public repositories passed CI for the same version jump, without inspecting your code. Lapisa statically compares exported package APIs, type definitions, runtime floors, and peer constraints against your own repository's call sites.</p>
+          </details>
+
+          <details class="evidence">
+            <summary>What classes of breakage are outside Lapisa's static L0 scope?</summary>
+            <p>Lapisa L0 never executes repository or package code. Pure runtime or wire-protocol behavior changes where exported function names and signatures remain identical — such as an HTTP client switching proxy request framing — belong to your runtime test suite and are disclosed rather than simulated.</p>
+          </details>
         </div>
       </div>
     </section>

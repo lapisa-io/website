@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#f3efe6">
   <link rel="canonical" href="https://lapisa.io/compare">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" href="/compare.md" title="Markdown mirror">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Index">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
@@ -33,7 +34,10 @@
         "url": "https://lapisa.io/compare",
         "name": "Compare Lapisa vs. Dependabot, Renovate, Snyk, Socket & CI",
         "description": "Concrete comparison between Lapisa static dependency compatibility review and upgrade bots, vulnerability scanners, and runtime CI suites.",
-        "dateModified": "2026-12-21"
+        "isPartOf": {
+          "@id": "https://lapisa.io/#website"
+        },
+        "dateModified": "2026-12-22"
       },
       {
         "@type": "FAQPage",
@@ -44,31 +48,31 @@
             "name": "Does Lapisa replace Dependabot or Renovate?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Dependabot and Renovate open dependency-update pull requests. Lapisa inspects those pull requests statically by comparing exported package APIs, version floors, and peer constraints against your repository call sites."
+              "text": "No. Dependabot and Renovate open dependency-update pull requests. Lapisa reviews those PRs statically against your repository call sites and posts a GitHub Check Run and verdict."
             }
           },
           {
             "@type": "Question",
-            "name": "How is Lapisa different from Snyk, Socket, or OSV-Scanner?",
+            "name": "Should I still run Snyk, Socket, or OSV-Scanner?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Snyk, Socket, and OSV-Scanner focus on security vulnerabilities (CVEs), malicious packages, install-script risk, and license compliance. Lapisa focuses on whether a routine dependency upgrade breaks your repository's code or manifest contracts, while also checking OSV advisories inside its verdict."
+              "text": "Yes, if you need malware detection, full CVE triage, or license policy enforcement. Lapisa checks OSV advisories so it never marks a newly vulnerable target safe, while focusing its analysis on API and manifest compatibility."
             }
           },
           {
             "@type": "Question",
-            "name": "Does Lapisa replace my GitHub Actions or CI test suite?",
+            "name": "Can Lapisa fail or stay advisory on GitHub branch protection?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Lapisa never executes your code or package installers and never reads other CI check results as verdict inputs. It checks static surface compatibility even on repositories with slow CI, partial test coverage, or untested import paths, while runtime behavior and business logic still belong to your test suite."
+              "text": "You choose per installation or repository in app.lapisa.io. In default advisory mode, only breaking fails the Check Run. In strict mode, any non-safe verdict (caution, unknown, breaking) fails it."
             }
           },
           {
             "@type": "Question",
-            "name": "When is Dependabot or CI alone enough without Lapisa?",
+            "name": "Which ecosystems are unsupported today?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "If you maintain a small repository with few dependencies, fast and thorough integration tests, and you already review every bump by hand, Dependabot or Renovate plus CI is usually enough."
+              "text": "Lapisa currently covers Python, JavaScript/TypeScript, and Go. Rust, Java (Maven/Gradle), Ruby, PHP, Terraform, Helm, and Dockerfiles are not supported today."
             }
           }
         ]

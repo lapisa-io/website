@@ -16,7 +16,7 @@ Lapisa compares what changed in a package against the symbols your repository ac
 
 Sections: [Verdicts](https://lapisa.io/review#verdicts) · [Public PRs](https://lapisa.io/review#examples) · [Ecosystems](https://lapisa.io/review#ecosystems) · [Beta Quota](https://lapisa.io/review#quota) · [FAQ](https://lapisa.io/review#faq)
 
-The SACUBA verdict contract
+Four-state verdict contract
 
 ## Fail closed instead of guessing safe.
 
@@ -24,7 +24,7 @@ Each reviewed dependency PR gets a `Lapisa` Check Run in `advisory` or `strict` 
 
 Want to check an open dependency PR right away? Comment `@lapisa-io review` on the PR or click **Review now** in [app.lapisa.io](https://app.lapisa.io/).
 
-### SACUBA · L0 verdict contract · fail-closed
+### L0 · four-state verdict contract · fail-closed
 
 - ✓ **Safe — Ready to merge** — Repository usage does not intersect changed exported APIs within completed static checks. Does not replace runtime tests.
 - − **Caution — Review one behavior** — A specific compatibility finding, transitive signature mismatch, upstream release signal, or narrow boundary needs a human look.

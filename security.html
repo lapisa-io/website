@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#f3efe6">
   <link rel="canonical" href="https://lapisa.io/security">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" href="/security.md" title="Markdown mirror">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Index">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
@@ -84,9 +85,9 @@
   <main id="main">
     <section class="page-hero" aria-labelledby="security-title">
       <div class="shell">
-        <p class="eyebrow">Security &amp; privacy · Updated December 20, 2026</p>
+        <p class="eyebrow">Security &amp; privacy · Updated December 22, 2026</p>
         <h1 id="security-title" class="section-title">What Lapisa accesses, and what it refuses to do.</h1>
-        <p class="lead">Six GitHub App permissions, three subscribed webhook events, purely static analysis with zero code execution, private tenant isolation, and clear deletion timelines.</p>
+        <p class="lead">Seven GitHub App permissions, three subscribed webhook events, purely static analysis with zero code execution, private tenant isolation, and clear deletion timelines.</p>
         <nav class="page-hero-nav" aria-label="On-page navigation">
           <a href="#permissions">Permissions</a>
           <a href="#static-analysis">Execution Boundary</a>
@@ -122,38 +123,38 @@
             <tbody>
               <tr>
                 <td>contents: read</td>
-                <td>Repository</td>
-                <td>Read dependency manifests, lockfiles, and source files statically to find used package symbols. Read-only source access strictly on repositories you select.</td>
+                <td data-label="Scope">Repository</td>
+                <td data-label="Purpose &amp; boundary">Read dependency manifests, lockfiles, and source files statically to find used package symbols. Read-only source access strictly on repositories you select.</td>
               </tr>
               <tr>
                 <td>checks: write</td>
-                <td>Repository</td>
-                <td>Publish the <code>Lapisa</code> GitHub Check Run (<code>advisory</code> or <code>strict</code>). While GitHub's scope technically allows reading checks, other CI check outcomes are never verdict inputs.</td>
+                <td data-label="Scope">Repository</td>
+                <td data-label="Purpose &amp; boundary">Publish the <code>Lapisa</code> GitHub Check Run (<code>advisory</code> or <code>strict</code>). While GitHub's scope technically allows reading checks, other CI check outcomes are never verdict inputs.</td>
               </tr>
               <tr>
                 <td>pull_requests: write</td>
-                <td>Repository</td>
-                <td>Post and update the single sticky verdict comment on eligible dependency PRs. Lapisa never merges, approves, or edits PR code.</td>
+                <td data-label="Scope">Repository</td>
+                <td data-label="Purpose &amp; boundary">Post and update the single sticky verdict comment on eligible dependency PRs. Lapisa never merges, approves, or edits PR code.</td>
               </tr>
               <tr>
                 <td>issues: write</td>
-                <td>Repository</td>
-                <td>Requested alongside <code>pull_requests: write</code> for PR conversation comments and responding to <code>@lapisa-io review</code>. GitHub's scope technically permits editing issues; Lapisa only comments on pull requests.</td>
+                <td data-label="Scope">Repository</td>
+                <td data-label="Purpose &amp; boundary">Requested alongside <code>pull_requests: write</code> for PR conversation comments and responding to <code>@lapisa-io review</code>. GitHub's scope technically permits editing issues; Lapisa only comments on pull requests.</td>
               </tr>
               <tr>
                 <td>members: read</td>
-                <td>Organization</td>
-                <td>Verify organization admin roles for Dashboard RBAC. Member lists are checked live against the GitHub API and are not stored in PostgreSQL.</td>
+                <td data-label="Scope">Organization</td>
+                <td data-label="Purpose &amp; boundary">Verify organization admin roles for Dashboard RBAC. Member lists are checked live against the GitHub API and are not stored in PostgreSQL.</td>
               </tr>
               <tr>
                 <td>emails: read</td>
-                <td>Account</td>
-                <td>Read your verified primary email address on Dashboard sign-in to send a one-time welcome note, follow up on quota increase requests, and map accounts cleanly as we add more sign-in providers later. Never sold or shared with ad networks.</td>
+                <td data-label="Scope">Account</td>
+                <td data-label="Purpose &amp; boundary">Read your verified primary email address on Dashboard sign-in to send a one-time welcome note, follow up on quota increase requests, and map accounts cleanly as we add more sign-in providers later. Never sold or shared with ad networks.</td>
               </tr>
               <tr>
                 <td>metadata: read</td>
-                <td>Repository</td>
-                <td>Baseline permission required by GitHub for all GitHub Apps.</td>
+                <td data-label="Scope">Repository</td>
+                <td data-label="Purpose &amp; boundary">Baseline permission required by GitHub for all GitHub Apps.</td>
               </tr>
             </tbody>
           </table>

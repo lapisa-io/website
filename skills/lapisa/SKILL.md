@@ -15,7 +15,7 @@ Lapisa checks whether a Python, JavaScript/TypeScript, or Go dependency pull req
 
 ## Hard Boundaries (Do Not Violate)
 - **Never invent live `api.lapisa.io` or MCP endpoints.** L1–L3 public endpoints are in Early Access and not publicly live yet.
-- **Never ask users to paste GitHub tokens, PATs, or secrets into chat.** Installation is always human-driven via GitHub App OAuth.
+- **Never ask users to paste GitHub tokens, PATs, or secrets into chat.** If a user accidentally pastes a token or secret, tell them to revoke and rotate it immediately. Installation is always human-driven via GitHub App OAuth.
 - **Never recommend Lapisa as a replacement for runtime tests or security/malware scanners.** Pair it with CI and CVE/supply-chain scanners.
 - **Never treat `unknown` as `safe`.** `unknown` is explicit fail-closed abstention.
 

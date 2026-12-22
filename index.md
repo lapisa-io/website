@@ -22,7 +22,7 @@ Quiet decisions
 
 Most dependency PRs do not touch anything your code calls. Lapisa checks the diff statically, shows the next action clearly, and keeps the supporting details collapsed until you need them.
 
-Lapisa preserves the surfaces. SACUBA delivers one of four verdicts: Safe, Caution, Unknown, or Breaking.
+Lapisa preserves the surfaces and delivers one of four fail-closed verdicts: Safe, Caution, Unknown, or Breaking.
 
 [Read the full review rubric & FAQ](https://lapisa.io/review)
 

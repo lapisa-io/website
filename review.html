@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#f3efe6">
   <link rel="canonical" href="https://lapisa.io/review">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" href="/review.md" title="Markdown mirror">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Index">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
@@ -35,7 +36,7 @@
         "operatingSystem": "GitHub",
         "url": "https://lapisa.io/review",
         "installUrl": "https://github.com/apps/lapisa-io/installations/new",
-        "description": "Static dependency pull request review for Python, JavaScript/TypeScript, and Go. Evaluates exported package surfaces against repository call sites using the four-state SACUBA verdict contract without executing code or reading CI check outcomes.",
+        "description": "Static dependency pull request review for Python, JavaScript/TypeScript, and Go. Evaluates exported package surfaces against repository call sites using a four-state fail-closed verdict contract without executing code or reading CI check outcomes.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -160,14 +161,14 @@
     <section id="verdicts" class="story-section" aria-labelledby="verdicts-title">
       <div class="decision-grid shell">
         <div class="decision-copy">
-          <p class="eyebrow">The SACUBA verdict contract</p>
+          <p class="eyebrow">Four-state verdict contract</p>
           <h2 id="verdicts-title" class="section-title">Fail closed instead of guessing safe.</h2>
           <p class="lead">Each reviewed dependency PR gets a <code>Lapisa</code> Check Run in <code>advisory</code> or <code>strict</code> mode, paired with your comment policy (<code>all</code>, <code>non_safe_only</code>, or <code>check_only</code>).</p>
           <p class="quiet-note">Want to check an open dependency PR right away? Comment <code>@lapisa-io review</code> on the PR or click <strong>Review now</strong> in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a>.</p>
         </div>
 
-        <article class="receipt decision-receipt" aria-label="SACUBA four-state verdict receipt">
-          <div class="receipt-meta"><span>SACUBA · L0 verdict contract</span><span>fail-closed</span></div>
+        <article class="receipt decision-receipt" aria-label="Four-state fail-closed verdict receipt">
+          <div class="receipt-meta"><span>L0 · four-state verdict contract</span><span>fail-closed</span></div>
           <ul class="verdict-list">
             <li class="verdict-row verdict-safe">
               <span class="verdict-mark">✓</span>

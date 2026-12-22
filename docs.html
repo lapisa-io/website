@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#f3efe6">
   <link rel="canonical" href="https://lapisa.io/docs">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" href="/docs.md" title="Markdown mirror">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Index">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
@@ -159,18 +160,18 @@
             <tbody>
               <tr>
                 <td>Python</td>
-                <td><code>pyproject.toml</code> (PEP 621, Poetry, PDM, Flit), <code>requirements*.txt</code> (including <code>-r</code>/<code>-c</code> includes with fail-closed checks), <code>uv.lock</code>, <code>poetry.lock</code>, <code>pixi.lock</code></td>
-                <td>PyPI wheels and sdists, Python AST exported symbol diffs, repository call-site scanning, and OSV advisory checks.</td>
+                <td data-label="Supported files"><code>pyproject.toml</code> (PEP 621, Poetry, PDM, Flit), <code>requirements*.txt</code> (including <code>-r</code>/<code>-c</code> includes with fail-closed checks), <code>uv.lock</code>, <code>poetry.lock</code>, <code>pixi.lock</code></td>
+                <td data-label="Static checks">PyPI wheels and sdists, Python AST exported symbol diffs, repository call-site scanning, and OSV advisory checks.</td>
               </tr>
               <tr>
                 <td>JavaScript / TypeScript</td>
-                <td><code>package.json</code>, <code>package-lock.json</code> (v1, v2, v3, including lockfile-only PRs), <code>yarn.lock</code> (Classic v1 and Berry), <code>pnpm-lock.yaml</code> (v6, v9, v10 including multi-doc YAML), <code>bun.lock</code>, partial npm workspaces</td>
-                <td><code>npm</code> tarballs, ESM and CJS entrypoints, <code>package.json</code> <code>exports</code> subpaths, <code>.d.ts</code> declarations, and repository call-site scanning.</td>
+                <td data-label="Supported files"><code>package.json</code>, <code>package-lock.json</code> (v1, v2, v3, including lockfile-only PRs), <code>yarn.lock</code> (Classic v1 and Berry), <code>pnpm-lock.yaml</code> (v6, v9, v10 including multi-doc YAML), <code>bun.lock</code>, partial npm workspaces</td>
+                <td data-label="Static checks"><code>npm</code> tarballs, ESM and CJS entrypoints, <code>package.json</code> <code>exports</code> subpaths, <code>.d.ts</code> declarations, and repository call-site scanning.</td>
               </tr>
               <tr>
                 <td>Go</td>
-                <td><code>go.mod</code>, partial <code>go.work</code> with <code>go.sum</code> verification context</td>
-                <td>Go module proxy archives, cross-build-tag AST exported surface diffs, <code>go/types</code> signature and struct-field compatibility checks, and <code>go.sum</code> <code>h1:</code> checksum verification.</td>
+                <td data-label="Supported files"><code>go.mod</code>, partial <code>go.work</code> with <code>go.sum</code> verification context</td>
+                <td data-label="Static checks">Go module proxy archives, cross-build-tag AST exported surface diffs, <code>go/types</code> signature and struct-field compatibility checks, and <code>go.sum</code> <code>h1:</code> checksum verification.</td>
               </tr>
             </tbody>
           </table>
@@ -218,7 +219,7 @@
           <details class="evidence">
             <summary>Optional minimal .github/dependabot.yml</summary>
             <p>Dependabot or Renovate is never required. If you want automated dependency PRs later, copy the relevant ecosystem blocks below or use the pre-filled link inside <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> (Lapisa never commits to your repository):</p>
-            <pre class="code-block"><code>version: 2
+            <pre class="code-block"><code class="language-yaml">version: 2
 updates:
   # Python
   - package-ecosystem: "pip"
@@ -293,12 +294,24 @@ updates:
               <span class="hairline-val">Full plain-text technical reference with verdict definitions, supported manifests, permissions, and verified OSS examples. <a class="inline-link" href="/llms-full.txt">Read /llms-full.txt</a></span>
             </li>
             <li>
+              <span class="hairline-key">Accept: text/markdown</span>
+              <span class="hairline-val">Every canonical page supports HTTP <code>Accept: text/markdown</code> content negotiation and direct static <code>.md</code> mirrors (for example <a class="inline-link" href="/pricing.md">/pricing.md</a>, <a class="inline-link" href="/benchmark.md">/benchmark.md</a>, and <a class="inline-link" href="/docs.md">/docs.md</a>).</span>
+            </li>
+            <li>
+              <span class="hairline-key">/setup.md &amp; /support/agent.md</span>
+              <span class="hairline-val">Executable agent setup runbook (<a class="inline-link" href="/setup.md">/setup.md</a>) and 5-step pre-diagnosis support checklist (<a class="inline-link" href="/support/agent.md">/support/agent.md</a>).</span>
+            </li>
+            <li>
+              <span class="hairline-key">Agent Skills Discovery</span>
+              <span class="hairline-val">Machine-readable v0.2.0 skill manifest at <a class="inline-link" href="/.well-known/agent-skills/index.json">/.well-known/agent-skills/index.json</a> pointing to <a class="inline-link" href="/skills/lapisa/SKILL.md">/skills/lapisa/SKILL.md</a> with <code>sha256</code> integrity hash.</span>
+            </li>
+            <li>
               <span class="hairline-key">POST /interest</span>
               <span class="hairline-val">Direct JSON intake for L1–L3 Early Access from scripts, CLI tools, or coding agents. Returns <code>202 Accepted</code> and triggers a short confirmation from <code>hello@lapisa.io</code>.</span>
             </li>
           </ul>
 
-          <pre class="code-block"><code>POST https://lapisa.io/interest
+          <pre class="code-block"><code class="language-http">POST https://lapisa.io/interest
 Content-Type: application/json
 
 {

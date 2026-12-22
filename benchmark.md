@@ -14,7 +14,7 @@ Every engine release is audited against fresh public GitHub dependency pull requ
 
 [Install on GitHub](https://lapisa.io/go/install?src=benchmark) · [Compare vs. bots & CI](https://lapisa.io/compare)
 
-Sections: [Latest 3-round audit (r96–r98)](https://lapisa.io/benchmark#scorecard) · [High-star PR receipts](https://lapisa.io/benchmark#receipts) · [vs. Compatibility Score](https://lapisa.io/benchmark#compat-score) · [Honest limits & fixes](https://lapisa.io/benchmark#limits)
+Sections: [Latest 3-round audit (r96–r98)](https://lapisa.io/benchmark#scorecard) · [High-star PR receipts](https://lapisa.io/benchmark#receipts) · [vs. Compatibility Score](https://lapisa.io/benchmark#compat-score) · [Honest limits & fixes](https://lapisa.io/benchmark#limits) · [FAQ](https://lapisa.io/benchmark#faq)
 
 01 · Latest balanced wildhunt audit
 
@@ -104,6 +104,24 @@ In `r94`, [LedFx/LedFx#2376](https://github.com/LedFx/LedFx/pull/2376) (`pyrefly
 ### Explicit L0 boundary: wire-protocol behavior changes (`undici 6 → 8`)
 
 In [trailhq/coffeehouse#279](https://github.com/trailhq/coffeehouse/pull/279) (`undici 6.29.2 → 8.14.1`), `ProxyAgent` and `fetch` kept identical signatures and still returned `"hello"`, but switched plain HTTP proxy framing from `CONNECT` to standard proxy `GET` — failing a unit test asserting exact `CONNECT` count. Lapisa disclosed the internal body change in notes, and this remains an explicit static-analysis boundary: runtime wire behavior belongs to your test suite.
+
+05 · Methodology FAQ
+
+## How we run and audit benchmarks.
+
+See [Compare](https://lapisa.io/compare) for how Lapisa fits alongside Dependabot, Renovate, security scanners, and CI, or [Security & Privacy](https://lapisa.io/security) for our execution boundary.
+
+### How are Lapisa wildhunt benchmark pull requests selected?
+
+Every wildhunt round samples live public GitHub dependency PRs across balanced strata: 30 Python (Dependabot, Renovate, web frameworks, data science), 30 JavaScript/TypeScript (Dependabot, Renovate, TypeScript apps), and 20 Go (Renovate, cloud/infra). Lapisa never reads CI status when computing verdicts; CI outcomes are inspected afterward solely to audit accuracy.
+
+### How does Lapisa differ from Dependabot's Compatibility Score?
+
+Dependabot's Compatibility Score aggregates whether other public repositories passed CI for the same version jump, without inspecting your code. Lapisa statically compares exported package APIs, type definitions, runtime floors, and peer constraints against your own repository's call sites.
+
+### What classes of breakage are outside Lapisa's static L0 scope?
+
+Lapisa L0 never executes repository or package code. Pure runtime or wire-protocol behavior changes where exported function names and signatures remain identical — such as an HTTP client switching proxy request framing — belong to your runtime test suite and are disclosed rather than simulated.
 
 ## Verify Lapisa on your own repositories.
 

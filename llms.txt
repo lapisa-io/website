@@ -19,7 +19,7 @@ Agent setup & diagnostics runbook: https://lapisa.io/setup.md
 
 ## Agent Setup & Markdown Mirrors
 
-- **Executable Setup Runbook:** https://lapisa.io/setup.md (local manifest pre-check, human GitHub App install handoff, SACUBA troubleshooting, and Early Access submission).
+- **Executable Setup Runbook:** https://lapisa.io/setup.md (local manifest pre-check, human GitHub App install handoff, verdict troubleshooting, and Early Access submission).
 - **Agent Support & Pre-Diagnosis Runbook:** https://lapisa.io/support/agent.md (5-step pre-diagnosis, policy wall, and redacted human escalation template).
 - **Agent Skill & Discovery Index (v0.2.0):** https://lapisa.io/.well-known/agent-skills/index.json → https://lapisa.io/skills/lapisa/SKILL.md
 - **Markdown Negotiation:** Any canonical page supports HTTP `Accept: text/markdown` or direct `.md` mirrors: `/index.md`, `/review.md`, `/platform.md`, `/pricing.md`, `/compare.md`, `/benchmark.md`, `/onboarding.md`, `/docs.md`, `/security.md`, `/privacy.md`, and `/terms.md`.
@@ -34,7 +34,7 @@ Agent setup & diagnostics runbook: https://lapisa.io/setup.md
 - **Direct Install URL:** https://github.com/apps/lapisa-io/installations/new
 - **Dashboard:** https://app.lapisa.io/
 - **Supported Ecosystems:** Python (`pyproject.toml`, `requirements*.txt`, `uv.lock`, `poetry.lock`, `pixi.lock`), JavaScript/TypeScript (`package.json`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`), Go (`go.mod`, partial `go.work`).
-- **Four Fail-Closed Verdicts (SACUBA):** `safe`, `caution`, `breaking`, `unknown`.
+- **Four Fail-Closed Verdicts:** `safe`, `caution`, `breaking`, `unknown`.
 - **On-Demand Trigger:** Comment `@lapisa-io review` on an open dependency PR in an enabled repository.
 - **GitHub App Permissions (7):** `contents: read` (Repository), `checks: write` (Repository), `pull_requests: write` (Repository), `issues: write` (Repository), `members: read` (Organization), `emails: read` (Account), `metadata: read` (Repository).
 - **Subscribed Webhook Events (3):** `pull_request`, `issue_comment`, `repository`.
@@ -69,7 +69,7 @@ If you want to register interest in L1, L2 (`api.lapisa.io`), or L3, send an HTT
 ## Canonical Pages
 
 - [Home](https://lapisa.io/): Overview, quiet decisions, public PR examples, release lineage, and four-layer horizon
-- [PR Review (L0)](https://lapisa.io/review): SACUBA verdict rubric, public OSS PR examples, ecosystem scope, quota, and FAQ
+- [PR Review (L0)](https://lapisa.io/review): Four-state verdict rubric, public OSS PR examples, ecosystem scope, quota, and FAQ
 - [Platform & Roadmap (L0–L3)](https://lapisa.io/platform): L1 archive specimens, L2 API/MCP and L3 On-Prem plans, and Early Access form
 - [Pricing & Quota](https://lapisa.io/pricing): Free Public Beta ($0, 20 dependency-PR reviews/day per installation resetting 00:00 UTC), planned OSS free tier, and Early Access status (Markdown: https://lapisa.io/pricing.md)
 - [Compare](https://lapisa.io/compare): Side-by-side comparison of Lapisa vs. Dependabot/Renovate, Snyk/Socket/OSV-Scanner, and runtime CI test suites (Markdown: https://lapisa.io/compare.md)
@@ -80,6 +80,20 @@ If you want to register interest in L1, L2 (`api.lapisa.io`), or L3, send an HTT
 - [Privacy Policy](https://lapisa.io/privacy): Data handling, subprocessors, and active-record deletion policy
 - [Terms of Service](https://lapisa.io/terms): Public Beta advisory terms, quota policy, and acceptable use
 - [Full Technical Reference](https://lapisa.io/llms-full.txt): Complete plain-text reference for engineers and coding agents
+
+## Frequently Asked Questions
+
+### What is Lapisa?
+Lapisa is a static dependency compatibility engine for Python, JavaScript/TypeScript, and Go. It compares exported package surfaces (symbols, signatures, type declarations, runtime floors, and peer ranges) against repository call sites and returns one of four fail-closed verdicts (`safe`, `caution`, `breaking`, `unknown`).
+
+### How is Lapisa priced? (Last verified 2026-12-22)
+$0 / month during Public Beta for both public and private GitHub repositories, with no credit card, seat limits, or per-repository fees, up to 20 dependency-PR reviews per installation per day (resetting daily at `00:00 UTC`; normal code PRs consume 0 quota; higher limits available on request in `app.lapisa.io` or via `hello@lapisa.io`). Planned free for public open-source projects. Previously known internally as DepIntel; public product name is Lapisa.
+
+### Does Lapisa execute repository code or read CI check outcomes?
+No. Hosted PR reviews never execute repository code or package installers (`pip install`, `npm install`, `go build`), and other CI check outcomes are never verdict inputs.
+
+### Where is data stored and what compliance certifications exist?
+Edge traffic runs on Cloudflare; hosted static analysis and PostgreSQL 16 (with encrypted 3-2-1 backups) run on Google Cloud Platform (`asia-east1`). Source files are processed ephemerally rather than stored as a permanent archive. Active operational records and Early Access entries are deleted within 7 days of request (`hello@lapisa.io`); encrypted DR backups roll off on a 30-day cycle. Lapisa does not claim SOC 2 Type II, ISO 27001, or HIPAA BAA certifications during Public Beta.
 
 ## Contact
 

@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#f3efe6">
   <link rel="canonical" href="https://lapisa.io/platform">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" href="/platform.md" title="Markdown mirror">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Index">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
@@ -292,7 +293,7 @@
           <details class="evidence agent-disclosure">
             <summary>Programmatic submission for coding agents &amp; CLI tools</summary>
             <p>L1, L2 (<code>api.lapisa.io</code>), and L3 endpoints are in Early Access and are not publicly live yet. Humans, scripts, and coding agents can submit Early Access interest directly via HTTP JSON and receive a <code>202 Accepted</code> confirmation:</p>
-            <pre class="code-block"><code>POST https://lapisa.io/interest
+            <pre class="code-block"><code class="language-http">POST https://lapisa.io/interest
 Content-Type: application/json
 
 {

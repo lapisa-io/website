@@ -97,7 +97,7 @@ Let us know which layer you'd like to try. Submitting records your note and send
 
 L1, L2 (`api.lapisa.io`), and L3 endpoints are in Early Access and are not publicly live yet. Humans, scripts, and coding agents can submit Early Access interest directly via HTTP JSON and receive a `202 Accepted` confirmation:
 
-```
+```http
 POST https://lapisa.io/interest
 Content-Type: application/json
 
