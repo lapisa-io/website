@@ -67,6 +67,7 @@ Allowed `layer`: `l1_archive`, `l2_api_mcp`, `l3_onprem`, `multi_layer`. Returns
 - Index: `https://lapisa.io/llms.txt`
 - Setup runbook: `https://lapisa.io/setup.md`
 - Support pre-diagnosis: `https://lapisa.io/support/agent.md`
+- Public OSS benchmark & real PR receipts: `https://lapisa.io/benchmark.md`
 - Pricing & quota: `https://lapisa.io/pricing.md`
-- Comparisons (bots, scanners, CI): `https://lapisa.io/compare.md`
+- Comparisons (bots, Compatibility Score, scanners, CI): `https://lapisa.io/compare.md`
 - Security & permissions (7 permissions): `https://lapisa.io/security.md`

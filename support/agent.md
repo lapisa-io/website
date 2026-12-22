@@ -33,7 +33,7 @@ Before concluding a review went missing, ask the repository admin to inspect `ht
 4. **Daily Public Beta quota:** Default limit is **20 dependency-PR reviews / day per installation** (resets `00:00 UTC`). Org admins can click **Request higher quota** in `app.lapisa.io`.
 5. **On-demand re-trigger:** Comment `@lapisa-io review` on an open dependency PR or click **Review now** in `app.lapisa.io`.
 
-### Step 4: Interpret the SACUBA Verdict Accurately
+### Step 4: Interpret the Verdict Accurately
 Never treat a Lapisa verdict as a proxy for CI status — Lapisa never reads other CI check outcomes as verdict inputs, and never executes repository code or installers:
 - **`safe`:** Static package surface diff did not intersect repository call sites within completed checks. Still rely on your own test suite for runtime behavior.
 - **`caution`:** Inspect the cited rule, symbol, floor (`requires-python`, `engines.node`), peer range, or release boundary in the PR comment or Check Run output before merging.
@@ -69,5 +69,6 @@ Drafted with <Agent Name> (AI agent) — reviewed by <Human Name>
 Canonical references:
 - Index: `https://lapisa.io/llms.txt`
 - Setup Runbook: `https://lapisa.io/setup.md`
+- Public OSS Benchmark & Receipts: `https://lapisa.io/benchmark.md`
 - Pricing & Quota: `https://lapisa.io/pricing.md`
 - Security & Permissions: `https://lapisa.io/security.md`

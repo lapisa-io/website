@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Use when checking Python, JS/TS, or Go dependency PR compatibility with Lapisa, guiding GitHub App setup, interpreting verdicts, or registering Early Access.",
       "url": "https://lapisa.io/skills/lapisa/SKILL.md",
-      "sha256": "9819b9f129edf3d6297c277a19f68bdb0479dd8e92a8239b581a7e0ef6698f70"
+      "sha256": "603357beba379ebc496cb7aa0ffe399d213614833542837771e56def50d4698c"
     }
   ]
 }

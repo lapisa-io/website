@@ -6,7 +6,7 @@ content_signal: "ai-train=yes, search=yes, ai-input=yes"
 
 # Lapisa Setup & Diagnostics Guide
 
-Runbook for verifying local repository compatibility, guiding a human engineer to install the live **Lapisa L0 Dependency PR Review** GitHub App, interpreting **SACUBA** verdicts, and registering Early Access interest (`L1`–`L3`).
+Runbook for verifying local repository compatibility, guiding a human engineer to install the live **Lapisa Dependency PR Review** GitHub App, interpreting verdicts (`safe`, `caution`, `breaking`, `unknown`), and registering Early Access interest (`L1`–`L3`).
 
 Hosted PR reviews are purely static: Lapisa never executes repository code or package installers (`pip install`, `npm install`, `go build`), and other CI check outcomes are never verdict inputs.
 
@@ -45,7 +45,7 @@ ls -la pyproject.toml requirements*.txt uv.lock poetry.lock pixi.lock \
 2. Open or pick an open dependency PR (Dependabot, Renovate, or human dependency bump). Discovery runs automatically (~15s webhook, ~150s polling fallback).
 3. To trigger on demand on an open dependency PR, comment `@lapisa-io review` on the PR or click **Review now** in `https://app.lapisa.io/`.
 
-## Step 4: SACUBA Verdicts & Troubleshooting
+## Step 4: Verdict Meanings & Troubleshooting
 
 - **`safe`** — No static surface incompatibility intersects repository call sites within completed checks. Does not replace runtime tests.
 - **`caution`** — Specific compatibility finding, transitive signature mismatch, upstream release signal, or narrow boundary needs review.
@@ -75,4 +75,4 @@ Content-Type: application/json
 }
 ```
 
-Allowed `layer`: `l1_archive`, `l2_api_mcp`, `l3_onprem`, `multi_layer`. Allowed `source`: `web`, `agent`, `cli`, `docs`. Max body: `16384` bytes. Index: `https://lapisa.io/llms.txt`.
+Allowed `layer`: `l1_archive`, `l2_api_mcp`, `l3_onprem`, `multi_layer`. Allowed `source`: `web`, `agent`, `cli`, `docs`. Max body: `16384` bytes. Index: `https://lapisa.io/llms.txt` · Benchmark & receipts: `https://lapisa.io/benchmark.md` · Support pre-diagnosis: `https://lapisa.io/support/agent.md`.
