@@ -1,0 +1,66 @@
+.well-known/agent-skills/index.json
+  h_8bafa3c1715b8c 9
+404.html
+  h_8bafa3c1715b8c 96-98
+benchmark.html
+  h_8bafa3c1715b8c 11,37-39,138,373-399
+benchmark.md
+  h_8bafa3c1715b8c 17,108-125
+compare.html
+  h_8bafa3c1715b8c 11,37-40,51,56,59,64,67,72,75
+docs.html
+  h_8bafa3c1715b8c 11,163-164,168-169,173-174,222,296-307,314
+docs.md
+  h_8bafa3c1715b8c 48,100-102,105
+functions/go/install.js
+  h_8bafa3c1715b8c 5-6,12-17
+index.html
+  h_8bafa3c1715b8c 11,149
+index.md
+  h_8bafa3c1715b8c 25
+llms-full.txt
+  h_8bafa3c1715b8c 28,41
+llms.txt
+  h_8bafa3c1715b8c 22,37,72,84-97
+onboarding.html
+  h_8bafa3c1715b8c 11
+platform.html
+  h_8bafa3c1715b8c 11,296
+platform.md
+  h_8bafa3c1715b8c 100
+pricing.html
+  h_8bafa3c1715b8c 11,37-40,44,66,87,90-98
+privacy.html
+  h_8bafa3c1715b8c 11
+review.html
+  h_8bafa3c1715b8c 11,39,164,170-171
+review.md
+  h_8bafa3c1715b8c 19,27
+scripts/build_md_mirrors.py
+  h_8bafa3c1715b8c 4,293-305,307
+security.html
+  h_8bafa3c1715b8c 11,88,90,126-127,131-132,136-137,141-142,146-147,151-152,156-157
+security.md
+  h_8bafa3c1715b8c 9,13
+setup.md
+  h_8bafa3c1715b8c 33
+sitemap.xml
+  h_8bafa3c1715b8c 13,17,29,33,37,41,45
+skills/lapisa/SKILL.md
+  h_8bafa3c1715b8c 18
+terms.html
+  h_8bafa3c1715b8c 11
+thanks.html
+  h_8bafa3c1715b8c 97-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "730999863f0cf81e6d451b82a5c5e6bf70489749",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
