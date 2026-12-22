@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dependency PR Review (L0) — Lapisa</title>
-  <meta name="description" content="Lapisa L0 Dependency PR Review statically compares exported package surfaces against repository call sites for Python, JavaScript/TypeScript, and Go. Free during Public Beta (up to 20 dependency-PR reviews/day per installation).">
+  <title>Lapisa Review — Dependency PR Review</title>
+  <meta name="description" content="Lapisa Review (Dependency PR Review) statically compares exported package surfaces against repository call sites for Python, JavaScript/TypeScript, and Go. Free during Public Beta (up to 20 dependency-PR reviews/day per installation).">
   <meta name="theme-color" content="#f3efe6">
   <link rel="canonical" href="https://lapisa.io/review">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Index">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
-  <meta property="og:title" content="Dependency PR Review (L0) — Lapisa">
+  <meta property="og:title" content="Lapisa Review — Dependency PR Review">
   <meta property="og:description" content="Four static verdicts for Python, JavaScript/TypeScript, and Go dependency pull requests. Hosted PR reviews never execute repository code or packages.">
   <meta property="og:url" content="https://lapisa.io/review">
   <meta property="og:image" content="https://lapisa.io/assets/social-card.png">
@@ -20,7 +20,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dependency PR Review (L0) — Lapisa">
+  <meta name="twitter:title" content="Lapisa Review — Dependency PR Review">
   <meta name="twitter:description" content="Static dependency PR review for Python, JavaScript/TypeScript, and Go. Zero code execution. Other CI check outcomes are never verdict inputs.">
   <meta name="twitter:image" content="https://lapisa.io/assets/social-card.png">
   <link rel="stylesheet" href="/styles.css">
@@ -30,8 +30,9 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "@id": "https://lapisa.io/#l0-pr-review",
-        "name": "Lapisa Dependency PR Review",
+        "@id": "https://lapisa.io/#lapisa-review",
+        "name": "Lapisa Review",
+        "alternateName": "Lapisa Dependency PR Review",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "GitHub",
         "url": "https://lapisa.io/review",
@@ -138,7 +139,7 @@
   <main id="main">
     <section class="page-hero" aria-labelledby="review-title">
       <div class="shell">
-        <p class="eyebrow">L0 · Dependency PR Review · Live Public Beta</p>
+        <p class="eyebrow">Lapisa Review · Dependency PR Review · Live Public Beta</p>
         <h1 id="review-title" class="section-title">Quiet verdicts for dependency pull requests.</h1>
         <p class="lead">Lapisa compares what changed in a package against the symbols your repository actually calls, then posts a GitHub Check Run and a plain verdict. Hosted PR reviews never run your code or package installers, and other CI check outcomes are never verdict inputs.</p>
         <div class="hero-actions">
@@ -168,7 +169,7 @@
         </div>
 
         <article class="receipt decision-receipt" aria-label="Four-state fail-closed verdict receipt">
-          <div class="receipt-meta"><span>L0 · four-state verdict contract</span><span>fail-closed</span></div>
+          <div class="receipt-meta"><span>Lapisa Review · four-state verdict contract</span><span>fail-closed</span></div>
           <ul class="verdict-list">
             <li class="verdict-row verdict-safe">
               <span class="verdict-mark">✓</span>
@@ -402,7 +403,7 @@
         <div class="closing-grid">
           <h2 id="review-closing-title" class="closing-statement">Install on selected repositories in 30 seconds.</h2>
           <div class="closing-aside">
-            <p>Start with GitHub's selected-repository scope. Interested in archive access, the Compatibility API, or MCP tools beyond PR review? See the <a class="inline-link" href="/platform">L0–L3 Platform</a>.</p>
+            <p>Start with GitHub's selected-repository scope. Interested in Lapisa Archive, Lapisa API &amp; MCP, or Lapisa Private Memory beyond PR review? See the <a class="inline-link" href="/platform">Lapisa Platform</a>.</p>
             <div class="closing-actions">
               <a class="action" href="/go/install?src=review_closing">
                 Install on GitHub

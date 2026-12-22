@@ -111,12 +111,12 @@ The Lapisa horizon
 
 Today Lapisa reviews Python, JavaScript/TypeScript, and Go dependency PRs. Over time, the same records power a public archive, a queryable API and MCP server, and private self-hosted memory.
 
-[Explore L0–L3](https://lapisa.io/platform) · [Request Early Access](https://lapisa.io/platform#early-access)
+[Explore the platform](https://lapisa.io/platform) · [Request Early Access](https://lapisa.io/platform#early-access)
 
-1. **L0 — Quiet dependency decisions:** Short verdicts on pull requests, with supporting detail kept out of the way until needed.
-2. **L1 — Public interface archive:** Versioned package surfaces you can look up and compare across releases.
-3. **L2 — Compatibility intelligence:** Static diffs and usage checks that people, CLI tools, and coding agents can query.
-4. **L3 — Private organizational memory:** Self-hosted indexing for internal packages, registries, and private codebases.
+1. **Lapisa Review · Live — Quiet dependency decisions:** Short verdicts on pull requests, with supporting detail kept out of the way until needed.
+2. **Lapisa Archive · Early Access — Public interface archive:** Versioned package surfaces you can look up and compare across releases.
+3. **Lapisa API · Early Access — Compatibility intelligence:** Static diffs and usage checks that people, CLI tools, and coding agents can query.
+4. **Lapisa Private Memory · Early Access — Private organizational memory:** Self-hosted indexing for internal packages, registries, and private codebases.
 
 Public Beta · Free
 

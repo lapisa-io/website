@@ -85,7 +85,7 @@ Stop reviews or remove access anytime.
 
 A GitHub Action mode that extracts symbol usage inside your own runner and uploads only a reviewable usage manifest via GitHub OIDC is in development and not yet generally available.
 
-If your policy prohibits hosted source read access today, do not install the hosted App. Write to [hello@lapisa.io](mailto:hello@lapisa.io?subject=Lapisa%20zero-source-egress%20updates) for updates, or register for [L3 On-Prem Private Memory](https://lapisa.io/platform#l3).
+If your policy prohibits hosted source read access today, do not install the hosted App. Write to [hello@lapisa.io](mailto:hello@lapisa.io?subject=Lapisa%20zero-source-egress%20updates) for updates, or register for [Lapisa Private Memory](https://lapisa.io/platform#private-memory).
 
 07 · Disclosure & Beta notice
 

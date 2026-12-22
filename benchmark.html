@@ -61,10 +61,10 @@
           },
           {
             "@type": "Question",
-            "name": "What classes of breakage are outside Lapisa's static L0 scope?",
+            "name": "What classes of breakage are outside Lapisa Review's static scope?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Lapisa L0 never executes repository or package code. Pure runtime or wire-protocol behavior changes where exported function names and signatures remain identical — such as an HTTP client switching proxy request framing — belong to your runtime test suite and are disclosed rather than simulated."
+              "text": "Lapisa Review never executes repository or package code. Pure runtime or wire-protocol behavior changes where exported function names and signatures remain identical — such as an HTTP client switching proxy request framing — belong to your runtime test suite and are disclosed rather than simulated."
             }
           }
         ]
@@ -308,29 +308,29 @@
               <tr>
                 <th scope="col">Dimension</th>
                 <th scope="col">Dependabot Compatibility Score</th>
-                <th scope="col">Lapisa L0 Static Review</th>
+                <th scope="col">Lapisa Review (Static)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Signal source</td>
                 <td data-label="Dependabot Compatibility Score">Aggregate CI pass rate across other public GitHub repos bumping the same pair.</td>
-                <td data-label="Lapisa L0 Static Review">Static diff of actual package wheels/tarballs/modules intersected with <em>your</em> repo's call sites.</td>
+                <td data-label="Lapisa Review (Static)">Static diff of actual package wheels/tarballs/modules intersected with <em>your</em> repo's call sites.</td>
               </tr>
               <tr>
                 <td>Brand-new or minor versions</td>
                 <td data-label="Dependabot Compatibility Score">Frequently shows <code>unknown</code> until enough public repos merge and run CI.</td>
-                <td data-label="Lapisa L0 Static Review"><strong>Day-zero verdict</strong> the minute the version lands on PyPI, npm, or the Go module proxy.</td>
+                <td data-label="Lapisa Review (Static)"><strong>Day-zero verdict</strong> the minute the version lands on PyPI, npm, or the Go module proxy.</td>
               </tr>
               <tr>
                 <td>98% crowd pass, 1% rare API</td>
                 <td data-label="Dependabot Compatibility Score">Badge stays green even if your repo calls the one removed or changed function.</td>
-                <td data-label="Lapisa L0 Static Review">Flags <code>breaking</code> or <code>caution</code> with the exact symbol and file path in your repo.</td>
+                <td data-label="Lapisa Review (Static)">Flags <code>breaking</code> or <code>caution</code> with the exact symbol and file path in your repo.</td>
               </tr>
               <tr>
                 <td>Private / internal usage patterns</td>
                 <td data-label="Dependabot Compatibility Score">Cannot inspect private repositories' call graphs or toolchain floors.</td>
-                <td data-label="Lapisa L0 Static Review">Inspects your repository's own imports, <code>requires-python</code>, <code>engines.node</code>, and <code>go.mod</code> floors.</td>
+                <td data-label="Lapisa Review (Static)">Inspects your repository's own imports, <code>requires-python</code>, <code>engines.node</code>, and <code>go.mod</code> floors.</td>
               </tr>
             </tbody>
           </table>
@@ -363,7 +363,7 @@
           </article>
 
           <article class="mode-card">
-            <h3>Explicit L0 boundary: wire-protocol behavior changes (<code>undici 6 → 8</code>)</h3>
+            <h3>Explicit static boundary: wire-protocol behavior changes (<code>undici 6 → 8</code>)</h3>
             <p>In <a href="https://github.com/trailhq/coffeehouse/pull/279" rel="noopener noreferrer">trailhq/coffeehouse#279</a> (<code>undici 6.29.2 → 8.14.1</code>), <code>ProxyAgent</code> and <code>fetch</code> kept identical signatures and still returned <code>"hello"</code>, but switched plain HTTP proxy framing from <code>CONNECT</code> to standard proxy <code>GET</code> — failing a unit test asserting exact <code>CONNECT</code> count. Lapisa disclosed the internal body change in notes, and this remains an explicit static-analysis boundary: runtime wire behavior belongs to your test suite.</p>
           </article>
         </div>
@@ -390,8 +390,8 @@
           </details>
 
           <details class="evidence">
-            <summary>What classes of breakage are outside Lapisa's static L0 scope?</summary>
-            <p>Lapisa L0 never executes repository or package code. Pure runtime or wire-protocol behavior changes where exported function names and signatures remain identical — such as an HTTP client switching proxy request framing — belong to your runtime test suite and are disclosed rather than simulated.</p>
+            <summary>What classes of breakage are outside Lapisa Review's static scope?</summary>
+            <p>Lapisa Review never executes repository or package code. Pure runtime or wire-protocol behavior changes where exported function names and signatures remain identical — such as an HTTP client switching proxy request framing — belong to your runtime test suite and are disclosed rather than simulated.</p>
           </details>
         </div>
       </div>

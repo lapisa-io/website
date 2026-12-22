@@ -891,6 +891,16 @@ a {
   border-top: 1px solid var(--hairline);
 }
 
+.legacy-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .story-section .lead {
   margin: var(--space-8) 0 0;
 }
@@ -1025,25 +1035,9 @@ a {
 
 .horizon-item::before {
   color: var(--amber-text);
-  content: "L" counter(horizon, decimal-leading-zero);
+  content: counter(horizon, decimal-leading-zero);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-}
-
-.horizon-item:first-child::before {
-  content: "L0";
-}
-
-.horizon-item:nth-child(2)::before {
-  content: "L1";
-}
-
-.horizon-item:nth-child(3)::before {
-  content: "L2";
-}
-
-.horizon-item:nth-child(4)::before {
-  content: "L3";
 }
 
 .horizon-item h3 {

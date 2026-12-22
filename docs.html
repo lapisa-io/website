@@ -280,14 +280,14 @@ updates:
         <div class="guide-intro">
           <p class="eyebrow">04 · For Coding Agents &amp; CLI</p>
           <h2 id="agents-title" class="section-title">Machine-readable docs and Early Access API.</h2>
-          <p>L0 Dependency PR Review is live today. L1 Archive, L2 Compatibility API &amp; MCP (<code>api.lapisa.io</code>), and L3 On-Prem are in Early Access and do not have public endpoints yet.</p>
+          <p>Lapisa Review (Dependency PR Review) is live today. Lapisa Archive, Lapisa API &amp; MCP (<code>api.lapisa.io</code>), and Lapisa Private Memory are in Early Access and do not have public endpoints yet.</p>
         </div>
 
         <div>
           <ul class="hairline-list" aria-label="Machine-readable endpoints">
             <li>
               <span class="hairline-key">/llms.txt</span>
-              <span class="hairline-val">Compact plain-text index of live L0 capabilities, Early Access layer status, and canonical URLs. <a class="inline-link" href="/llms.txt">Read /llms.txt</a></span>
+              <span class="hairline-val">Compact plain-text index of live Lapisa Review capabilities, Early Access product status, and canonical URLs. <a class="inline-link" href="/llms.txt">Read /llms.txt</a></span>
             </li>
             <li>
               <span class="hairline-key">/llms-full.txt</span>
@@ -307,7 +307,7 @@ updates:
             </li>
             <li>
               <span class="hairline-key">POST /interest</span>
-              <span class="hairline-val">Direct JSON intake for L1–L3 Early Access from scripts, CLI tools, or coding agents. Returns <code>202 Accepted</code> and triggers a short confirmation from <code>hello@lapisa.io</code>.</span>
+              <span class="hairline-val">Direct JSON intake for Lapisa Archive, API, and Private Memory Early Access from scripts, CLI tools, or coding agents. Returns <code>202 Accepted</code> and triggers a short confirmation from <code>hello@lapisa.io</code>.</span>
             </li>
           </ul>
 
@@ -315,12 +315,12 @@ updates:
 Content-Type: application/json
 
 {
-  "layer": "l2_api_mcp",
+  "layer": "api",
   "email": "user@company.com",
   "use_case": "Pre-upgrade MCP check before bumping Python/TS/Go deps",
   "source": "agent"
 }</code></pre>
-          <p class="static-boundary">Allowed <code>layer</code> values: <code>l1_archive</code>, <code>l2_api_mcp</code>, <code>l3_onprem</code>, <code>multi_layer</code>. Allowed <code>source</code> values: <code>web</code>, <code>agent</code>, <code>cli</code>, <code>docs</code>. Max body size: <code>16384</code> bytes.</p>
+          <p class="static-boundary">Allowed <code>layer</code> values: <code>archive</code>, <code>api</code>, <code>private_memory</code>, <code>all</code>. Allowed <code>source</code> values: <code>web</code>, <code>agent</code>, <code>cli</code>, <code>docs</code>. Max body size: <code>16384</code> bytes.</p>
         </div>
       </div>
     </section>

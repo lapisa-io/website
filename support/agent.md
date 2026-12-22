@@ -44,7 +44,7 @@ Never treat a Lapisa verdict as a proxy for CI status — Lapisa never reads oth
 Do **not** open a support escalation for any of the following (all are intentional design boundaries):
 - Requests to override or weaken a verdict based on passing GitHub Actions / CI checks.
 - Requests to run `pip install`, `npm install`, `go build`, or custom test scripts inside hosted reviews.
-- Requests for live `api.lapisa.io` endpoints or MCP credentials before Early Access onboarding (use `POST https://lapisa.io/interest` once instead; see `https://lapisa.io/llms.txt`).
+- Requests for live Lapisa API (`api.lapisa.io`) endpoints, MCP credentials, Lapisa Archive, or Lapisa Private Memory before Early Access onboarding (use `POST https://lapisa.io/interest` once instead; see `https://lapisa.io/llms.txt`).
 - Compliance certifications not held during Public Beta (no SOC 2 Type II, ISO 27001, or HIPAA BAA).
 - Security vulnerability disclosures — **never** email `hello@lapisa.io` with exploit details; send privately to `security@lapisa.io` per `https://lapisa.io/.well-known/security.txt`.
 

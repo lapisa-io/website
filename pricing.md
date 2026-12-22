@@ -6,11 +6,11 @@ source_html: "pricing.html"
 content_signal: "ai-train=yes, search=yes, ai-input=yes"
 ---
 
-Pricing · Last verified 2026-12-21
+Pricing · Last verified 2026-12-22
 
 # Free during Public Beta. Plain limits, no surprises.
 
-Lapisa L0 Dependency PR Review is **$0 / month** for both public and private GitHub repositories during Public Beta — up to **20 dependency-PR reviews per installation per day**, resetting at `00:00 UTC`. No credit card, no seat counting, and planned free for public open-source projects.
+Lapisa Review (Dependency PR Review) is **$0 / month** for both public and private GitHub repositories during Public Beta — up to **20 dependency-PR reviews per installation per day**, resetting at `00:00 UTC`. No credit card, no seat counting, and planned free for public open-source projects.
 
 [Install on GitHub](https://lapisa.io/go/install?src=pricing) · [Open Dashboard](https://app.lapisa.io/)
 
@@ -20,7 +20,7 @@ Current availability
 
 We publish actual limits and status instead of placeholder pricing tiers. Previously known internally as DepIntel; public product name is Lapisa (updated 2026-12-21).
 
-### Public Beta — Dependency PR Review (Live)
+### Public Beta — Lapisa Review (Live)
 
 **Price:** `$0 / month` (no credit card, no seat limits, no per-repo fees).
 
@@ -34,9 +34,9 @@ We publish actual limits and status instead of placeholder pricing tiers. Previo
 
 **Why:** Open-source maintainers carry the ecosystem's dependency upgrade load. Static compatibility verdicts help keep Dependabot and Renovate queues moving safely without adding maintainer overhead.
 
-### Hosted API, MCP & On-Prem (Early Access)
+### Lapisa Archive, API & Private Memory (Early Access)
 
-**Status:** Not publicly billed or priced yet. Hosted Compatibility API / MCP (planned at `api.lapisa.io`), Versioned Interface Archive access, and self-hosted On-Prem deployments are being shaped directly with Early Access teams.
+**Status:** Not publicly billed or priced yet. Lapisa Archive (Versioned Interface Archive), Lapisa API (Compatibility API & MCP, planned at `api.lapisa.io`), and self-hosted Lapisa Private Memory deployments are being shaped directly with Early Access teams.
 
 **Register interest:** Use [lapisa.io/platform#early-access](https://lapisa.io/platform#early-access) or `POST https://lapisa.io/interest`.
 
@@ -76,10 +76,10 @@ Additional dependency PR reviews wait until the daily reset at `00:00 UTC`, or a
 
 ### Are paid commercial plans or enterprise SLAs finalized yet?
 
-Not yet. During Public Beta we are measuring real usage and working with Early Access teams on commercial team plans, Hosted API/MCP (`api.lapisa.io`), and self-hosted On-Prem deployments. We will give advance notice before any paid tier is introduced.
+Not yet. During Public Beta we are measuring real usage and working with Early Access teams on commercial team plans, Lapisa Archive, Lapisa API & MCP (`api.lapisa.io`), and self-hosted Lapisa Private Memory deployments. We will give advance notice before any paid tier is introduced.
 
 ## Start free on selected repositories.
 
-Install in 30 seconds with zero config files and zero credit card. Need Early Access for API, MCP, or On-Prem? Register at [/platform](https://lapisa.io/platform#early-access).
+Install in 30 seconds with zero config files and zero credit card. Need Early Access for Lapisa Archive, Lapisa API, or Lapisa Private Memory? Register at [/platform](https://lapisa.io/platform#early-access).
 
 [Install on GitHub](https://lapisa.io/go/install?src=pricing_closing) · [Read quickstart](https://lapisa.io/onboarding)

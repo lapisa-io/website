@@ -93,28 +93,28 @@ Pull requests merged or closed before the ~15-second webhook (~150-second pollin
 
 ## Machine-readable docs and Early Access API.
 
-L0 Dependency PR Review is live today. L1 Archive, L2 Compatibility API & MCP (`api.lapisa.io`), and L3 On-Prem are in Early Access and do not have public endpoints yet.
+Lapisa Review (Dependency PR Review) is live today. Lapisa Archive, Lapisa API & MCP (`api.lapisa.io`), and Lapisa Private Memory are in Early Access and do not have public endpoints yet.
 
-- **/llms.txt:** Compact plain-text index of live L0 capabilities, Early Access layer status, and canonical URLs. [Read /llms.txt](https://lapisa.io/llms.txt)
+- **/llms.txt:** Compact plain-text index of live Lapisa Review capabilities, Early Access product status, and canonical URLs. [Read /llms.txt](https://lapisa.io/llms.txt)
 - **/llms-full.txt:** Full plain-text technical reference with verdict definitions, supported manifests, permissions, and verified OSS examples. [Read /llms-full.txt](https://lapisa.io/llms-full.txt)
 - **Accept: text/markdown:** Every canonical page supports HTTP `Accept: text/markdown` content negotiation and direct static `.md` mirrors (for example [/pricing.md](https://lapisa.io/pricing.md), [/benchmark.md](https://lapisa.io/benchmark.md), and [/docs.md](https://lapisa.io/docs.md)).
 - **/setup.md & /support/agent.md:** Executable agent setup runbook ([/setup.md](https://lapisa.io/setup.md)) and 5-step pre-diagnosis support checklist ([/support/agent.md](https://lapisa.io/support/agent.md)).
 - **Agent Skills Discovery:** Machine-readable v0.2.0 skill manifest at [/.well-known/agent-skills/index.json](https://lapisa.io/.well-known/agent-skills/index.json) pointing to [/skills/lapisa/SKILL.md](https://lapisa.io/skills/lapisa/SKILL.md) with `sha256` integrity hash.
-- **POST /interest:** Direct JSON intake for L1–L3 Early Access from scripts, CLI tools, or coding agents. Returns `202 Accepted` and triggers a short confirmation from `hello@lapisa.io`.
+- **POST /interest:** Direct JSON intake for Lapisa Archive, API, and Private Memory Early Access from scripts, CLI tools, or coding agents. Returns `202 Accepted` and triggers a short confirmation from `hello@lapisa.io`.
 
 ```http
 POST https://lapisa.io/interest
 Content-Type: application/json
 
 {
-  "layer": "l2_api_mcp",
+  "layer": "api",
   "email": "user@company.com",
   "use_case": "Pre-upgrade MCP check before bumping Python/TS/Go deps",
   "source": "agent"
 }
 ```
 
-Allowed `layer` values: `l1_archive`, `l2_api_mcp`, `l3_onprem`, `multi_layer`. Allowed `source` values: `web`, `agent`, `cli`, `docs`. Max body size: `16384` bytes.
+Allowed `layer` values: `archive`, `api`, `private_memory`, `all`. Allowed `source` values: `web`, `agent`, `cli`, `docs`. Max body size: `16384` bytes.
 
 05 · Named boundaries
 

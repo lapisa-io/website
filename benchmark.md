@@ -76,7 +76,7 @@ Eight real public dependency PRs from well-known open-source repositories (1.4k�
 
 GitHub's Dependabot Compatibility Score badge is a useful crowd signal — it shows what percentage of *other* public repositories passed CI on the same bump. It answers "did this bump go well for other people?" Lapisa answers "does this bump break *your* repository?"
 
-| Dimension | Dependabot Compatibility Score | Lapisa L0 Static Review |
+| Dimension | Dependabot Compatibility Score | Lapisa Review (Static) |
 | --- | --- | --- |
 | Signal source | Aggregate CI pass rate across other public GitHub repos bumping the same pair. | Static diff of actual package wheels/tarballs/modules intersected with *your* repo's call sites. |
 | Brand-new or minor versions | Frequently shows `unknown` until enough public repos merge and run CI. | **Day-zero verdict** the minute the version lands on PyPI, npm, or the Go module proxy. |
@@ -101,7 +101,7 @@ In `r98`, [madcowGit/evohome-gui#19](https://github.com/madcowGit/evohome-gui/pu
 
 In `r94`, [LedFx/LedFx#2376](https://github.com/LedFx/LedFx/pull/2376) (`pyrefly 1.3.2 → 1.5.2`) shipped a 2-file Python launcher shim in front of a 34 MB binary in `*.data/scripts/`, bypassing our compiled-tool gate. Fixed generically by detecting `[tool.maturin] bindings = "bin"` and native binaries in `*.data/scripts/` and routing them into our compiled-tool rule (C20-B).
 
-### Explicit L0 boundary: wire-protocol behavior changes (`undici 6 → 8`)
+### Explicit static boundary: wire-protocol behavior changes (`undici 6 → 8`)
 
 In [trailhq/coffeehouse#279](https://github.com/trailhq/coffeehouse/pull/279) (`undici 6.29.2 → 8.14.1`), `ProxyAgent` and `fetch` kept identical signatures and still returned `"hello"`, but switched plain HTTP proxy framing from `CONNECT` to standard proxy `GET` — failing a unit test asserting exact `CONNECT` count. Lapisa disclosed the internal body change in notes, and this remains an explicit static-analysis boundary: runtime wire behavior belongs to your test suite.
 
@@ -119,9 +119,9 @@ Every wildhunt round samples live public GitHub dependency PRs across balanced s
 
 Dependabot's Compatibility Score aggregates whether other public repositories passed CI for the same version jump, without inspecting your code. Lapisa statically compares exported package APIs, type definitions, runtime floors, and peer constraints against your own repository's call sites.
 
-### What classes of breakage are outside Lapisa's static L0 scope?
+### What classes of breakage are outside Lapisa Review's static scope?
 
-Lapisa L0 never executes repository or package code. Pure runtime or wire-protocol behavior changes where exported function names and signatures remain identical — such as an HTTP client switching proxy request framing — belong to your runtime test suite and are disclosed rather than simulated.
+Lapisa Review never executes repository or package code. Pure runtime or wire-protocol behavior changes where exported function names and signatures remain identical — such as an HTTP client switching proxy request framing — belong to your runtime test suite and are disclosed rather than simulated.
 
 ## Verify Lapisa on your own repositories.
 

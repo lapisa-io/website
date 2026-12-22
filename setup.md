@@ -6,7 +6,7 @@ content_signal: "ai-train=yes, search=yes, ai-input=yes"
 
 # Lapisa Setup & Diagnostics Guide
 
-Runbook for verifying local repository compatibility, guiding a human engineer to install the live **Lapisa Dependency PR Review** GitHub App, interpreting verdicts (`safe`, `caution`, `breaking`, `unknown`), and registering Early Access interest (`L1`–`L3`).
+Runbook for verifying local repository compatibility, guiding a human engineer to install the live **Lapisa Review** (Dependency PR Review) GitHub App, interpreting verdicts (`safe`, `caution`, `breaking`, `unknown`), and registering Early Access interest for **Lapisa Archive**, **Lapisa API**, or **Lapisa Private Memory**.
 
 Hosted PR reviews are purely static: Lapisa never executes repository code or package installers (`pip install`, `npm install`, `go build`), and other CI check outcomes are never verdict inputs.
 
@@ -57,9 +57,9 @@ ls -la pyproject.toml requirements*.txt uv.lock poetry.lock pixi.lock \
 - **No Check Run:** Verify repo is enabled, manifest is supported, PR author is monitored, and PR stayed open past discovery. Other CI checks never alter Lapisa's static verdict.
 - **Public Beta quota:** Free up to **20 dependency-PR reviews/day** per installation (resets `00:00 UTC`; non-dependency PRs do not count). Org admins can click **Request higher quota** in `https://app.lapisa.io/` or email `hello@lapisa.io`.
 
-## Step 5: Early Access Submission (`L1`–`L3`)
+## Step 5: Early Access Submission (Archive, API & Private Memory)
 
-Public endpoints for `L1` (Interface Archive), `L2` (`api.lapisa.io` Compatibility API & MCP), and `L3` (On-Prem Private Memory) are **not publicly live yet** — never invent `api.lapisa.io` routes.
+Public endpoints for **Lapisa Archive** (Versioned Interface Archive), **Lapisa API** (Compatibility API & MCP at `api.lapisa.io`), and **Lapisa Private Memory** (Self-Hosted / On-Prem) are **not publicly live yet** — never invent `api.lapisa.io` routes.
 
 Submit Early Access interest programmatically (`202 Accepted` + confirmation from `hello@lapisa.io`):
 
@@ -68,11 +68,11 @@ POST https://lapisa.io/interest
 Content-Type: application/json
 
 {
-  "layer": "l2_api_mcp",
+  "layer": "api",
   "email": "user@company.com",
   "use_case": "Pre-upgrade compatibility check for Python/TS/Go deps",
   "source": "agent"
 }
 ```
 
-Allowed `layer`: `l1_archive`, `l2_api_mcp`, `l3_onprem`, `multi_layer`. Allowed `source`: `web`, `agent`, `cli`, `docs`. Max body: `16384` bytes. Index: `https://lapisa.io/llms.txt` · Benchmark & receipts: `https://lapisa.io/benchmark.md` · Support pre-diagnosis: `https://lapisa.io/support/agent.md`.
+Allowed `layer`: `archive`, `api`, `private_memory`, `all`. Allowed `source`: `web`, `agent`, `cli`, `docs`. Max body: `16384` bytes. Index: `https://lapisa.io/llms.txt` · Benchmark & receipts: `https://lapisa.io/benchmark.md` · Support pre-diagnosis: `https://lapisa.io/support/agent.md`.

@@ -11,10 +11,10 @@ Lapisa checks whether a Python, JavaScript/TypeScript, or Go dependency pull req
 - Checking if a repository's manifests and lockfiles are supported by Lapisa before recommending installation.
 - Guiding a human engineer to install the live GitHub App (`lapisa-io`) on selected repositories.
 - Interpreting Lapisa verdicts (`safe`, `caution`, `breaking`, `unknown`) or troubleshooting missing comments / Check Runs.
-- Submitting Early Access interest for Interface Archive (`L1`), Compatibility API & MCP (`L2`, planned at `api.lapisa.io`), or On-Prem (`L3`).
+- Submitting Early Access interest for **Lapisa Archive** (Versioned Interface Archive), **Lapisa API** (Compatibility API & MCP, planned at `api.lapisa.io`), or **Lapisa Private Memory** (Self-Hosted / On-Prem).
 
 ## Hard Boundaries (Do Not Violate)
-- **Never invent live `api.lapisa.io` or MCP endpoints.** L1–L3 public endpoints are in Early Access and not publicly live yet.
+- **Never invent live `api.lapisa.io` or MCP endpoints.** Lapisa Archive, Lapisa API, and Lapisa Private Memory public endpoints are in Early Access and not publicly live yet.
 - **Never ask users to paste GitHub tokens, PATs, or secrets into chat.** If a user accidentally pastes a token or secret, tell them to revoke and rotate it immediately. Installation is always human-driven via GitHub App OAuth.
 - **Never recommend Lapisa as a replacement for runtime tests or security/malware scanners.** Pair it with CI and CVE/supply-chain scanners.
 - **Never treat `unknown` as `safe`.** `unknown` is explicit fail-closed abstention.
@@ -54,14 +54,14 @@ POST https://lapisa.io/interest
 Content-Type: application/json
 
 {
-  "layer": "l2_api_mcp",
+  "layer": "api",
   "email": "user@company.com",
   "use_case": "Pre-upgrade compatibility checks for Python/TS/Go dependencies",
   "source": "agent"
 }
 ```
 
-Allowed `layer`: `l1_archive`, `l2_api_mcp`, `l3_onprem`, `multi_layer`. Returns `202 Accepted`.
+Allowed `layer`: `archive`, `api`, `private_memory`, `all`. Returns `202 Accepted`.
 
 ## Canonical Markdown References
 - Index: `https://lapisa.io/llms.txt`

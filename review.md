@@ -1,12 +1,12 @@
 ---
-title: "Dependency PR Review (L0) — Lapisa"
-description: "Lapisa L0 Dependency PR Review statically compares exported package surfaces against repository call sites for Python, JavaScript/TypeScript, and Go. Free during Public Beta (up to 20 dependency-PR reviews/day per installation)."
+title: "Lapisa Review — Dependency PR Review"
+description: "Lapisa Review (Dependency PR Review) statically compares exported package surfaces against repository call sites for Python, JavaScript/TypeScript, and Go. Free during Public Beta (up to 20 dependency-PR reviews/day per installation)."
 canonical: "https://lapisa.io/review"
 source_html: "review.html"
 content_signal: "ai-train=yes, search=yes, ai-input=yes"
 ---
 
-L0 · Dependency PR Review · Live Public Beta
+Lapisa Review · Dependency PR Review · Live Public Beta
 
 # Quiet verdicts for dependency pull requests.
 
@@ -24,7 +24,7 @@ Each reviewed dependency PR gets a `Lapisa` Check Run in `advisory` or `strict` 
 
 Want to check an open dependency PR right away? Comment `@lapisa-io review` on the PR or click **Review now** in [app.lapisa.io](https://app.lapisa.io/).
 
-### L0 · four-state verdict contract · fail-closed
+### Lapisa Review · four-state verdict contract · fail-closed
 
 - ✓ **Safe — Ready to merge** — Repository usage does not intersect changed exported APIs within completed static checks. Does not replace runtime tests.
 - − **Caution — Review one behavior** — A specific compatibility finding, transitive signature mismatch, upstream release signal, or narrow boundary needs a human look.
@@ -142,6 +142,6 @@ Toggle any repository off in [app.lapisa.io](https://app.lapisa.io/) to pause re
 
 ## Install on selected repositories in 30 seconds.
 
-Start with GitHub's selected-repository scope. Interested in archive access, the Compatibility API, or MCP tools beyond PR review? See the [L0–L3 Platform](https://lapisa.io/platform).
+Start with GitHub's selected-repository scope. Interested in Lapisa Archive, Lapisa API & MCP, or Lapisa Private Memory beyond PR review? See the [Lapisa Platform](https://lapisa.io/platform).
 
 [Install on GitHub](https://lapisa.io/go/install?src=review_closing) · [Read quickstart](https://lapisa.io/onboarding)

@@ -1,14 +1,39 @@
 const ALLOWED_ORIGIN = "https://lapisa.io";
 const CANONICAL_PATH = "/interest";
 const MAX_BODY_BYTES = 16384;
-const ALLOWED_LAYERS = new Set([
-  "l1_archive",
-  "l2_api_mcp",
-  "l3_onprem",
-  "multi_layer",
+const LAYER_ALIASES = new Map([
+  ["archive", "l1_archive"],
+  ["l1", "l1_archive"],
+  ["l1_archive", "l1_archive"],
+  ["api", "l2_api_mcp"],
+  ["api_mcp", "l2_api_mcp"],
+  ["api-mcp", "l2_api_mcp"],
+  ["l2", "l2_api_mcp"],
+  ["l2_api_mcp", "l2_api_mcp"],
+  ["private_memory", "l3_onprem"],
+  ["private-memory", "l3_onprem"],
+  ["l3", "l3_onprem"],
+  ["l3_onprem", "l3_onprem"],
+  ["all", "multi_layer"],
+  ["multi_layer", "multi_layer"],
+  ["multi-layer", "multi_layer"],
 ]);
+const PUBLIC_LAYER_NAMES = {
+  l1_archive: "archive",
+  l2_api_mcp: "api",
+  l3_onprem: "private_memory",
+  multi_layer: "all",
+};
 const ALLOWED_SOURCES = new Set(["web", "agent", "cli", "docs"]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function normalizeLayer(raw) {
+  const key = raw.trim().toLowerCase();
+  if (key === "") {
+    return "l2_api_mcp";
+  }
+  return LAYER_ALIASES.get(key) || null;
+}
 
 const SECURITY_HEADERS = {
   "Content-Security-Policy":
@@ -177,7 +202,7 @@ export async function onRequest(context) {
     return isJson
       ? jsonResponse(202, {
           status: "accepted",
-          layer: "l2_api_mcp",
+          layer: "api",
           message:
             "Recorded for Lapisa Early Access. We will send a short confirmation from hello@lapisa.io.",
         })
@@ -202,17 +227,16 @@ export async function onRequest(context) {
       : textResponse(400, "Invalid form field types.");
   }
 
-  let layer = rawLayer.trim();
-  if (layer === "") {
-    layer = "l2_api_mcp";
-  } else if (!ALLOWED_LAYERS.has(layer)) {
+  const storedLayer = normalizeLayer(rawLayer);
+  if (!storedLayer) {
     return isJson
       ? jsonResponse(400, {
           error:
-            "Invalid layer. Allowed values: l1_archive, l2_api_mcp, l3_onprem, multi_layer.",
+            "Invalid layer. Allowed values: archive, api, private_memory, all.",
         })
       : textResponse(400, "Invalid layer selection.");
   }
+  const publicLayer = PUBLIC_LAYER_NAMES[storedLayer];
 
   const emailRaw = rawEmail.trim();
   if (
@@ -257,7 +281,7 @@ export async function onRequest(context) {
     insertResult = await env.INTEREST_DB.prepare(
       "INSERT OR IGNORE INTO interest_requests (layer, email_raw, email_normalized, use_case, notes, source) VALUES (?, ?, ?, ?, ?, ?)"
     )
-      .bind(layer, emailRaw, emailNormalized, useCase, notes, source)
+      .bind(storedLayer, emailRaw, emailNormalized, useCase, notes, source)
       .run();
   } catch {
     return isJson
@@ -280,7 +304,7 @@ export async function onRequest(context) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             email: emailRaw,
-            layer,
+            layer: storedLayer,
             use_case: useCase,
             source,
           }),
@@ -300,7 +324,7 @@ export async function onRequest(context) {
   if (isJson) {
     return jsonResponse(202, {
       status: "accepted",
-      layer,
+      layer: publicLayer,
       message:
         "Recorded for Lapisa Early Access. We will send a short confirmation from hello@lapisa.io.",
     });

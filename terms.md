@@ -10,7 +10,7 @@ Legal · Public Beta · Effective December 20, 2026
 
 # Terms of Service
 
-Plain terms governing your use of `lapisa.io`, the Lapisa GitHub App (L0 PR Review), and `app.lapisa.io` during Public Beta.
+Plain terms governing your use of `lapisa.io`, the Lapisa GitHub App (Lapisa Review), and `app.lapisa.io` during Public Beta.
 
 Sections: [Advisory Evidence](https://lapisa.io/terms#advisory) · [Beta & Quota](https://lapisa.io/terms#beta-quota) · [Ownership & Use](https://lapisa.io/terms#acceptable-use) · [Contact](https://lapisa.io/terms#security-contact)
 
@@ -28,11 +28,11 @@ By installing or using Lapisa, you agree that Lapisa provides automated static a
 
 ## Free Beta tier and notice of changes.
 
-L0 Dependency PR Review is free during Public Beta so engineering teams can try static compatibility verdicts on real pull requests first.
+Lapisa Review (Dependency PR Review) is free during Public Beta so engineering teams can try static compatibility verdicts on real pull requests first.
 
 - **Daily installation quota:** Free during Public Beta (up to **20 dependency-PR reviews/day** per installation, resets `00:00 UTC`; need higher limits? just ask via [hello@lapisa.io](mailto:hello@lapisa.io)). Planned free for open-source projects.
 - **Advance notice before changes:** Quotas, supported ecosystems, and future paid tiers for private commercial usage may evolve as Lapisa graduates from Public Beta. We will give reasonable advance notice on `lapisa.io` and through installation contact channels before changing pricing or reducing Beta quotas.
-- **Early Access layers (L1–L3):** Submitting interest for L1 Archive, L2 Compatibility API & MCP (`api.lapisa.io`), or L3 On-Prem Private Memory does not create a binding SLA or purchase obligation for either party.
+- **Early Access products:** Submitting interest for Lapisa Archive, Lapisa API (`api.lapisa.io`), or Lapisa Private Memory does not create a binding SLA or purchase obligation for either party.
 
 03 · Ownership & acceptable use
 

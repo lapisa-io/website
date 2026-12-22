@@ -25,7 +25,7 @@ Lapisa records versioned software interfaces and checks dependency updates stati
 
 ---
 
-## 2. Live Today: L0 Dependency PR Review (Four-State Verdict Contract)
+## 2. Live Today: Lapisa Review — Dependency PR Review (Four-State Verdict Contract)
 
 - **Availability:** Live in Public Beta.
 - **Pricing & Quota:** Free during Public Beta (up to **20 dependency-PR reviews/day** per GitHub App installation, resets daily at `00:00 UTC`; need higher limits? just ask via `app.lapisa.io` or `hello@lapisa.io`). Planned free for open-source projects. Unrelated code PRs do not count toward quota.
@@ -125,22 +125,22 @@ In balanced Wildhunt rounds `r96–r98` (2026-12-22, 235 unique public OSS cards
 
 ---
 
-## 6. Platform Roadmap & Honest Layer Status (L0–L3)
+## 6. Platform Roadmap & Honest Availability Status
 
-Do not assume or invent live endpoints for L1, L2, or L3. Only L0 is publicly live today:
+Do not assume or invent live endpoints for Lapisa Archive, Lapisa API, or Lapisa Private Memory. Only Lapisa Review is publicly live today:
 
-- **L0 (Dependency PR Review, LIVE, Free Public Beta):** Live GitHub App for Python, JavaScript/TypeScript, and Go. See https://lapisa.io/review.
-- **L1 (Versioned Interface Archive, EARLY ACCESS, Not publicly live yet):** Addressable static public-surface snapshots across package releases. The internal archive currently holds **214 `npm` and `Go` records** (`PyPI` archival is planned alongside L0 Python analysis). Verified specimens harvested `2026-08-29`:
+- **Lapisa Review (Dependency PR Review, LIVE, Free Public Beta):** Live GitHub App for Python, JavaScript/TypeScript, and Go. See https://lapisa.io/review.
+- **Lapisa Archive (Versioned Interface Archive, EARLY ACCESS, Not publicly live yet):** Addressable static public-surface snapshots across package releases. The internal archive currently holds **214 `npm` and `Go` records** (`PyPI` archival is planned alongside our Python analyzer in Lapisa Review). Verified specimens harvested `2026-08-29`:
   - `npm:@algolia/client-search` (`5.45.0 -> 5.57.0`, grammar `npm-lexer-v8-tsc`, `dts_symbols: 252 -> 267`, `exports_subpaths: 2 -> 3`, `entrypoints: 5`, `cjs_blob_unenumerated: false`).
   - `go:cuelang.org/go` (`v0.0.15 -> v0.17.1`, grammar `go-parser-v2`, `files_parsed: 160 -> 297`, `build_tag_files: 0 -> 3`).
-- **L2 (Compatibility API & MCP at `api.lapisa.io`, EARLY ACCESS, Not publicly live yet):** Planned dedicated host `api.lapisa.io` for deterministic package-pair surface diffs, repo-usage intersection checks, and MCP tools for engineers and coding agents.
-- **L3 (On-Prem Private Memory, EARLY ACCESS, Not publicly live yet):** Self-hosted deployment indexing private package registries, internal SDKs, and monorepos inside your network perimeter.
+- **Lapisa API (Compatibility API & MCP at `api.lapisa.io`, EARLY ACCESS, Not publicly live yet):** Planned dedicated host `api.lapisa.io` for deterministic package-pair surface diffs, repo-usage intersection checks, and MCP tools for engineers and coding agents.
+- **Lapisa Private Memory (Self-Hosted / On-Prem Private Compatibility Memory, EARLY ACCESS, Not publicly live yet):** Self-hosted deployment indexing private package registries, internal SDKs, and monorepos inside your network perimeter.
 
 ---
 
 ## 7. Programmatic Early Access Submission (`POST /interest`)
 
-Humans, CLI tools, and coding agents can register Early Access interest for L1, L2 (`api.lapisa.io`), or L3 via HTTP JSON (or the web form at https://lapisa.io/platform#early-access). Submissions record your note and send a short confirmation email from `hello@lapisa.io`.
+Humans, CLI tools, and coding agents can register Early Access interest for Lapisa Archive, Lapisa API (`api.lapisa.io`), or Lapisa Private Memory via HTTP JSON (or the web form at https://lapisa.io/platform#early-access). Submissions record your note and send a short confirmation email from `hello@lapisa.io`.
 
 - **Endpoint:** `POST https://lapisa.io/interest`
 - **Content-Type:** `application/json` (or `application/x-www-form-urlencoded` from `https://lapisa.io`)
@@ -148,19 +148,19 @@ Humans, CLI tools, and coding agents can register Early Access interest for L1, 
 - **JSON Request Schema:**
   ```json
   {
-    "layer": "l2_api_mcp",
+    "layer": "api",
     "email": "user@company.com",
     "use_case": "Optional note up to 1000 characters",
     "source": "agent"
   }
   ```
-- **Allowed `layer` values:** `l1_archive`, `l2_api_mcp`, `l3_onprem`, `multi_layer` (defaults to `l2_api_mcp` if omitted/empty).
+- **Allowed `layer` values:** `archive`, `api`, `private_memory`, `all` (defaults to `api` if omitted/empty).
 - **Allowed `source` values:** `web`, `agent`, `cli`, `docs` (other values default to `agent` for JSON requests or `web` for form requests).
 - **Success Response:** `202 Accepted`
   ```json
   {
     "status": "accepted",
-    "layer": "l2_api_mcp",
+    "layer": "api",
     "message": "Recorded for Lapisa Early Access. We will send a short confirmation from hello@lapisa.io."
   }
   ```
@@ -170,8 +170,8 @@ Humans, CLI tools, and coding agents can register Early Access interest for L1, 
 ## 8. Canonical URLs & Contact
 
 - Home: https://lapisa.io/
-- Dependency PR Review (L0): https://lapisa.io/review
-- Platform & Roadmap (L0–L3): https://lapisa.io/platform
+- Lapisa Review (Dependency PR Review): https://lapisa.io/review
+- Platform & Roadmap: https://lapisa.io/platform
 - Pricing & Quota: https://lapisa.io/pricing (Markdown: https://lapisa.io/pricing.md)
 - Compare (vs. Bots, Security Scanners & CI): https://lapisa.io/compare (Markdown: https://lapisa.io/compare.md)
 - Public OSS Benchmark & High-Star PR Receipts: https://lapisa.io/benchmark (Markdown: https://lapisa.io/benchmark.md)
