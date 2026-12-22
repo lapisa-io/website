@@ -1,0 +1,28 @@
+benchmark.html
+  h_8bafa3c1715b8c 15,102,114-115,119,122,133-134,136,141-145,149-150,152-153,156-161,169-170,174-175,179-180,311-313,318-329
+benchmark.md
+  h_8bafa3c1715b8c 17,21,23,25,27-30,32,34,36,38,40,42,86,88,90,92,94-102
+index.html
+  h_8bafa3c1715b8c 167
+index.md
+  h_8bafa3c1715b8c 52
+llms-full.txt
+  h_8bafa3c1715b8c 93
+llms.txt
+  h_8bafa3c1715b8c 76
+review.html
+  h_8bafa3c1715b8c 190
+review.md
+  h_8bafa3c1715b8c 44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "776a5196609dfcdddfd73ff7052a951e1ca91729",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
