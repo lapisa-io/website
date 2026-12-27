@@ -1,0 +1,36 @@
+compare.html
+  h_8bafa3c1715b8c 59,326,347
+compare.md
+  h_8bafa3c1715b8c 91,103
+docs.html
+  h_8bafa3c1715b8c 132
+docs.md
+  h_8bafa3c1715b8c 13
+llms-full.txt
+  h_8bafa3c1715b8c 10
+llms.txt
+  h_8bafa3c1715b8c 77
+onboarding.html
+  h_8bafa3c1715b8c 7,16,24,32-33,105-106,172
+onboarding.md
+  h_8bafa3c1715b8c 3,11,13,35
+pricing.html
+  h_8bafa3c1715b8c 274
+pricing.md
+  h_8bafa3c1715b8c 83
+review.html
+  h_8bafa3c1715b8c 404
+review.md
+  h_8bafa3c1715b8c 143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d6c28fdd1362cfcc16a364a584ec8968c477e509",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
