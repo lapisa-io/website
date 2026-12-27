@@ -140,7 +140,7 @@ You do not need Dependabot or Renovate installed beforehand. Lapisa also reviews
 
 Toggle any repository off in [app.lapisa.io](https://app.lapisa.io/) to pause reviews right away. To revoke GitHub access, remove repositories from your selected-repository scope or uninstall the GitHub App on GitHub. Email [hello@lapisa.io](mailto:hello@lapisa.io) anytime to delete stored installation records.
 
-## Install on selected repositories in 30 seconds.
+## Install on selected repositories — no config files required.
 
 Start with GitHub's selected-repository scope. Interested in Lapisa Archive, Lapisa API & MCP, or Lapisa Private Memory beyond PR review? See the [Lapisa Platform](https://lapisa.io/platform).
 

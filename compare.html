@@ -56,7 +56,7 @@
             "name": "Should I still run Snyk, Socket, or OSV-Scanner?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, if you need malware detection, full CVE triage, or license policy enforcement. Lapisa checks OSV advisories so it never marks a newly vulnerable target safe, while focusing its analysis on API and manifest compatibility."
+              "text": "Yes, if you need malware detection, full CVE triage, or license policy enforcement. Lapisa checks OSV advisories against the target release and surfaces known advisory changes alongside compatibility verdicts (subject to OSV database coverage and timing), while focusing its core analysis on API and manifest compatibility."
             }
           },
           {
@@ -323,7 +323,7 @@
 
           <details class="evidence">
             <summary>Should I still run Snyk, Socket, or OSV-Scanner?</summary>
-            <p>Yes, if you need malware detection, full CVE triage, or license policy enforcement. Lapisa checks OSV advisories so it never marks a newly vulnerable target <code>safe</code>, while focusing its analysis on API and manifest compatibility.</p>
+            <p>Yes, if you need malware detection, full CVE triage, or license policy enforcement. Lapisa checks OSV advisories against the target release and surfaces known advisory changes alongside compatibility verdicts (subject to OSV database coverage and timing), while focusing its core analysis on API and manifest compatibility.</p>
           </details>
 
           <details class="evidence">
@@ -344,7 +344,7 @@
         <div class="closing-grid">
           <h2 id="compare-closing-title" class="closing-statement">Try Lapisa on two or three repositories first.</h2>
           <div class="closing-aside">
-            <p>Install the GitHub App on selected repositories in 30 seconds. Free during Public Beta ($0, up to 20 dependency-PR reviews/day per installation, resetting <code>00:00 UTC</code>).</p>
+            <p>Install the GitHub App on selected repositories with zero config files. Free during Public Beta ($0, up to 20 dependency-PR reviews/day per installation, resetting <code>00:00 UTC</code>).</p>
             <div class="closing-actions">
               <a class="action" href="/go/install?src=compare_closing">
                 Install on GitHub

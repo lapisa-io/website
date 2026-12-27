@@ -10,7 +10,7 @@ Docs · Developers
 
 # Technical reference.
 
-Supported manifests, Dashboard and Check Run options, troubleshooting steps, and machine-readable schemas for coding agents. Looking for a fast setup? Start with the [30-second Quickstart](https://lapisa.io/onboarding).
+Supported manifests, Dashboard and Check Run options, troubleshooting steps, and machine-readable schemas for coding agents. Looking for a fast setup? Start with the [Quickstart](https://lapisa.io/onboarding).
 
 Sections: [Ecosystems](https://lapisa.io/docs#ecosystems) · [Configuration](https://lapisa.io/docs#configuration) · [Troubleshooting](https://lapisa.io/docs#troubleshooting) · [For Coding Agents](https://lapisa.io/docs#agents) · [Out of Scope](https://lapisa.io/docs#out-of-scope)
 

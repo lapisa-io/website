@@ -1,6 +1,6 @@
 ---
 title: "Quickstart — Lapisa"
-description: "Install the Lapisa GitHub App on selected repositories and get your first static dependency verdict in seconds across Python, JavaScript/TypeScript, and Go."
+description: "Install the Lapisa GitHub App on selected repositories and start getting static dependency compatibility verdicts across Python, JavaScript/TypeScript, and Go."
 canonical: "https://lapisa.io/onboarding"
 source_html: "onboarding.html"
 content_signal: "ai-train=yes, search=yes, ai-input=yes"
@@ -8,9 +8,9 @@ content_signal: "ai-train=yes, search=yes, ai-input=yes"
 
 Quickstart
 
-# Up and running in 30 seconds.
+# Start with selected repositories.
 
-Install the GitHub App on selected repositories, get your first static dependency verdict in seconds.
+Install the GitHub App with zero config files. New dependency PRs are detected automatically (~15 seconds via webhook) and reviewed statically.
 
 [Install on GitHub](https://lapisa.io/go/install?src=onboarding) · [Read technical docs](https://lapisa.io/docs)
 
@@ -32,7 +32,7 @@ Free during Public Beta (up to 20 dependency-PR reviews/day per installation, re
 
 Need exact manifest lists, Check Run settings, troubleshooting steps, or coding agent integration? See the [Technical Reference](https://lapisa.io/docs) or [Security & Privacy](https://lapisa.io/security).
 
-## Ready in 30 seconds.
+## Ready with zero config files.
 
 Full manifest lists, Check Run configuration, troubleshooting FAQ, and coding agent schemas live in [Docs](https://lapisa.io/docs).
 

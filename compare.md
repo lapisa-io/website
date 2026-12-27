@@ -88,7 +88,7 @@ No. Dependabot and Renovate open dependency-update pull requests. Lapisa reviews
 
 ### Should I still run Snyk, Socket, or OSV-Scanner?
 
-Yes, if you need malware detection, full CVE triage, or license policy enforcement. Lapisa checks OSV advisories so it never marks a newly vulnerable target `safe`, while focusing its analysis on API and manifest compatibility.
+Yes, if you need malware detection, full CVE triage, or license policy enforcement. Lapisa checks OSV advisories against the target release and surfaces known advisory changes alongside compatibility verdicts (subject to OSV database coverage and timing), while focusing its core analysis on API and manifest compatibility.
 
 ### Can Lapisa fail or stay advisory on GitHub branch protection?
 
@@ -100,6 +100,6 @@ Lapisa currently covers Python, JavaScript/TypeScript, and Go. Rust, Java (Maven
 
 ## Try Lapisa on two or three repositories first.
 
-Install the GitHub App on selected repositories in 30 seconds. Free during Public Beta ($0, up to 20 dependency-PR reviews/day per installation, resetting `00:00 UTC`).
+Install the GitHub App on selected repositories with zero config files. Free during Public Beta ($0, up to 20 dependency-PR reviews/day per installation, resetting `00:00 UTC`).
 
 [Install on GitHub](https://lapisa.io/go/install?src=compare_closing) · [View pricing & quota](https://lapisa.io/pricing)

@@ -80,6 +80,6 @@ Not yet. During Public Beta we are measuring real usage and working with Early A
 
 ## Start free on selected repositories.
 
-Install in 30 seconds with zero config files and zero credit card. Need Early Access for Lapisa Archive, Lapisa API, or Lapisa Private Memory? Register at [/platform](https://lapisa.io/platform#early-access).
+Install on selected repositories with zero config files and zero credit card. Need Early Access for Lapisa Archive, Lapisa API, or Lapisa Private Memory? Register at [/platform](https://lapisa.io/platform#early-access).
 
 [Install on GitHub](https://lapisa.io/go/install?src=pricing_closing) · [Read quickstart](https://lapisa.io/onboarding)
