@@ -156,7 +156,7 @@
             <li class="verdict-row verdict-safe"><span class="verdict-mark">✓</span><div><strong>Safe — Ready to merge</strong><small>No affected usage found in the measured boundary.</small></div></li>
             <li class="verdict-row verdict-caution"><span class="verdict-mark">−</span><div><strong>Caution — Review one behavior</strong><small>One specific decision remains.</small></div></li>
             <li class="verdict-row verdict-unknown"><span class="verdict-mark">?</span><div><strong>Unknown — Review as usual</strong><small>Evidence is incomplete, so Lapisa abstains.</small></div></li>
-            <li class="verdict-row verdict-breaking"><span class="verdict-mark">×</span><div><strong>Breaking — Close for now</strong><small>An interface used here was removed.</small></div></li>
+            <li class="verdict-row verdict-breaking"><span class="verdict-mark">×</span><div><strong>Breaking — Needs work before merging</strong><small>An interface your code uses was removed or changed.</small></div></li>
           </ul>
           <details class="evidence">
             <summary>View evidence for this decision</summary>
@@ -193,71 +193,71 @@
             <h2 id="examples-title" class="section-title">Static evidence on real updates.</h2>
           </div>
           <div class="examples-meta">
-            <p class="lead">Four public open-source dependency pull requests (4.4k★ to 31.5k★) checked strictly from package surfaces and repository usage, without running builds or reading CI checks.</p>
+            <p class="lead">Four public open-source dependency pull requests (1.4k★ to 39.7k★) evaluated strictly from package surfaces and repository usage — never from version numbers, builds, or CI checks.</p>
             <p class="baseline-note">Balanced wildhunt audits <code>r96–r98</code> (2026-12-22, 235 unique public OSS cards across Python, npm, and Go): <code>66.0%</code> safe auto-triage and <code>4.9%</code> over-strict upper bound across three consecutive independent rounds. <a href="/benchmark">Read the full benchmark &amp; receipts →</a></p>
           </div>
         </div>
         <div class="examples-grid">
-          <article class="receipt example-receipt" aria-label="Example pull request openai/openai-agents-python#6750">
+          <article class="receipt example-receipt" aria-label="Example pull request uxlfoundation/scikit-learn-intelex#3632">
             <div class="receipt-meta">
-              <a href="https://github.com/openai/openai-agents-python/pull/6750" rel="noopener noreferrer">openai/openai-agents-python#6750</a>
-              <span>31.5k★ · Python · daytona 0.226.1 → 2.9.0</span>
+              <a href="https://github.com/uxlfoundation/scikit-learn-intelex/pull/3632" rel="noopener noreferrer">uxlfoundation/scikit-learn-intelex#3632</a>
+              <span>1.4k★ · Python · xgboost 3.4.1 → 3.5.0</span>
             </div>
             <ul class="verdict-list">
               <li class="verdict-row verdict-breaking">
                 <span class="verdict-mark">×</span>
                 <div>
-                  <strong>Breaking — Close for now</strong>
-                  <small>Major 0.x to 2.x surface changes intersect repository calls, with yanked releases <code>1.0.1</code> and <code>2.0.0rc1</code> in the upgrade window.</small>
+                  <strong>Breaking — Needs work before merging</strong>
+                  <small>Minor update changes public symbols directly intersected by 2 repository call sites.</small>
                 </div>
               </li>
             </ul>
             <details class="evidence">
               <summary>Static evidence and observed outcome</summary>
-              <p>Static diff flagged changed and removed symbols used by the repository alongside upstream-yanked versions <code>1.0.1</code> and <code>2.0.0rc1</code>.</p>
-              <p class="example-outcome">Observed outcome: <code>mypy</code> failed on <code>2.9.0</code>; maintainers rolled back the PR to <code>0.240.0</code> and later closed it unmerged.</p>
+              <p>Without relying on semver numbers, static package-surface diff matched changed <code>xgboost</code> symbols against 2 active repository call sites.</p>
+              <p class="example-outcome">Observed outcome: <code>CI (LinuxCondaRecipe Python3.12)</code> failed on the update before maintainers addressed the breakage.</p>
             </details>
           </article>
 
-          <article class="receipt example-receipt" aria-label="Example pull request camunda/camunda#71742">
+          <article class="receipt example-receipt" aria-label="Example pull request TriliumNext/Trilium#13320">
             <div class="receipt-meta">
-              <a href="https://github.com/camunda/camunda/pull/71742" rel="noopener noreferrer">camunda/camunda#71742</a>
-              <span>4.4k★ · TypeScript · react-router 5 → 7.18.5</span>
+              <a href="https://github.com/TriliumNext/Trilium/pull/13320" rel="noopener noreferrer">TriliumNext/Trilium#13320</a>
+              <span>39.7k★ · TypeScript · mermaid 12.4.1 → 13.0.0</span>
             </div>
             <ul class="verdict-list">
               <li class="verdict-row verdict-caution">
                 <span class="verdict-mark">−</span>
                 <div>
-                  <strong>Caution — Review compatibility</strong>
-                  <small>Major router interface change intersects Optimize frontend usage.</small>
+                  <strong>Caution — Review before merging</strong>
+                  <small>Removed package exports intersect workspace usage across <code>apps/client</code>.</small>
                 </div>
               </li>
             </ul>
             <details class="evidence">
               <summary>Static evidence and observed outcome</summary>
-              <p>Static surface comparison flagged incompatible <code>react-router</code> major-version changes touching repository frontend code.</p>
-              <p class="example-outcome">Observed outcome: 4 frontend build and unit checks failed (<code>Header.tsx</code> TS2345), and the pull request was closed unmerged.</p>
+              <p>Static tarball and <code>.d.ts</code> surface diff flagged removed <code>mermaid</code> exports touching client workspace imports.</p>
+              <p class="example-outcome">Observed outcome: 5 E2E checks failed on Linux x64 and arm64.</p>
             </details>
           </article>
 
-          <article class="receipt example-receipt" aria-label="Example pull request authelia/authelia#14206">
+          <article class="receipt example-receipt" aria-label="Example pull request goauthentik/authentik#27002">
             <div class="receipt-meta">
-              <a href="https://github.com/authelia/authelia/pull/14206" rel="noopener noreferrer">authelia/authelia#14206</a>
-              <span>30.0k★ · TypeScript · @tanstack/react-table 9.3.1 → 9.3.3</span>
+              <a href="https://github.com/goauthentik/authentik/pull/27002" rel="noopener noreferrer">goauthentik/authentik#27002</a>
+              <span>26.8k★ · Python · django-postgres-extra 2.0.9 → 3.0.0</span>
             </div>
             <ul class="verdict-list">
               <li class="verdict-row verdict-safe">
                 <span class="verdict-mark">✓</span>
                 <div>
                   <strong>Safe — Ready to merge</strong>
-                  <small>Exported contract surface intact and unchanged across <code>web/</code> workspace imports.</small>
+                  <small>6 upstream symbol changes proved completely disjoint from repository usage.</small>
                 </div>
               </li>
             </ul>
             <details class="evidence">
               <summary>Static evidence and observed outcome</summary>
-              <p>Static package-surface diff confirmed zero removed symbols, type changes, or peer-range shifts touching the repository's <code>web/</code> workspace.</p>
-              <p class="example-outcome">Observed outcome: 24 CI checks passed and the pull request merged cleanly.</p>
+              <p>Static API diff enumerated 6 symbol-bearing changes in <code>3.0.0</code> and verified zero intersection with <code>authentik</code>'s call sites.</p>
+              <p class="example-outcome">Observed outcome: 30 CI checks passed and the pull request merged cleanly.</p>
             </details>
           </article>
 
@@ -271,14 +271,14 @@
                 <span class="verdict-mark">✓</span>
                 <div>
                   <strong>Safe — Ready to merge</strong>
-                  <small>Upstream removals are completely disjoint from the collector's Go import graph.</small>
+                  <small>Upstream symbol removals proved completely disjoint from the collector's Go import graph.</small>
                 </div>
               </li>
             </ul>
             <details class="evidence">
               <summary>Static evidence and observed outcome</summary>
-              <p>Static module-surface diff verified that removed symbols in <code>golangci-lint/v2</code> were not imported anywhere in the repository.</p>
-              <p class="example-outcome">Observed outcome: 50 CI checks passed and the pull request merged cleanly.</p>
+              <p>Static module-surface diff verified that symbols removed upstream in <code>golangci-lint/v2</code> were never imported anywhere in the repository.</p>
+              <p class="example-outcome">Observed outcome: 29 CI checks passed and the pull request merged cleanly.</p>
             </details>
           </article>
         </div>

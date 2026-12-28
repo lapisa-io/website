@@ -54,13 +54,15 @@ Eight real public dependency PRs from well-known open-source repositories (1.4k�
 | Repository & PR | Package bump | Verdict | Static evidence & observed GitHub outcome |
 | --- | --- | --- | --- |
 | [openai/openai-agents-python#6750](https://github.com/openai/openai-agents-python/pull/6750)31.5k stars · Python | `daytona` 
-`0.226.1 → 2.9.0` | Breaking | Major `0.x → 2.x` symbol removals intersected repo calls (+ yanked `1.0.1` / `2.0.0rc1` in window). **Observed:** `mypy` failed; maintainers rolled back and closed unmerged. |
-| [TriliumNext/Trilium#13320](https://github.com/TriliumNext/Trilium/pull/13320)39.6k stars · TypeScript | `mermaid` 
+`0.226.1 → 2.9.0` | Breaking | Removed and changed public symbols intersected repository calls. **Observed:** `mypy` failed; maintainers rolled back and closed unmerged. |
+| [TriliumNext/Trilium#13320](https://github.com/TriliumNext/Trilium/pull/13320)39.7k stars · TypeScript | `mermaid` 
 `12.4.1 → 13.0.0` | Caution | Removed package surface intersected workspace usage across `apps/client`. **Observed:** 5 E2E checks failed on Linux x64/arm64. |
 | [camunda/camunda#71742](https://github.com/camunda/camunda/pull/71742)4.4k stars · TypeScript | `react-router` 
-`5 → 7.18.5` | Caution | Major router exports removed across Optimize client usage face. **Observed:** 4 frontend build/unit checks failed (`Header.tsx` TS2345); closed unmerged. |
+`5 → 7.18.5` | Caution | Removed router exports intersected Optimize client usage face. **Observed:** 4 frontend build/unit checks failed (`Header.tsx` TS2345); closed unmerged. |
 | [uxlfoundation/scikit-learn-intelex#3632](https://github.com/uxlfoundation/scikit-learn-intelex/pull/3632)1.4k stars · Python | `xgboost` 
-`3.4.1 → 3.5.0` | Breaking | Changed symbols intersected 2 repository call sites (`intersect-v2: MATCH=2`). **Observed:** `CI (LinuxCondaRecipe Python3.12)` failed. |
+`3.4.1 → 3.5.0` | Breaking | Changed symbols in a minor bump intersected 2 repository call sites. **Observed:** `CI (LinuxCondaRecipe Python3.12)` failed. |
+| [goauthentik/authentik#27002](https://github.com/goauthentik/authentik/pull/27002)26.8k stars · Python | `django-postgres-extra` 
+`2.0.9 → 3.0.0` | Safe | 6 upstream symbol changes proved completely disjoint from repository usage. **Observed:** 30/30 CI checks passed and merged cleanly. |
 | [home-assistant/core#197820](https://github.com/home-assistant/core/pull/197820)93.1k stars · Python | `types-*` 
 `type stubs` | Safe | Static stub-only shape (`.pyi` only, zero runtime surface). **Observed:** 51/51 CI checks passed and merged cleanly. |
 | [apache/superset#46070](https://github.com/apache/superset/pull/46070)76.1k stars · Python | `xlsxwriter` 

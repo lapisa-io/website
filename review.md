@@ -29,7 +29,7 @@ Want to check an open dependency PR right away? Comment `@lapisa-io review` on t
 - ✓ **Safe — Ready to merge** — Repository usage does not intersect changed exported APIs within completed static checks. Does not replace runtime tests.
 - − **Caution — Review one behavior** — A specific compatibility finding, transitive signature mismatch, upstream release signal, or narrow boundary needs a human look.
 - ? **Unknown — Review as usual** — Required resolution facts or static visibility are incomplete. Lapisa abstains explicitly instead of guessing.
-- × **Breaking — Close for now** — Repository call sites directly intersect a removed export, incompatible signature change, or broken release window, citing exact paths and symbols.
+- × **Breaking — Needs work before merging** — Repository call sites directly intersect a removed export or incompatible signature change, citing the exact affected paths and symbols so you know what to migrate.
 
 **Check Run modes & sticky comments**
 
@@ -43,29 +43,29 @@ Four public open-source pull requests evaluated strictly from static package sur
 
 Daily public audit: balanced wildhunt rounds `r96–r98` (2026-12-22, 235 unique public OSS cards across Python, npm, and Go) measured `66.0%` safe auto-triage and a `4.9%` over-strict upper bound across three consecutive rounds (`3.3%`, `8.8%`, `2.6%`), with same-day deterministic fixes for every static gap surfaced (compiled-CLI shims `c16c204df`, Python subclass overrides `cc7c09c35`, and dev-manifest sibling pins `35825a31e`). [See full benchmark & clickable PR receipts →](https://lapisa.io/benchmark)
 
-### [openai/openai-agents-python#6750](https://github.com/openai/openai-agents-python/pull/6750) · Python · daytona 0.226.1 → 2.9.0
+### [uxlfoundation/scikit-learn-intelex#3632](https://github.com/uxlfoundation/scikit-learn-intelex/pull/3632) · 1.4k★ · Python · xgboost 3.4.1 → 3.5.0
 
-- × **Breaking — Close for now** — Major 0.x to 2.x surface changes intersect repository calls, with yanked releases `1.0.1` and `2.0.0rc1` in the upgrade window.
-
-**Static evidence and observed outcome**
-
-Static diff flagged changed and removed symbols used by the repository alongside upstream-yanked versions `1.0.1` and `2.0.0rc1`.
-
-Observed outcome (independent, not a verdict input): `mypy` failed on `2.9.0`; maintainers rolled back the PR to `0.240.0` and later closed it unmerged.
-
-### [camunda/camunda#71742](https://github.com/camunda/camunda/pull/71742) · TypeScript · react-router 5 → 7.18.5
-
-- − **Caution — Review compatibility** — Major router interface change intersects Optimize frontend usage.
+- × **Breaking — Needs work before merging** — Minor update changes public symbols directly intersected by 2 repository call sites.
 
 **Static evidence and observed outcome**
 
-Static surface comparison flagged incompatible `react-router` major-version changes touching repository frontend code.
+Static package-surface diff matched changed `xgboost` symbols against 2 active repository call sites without relying on version numbers.
 
-Observed outcome (independent, not a verdict input): 4 frontend build and unit checks failed (`Header.tsx` TS2345), and the pull request was closed unmerged.
+Observed outcome (independent, not a verdict input): `CI (LinuxCondaRecipe Python3.12)` failed on the update before maintainers addressed the breakage.
+
+### [TriliumNext/Trilium#13320](https://github.com/TriliumNext/Trilium/pull/13320) · 39.7k★ · TypeScript · mermaid 12.4.1 → 13.0.0
+
+- − **Caution — Review before merging** — Removed package exports intersect workspace usage across `apps/client`.
+
+**Static evidence and observed outcome**
+
+Static tarball and `.d.ts` surface diff flagged removed `mermaid` exports touching repository frontend imports.
+
+Observed outcome (independent, not a verdict input): 5 E2E checks failed on Linux x64 and arm64.
 
 ### [anchore/kubernetes-admission-controller#320](https://github.com/anchore/kubernetes-admission-controller/pull/320) · Go · k8s.io/apimachinery v0.34.1 → v0.37.3
 
-- − **Caution — Review compatibility** — Direct requirement `k8s.io/apiserver@v0.34.1` hits an incompatible parameter type after the bump.
+- − **Caution — Review before merging** — Direct requirement `k8s.io/apiserver@v0.34.1` hits an incompatible parameter type after the bump.
 
 **Static evidence and observed outcome**
 
@@ -73,15 +73,15 @@ Static `go/types` check caught the type mismatch between `k8s.io/apiserver@v0.34
 
 Observed outcome (independent, not a verdict input): Build-Snapshot failed to compile at `validate.go:138`, and the pull request was closed unmerged.
 
-### [Kong/kong-operator#7103](https://github.com/Kong/kong-operator/pull/7103) · Go · github.com/moby/moby/api v1.57.0 → v1.57.1
+### [goauthentik/authentik#27002](https://github.com/goauthentik/authentik/pull/27002) · 26.8k★ · Python · django-postgres-extra 2.0.9 → 3.0.0
 
-- ✓ **Safe — Ready to merge** — Cross-build-tag AST closure proved `types/container.Ulimit` unchanged, with `go.sum` verified.
+- ✓ **Safe — Ready to merge** — 6 upstream symbol changes proved completely disjoint from repository usage.
 
 **Static evidence and observed outcome**
 
-Static AST closure across build tags confirmed `types/container.Ulimit` and its transitive closure were unchanged, with all `go.sum` `h1:` checksums verified.
+Static API diff enumerated 6 symbol-bearing changes in `3.0.0` and confirmed zero intersection with `authentik`'s call sites.
 
-Observed outcome (independent, not a verdict input): 109 CI checks passed and the pull request merged cleanly.
+Observed outcome (independent, not a verdict input): 30 CI checks passed and the pull request merged cleanly.
 
 Ecosystems & named boundaries
 

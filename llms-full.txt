@@ -45,7 +45,7 @@ Lapisa records versioned software interfaces and checks dependency updates stati
 | `safe` | Ready to merge | No static surface incompatibility found within completed checks; repository usage does not intersect changed exported APIs. Does not prove runtime equivalence behind unchanged signatures or replace tests. |
 | `caution` | Review before merging | A specific compatibility finding, transitive signature mismatch, upstream release signal, or narrow boundary needs a human look. |
 | `unknown` | Review as usual | Required resolution facts or static visibility are incomplete (for example, dynamic imports or unsupported lockfile-only changes). Explicit abstention. |
-| `breaking` | Close / fix before merging | Repository call sites directly intersect a removed export, incompatible signature change, or broken release window, citing exact paths and symbols. |
+| `breaking` | Needs work before merging | Repository call sites directly intersect a removed export or incompatible signature change, citing exact paths and symbols so you know what to migrate. |
 
 ---
 
@@ -70,24 +70,24 @@ GitHub Actions workflows, Dockerfiles and Compose, Node version files, Rust, Mav
 
 ## 4. Verified Public Open-Source PR Examples
 
-Evaluated strictly from static package surfaces and repository usage (CI and merge outcomes are recorded separately afterward, never as verdict inputs):
+Evaluated strictly from static package surfaces and repository usage — never from version numbers (CI and merge outcomes are recorded separately afterward, never as verdict inputs):
 
-1. **`openai/openai-agents-python#6750`** (`https://github.com/openai/openai-agents-python/pull/6750`, `Python · daytona 0.226.1 -> 2.9.0`)
-   - **Verdict:** `breaking`
-   - **Static evidence:** Major 0.x to 2.x surface changes intersected repository calls, with upstream-yanked releases `1.0.1` and `2.0.0rc1` in the upgrade window.
-   - **Observed outcome:** `mypy` failed on `2.9.0`; maintainers rolled back the PR to `0.240.0` and later closed it unmerged.
-2. **`camunda/camunda#71742`** (`https://github.com/camunda/camunda/pull/71742`, `TypeScript · react-router 5 -> 7.18.5`)
-   - **Verdict:** `caution`
-   - **Static evidence:** Major router interface change intersected Optimize frontend usage. Static surface comparison flagged incompatible `react-router` major-version changes touching repository frontend code.
-   - **Observed outcome:** 4 frontend build and unit checks failed (`Header.tsx` TS2345), and the pull request was closed unmerged.
-3. **`anchore/kubernetes-admission-controller#320`** (`https://github.com/anchore/kubernetes-admission-controller/pull/320`, `Go · k8s.io/apimachinery v0.34.1 -> v0.37.3`)
-   - **Verdict:** `caution`
-   - **Static evidence:** Static `go/types` check caught an incompatible parameter type between direct requirement `k8s.io/apiserver@v0.34.1` and the bumped `apimachinery` version.
-   - **Observed outcome:** Build-Snapshot failed to compile at `validate.go:138`, and the pull request was closed unmerged.
-4. **`Kong/kong-operator#7103`** (`https://github.com/Kong/kong-operator/pull/7103`, `Go · github.com/moby/moby/api v1.57.0 -> v1.57.1`)
-   - **Verdict:** `safe`
-   - **Static evidence:** Cross-build-tag AST closure proved `types/container.Ulimit` and its transitive closure were unchanged, with all `go.sum` `h1:` archive checksums verified.
-   - **Observed outcome:** 109 CI checks passed and the pull request merged cleanly.
+1. **`uxlfoundation/scikit-learn-intelex#3632`** (`https://github.com/uxlfoundation/scikit-learn-intelex/pull/3632`, `1.4k★ · Python · xgboost 3.4.1 -> 3.5.0`)
+   - **Verdict:** `breaking` (Needs work before merging)
+   - **Static evidence:** Minor update changed public `xgboost` symbols directly intersected by 2 repository call sites.
+   - **Observed outcome:** `CI (LinuxCondaRecipe Python3.12)` failed on the update before maintainers addressed the breakage.
+2. **`TriliumNext/Trilium#13320`** (`https://github.com/TriliumNext/Trilium/pull/13320`, `39.7k★ · TypeScript · mermaid 12.4.1 -> 13.0.0`)
+   - **Verdict:** `caution` (Review before merging)
+   - **Static evidence:** Removed package exports intersected workspace usage across `apps/client`.
+   - **Observed outcome:** 5 E2E checks failed on Linux x64 and arm64.
+3. **`goauthentik/authentik#27002`** (`https://github.com/goauthentik/authentik/pull/27002`, `26.8k★ · Python · django-postgres-extra 2.0.9 -> 3.0.0`)
+   - **Verdict:** `safe` (Ready to merge)
+   - **Static evidence:** 6 upstream symbol-bearing changes in `3.0.0` proved completely disjoint from repository usage.
+   - **Observed outcome:** 30 CI checks passed and the pull request merged cleanly.
+4. **`open-telemetry/opentelemetry-collector#15871`** (`https://github.com/open-telemetry/opentelemetry-collector/pull/15871`, `7.9k★ · Go · golangci-lint/v2 v2.13.1 -> v2.13.2`)
+   - **Verdict:** `safe` (Ready to merge)
+   - **Static evidence:** Upstream symbol removals proved completely disjoint from the collector's Go import graph.
+   - **Observed outcome:** 29 CI checks passed and the pull request merged cleanly.
 
 ### Daily Public Audit Baseline
 In balanced Wildhunt rounds `r96–r98` (2026-12-22, 235 unique public OSS cards across 180 PRs and 141 repos in Python, npm, and Go), Lapisa measured `66.0%` safe auto-triage and a `4.9%` over-strict upper bound across three consecutive independent rounds (`3.3%`, `8.8%`, `2.6%`), shipping same-day deterministic fixes for every static gap surfaced (compiled-CLI launcher shims `c16c204df`, Python subclass overrides `cc7c09c35`, and dev-manifest sibling pin conflicts `35825a31e`). Full numbers, clickable high-star PR receipts, and explicit failure boundaries: https://lapisa.io/benchmark (Markdown: https://lapisa.io/benchmark.md).

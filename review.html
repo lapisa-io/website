@@ -195,8 +195,8 @@
             <li class="verdict-row verdict-breaking">
               <span class="verdict-mark">×</span>
               <div>
-                <strong>Breaking — Close for now</strong>
-                <small>Repository call sites directly intersect a removed export, incompatible signature change, or broken release window, citing exact paths and symbols.</small>
+                <strong>Breaking — Needs work before merging</strong>
+                <small>Repository call sites directly intersect a removed export or incompatible signature change, citing the exact affected paths and symbols so you know what to migrate.</small>
               </div>
             </li>
           </ul>
@@ -222,45 +222,45 @@
         </div>
 
         <div class="examples-grid">
-          <article class="receipt example-receipt" aria-label="Example pull request openai/openai-agents-python#6750">
+          <article class="receipt example-receipt" aria-label="Example pull request uxlfoundation/scikit-learn-intelex#3632">
             <div class="receipt-meta">
-              <a href="https://github.com/openai/openai-agents-python/pull/6750" rel="noopener noreferrer">openai/openai-agents-python#6750</a>
-              <span>Python · daytona 0.226.1 → 2.9.0</span>
+              <a href="https://github.com/uxlfoundation/scikit-learn-intelex/pull/3632" rel="noopener noreferrer">uxlfoundation/scikit-learn-intelex#3632</a>
+              <span>1.4k★ · Python · xgboost 3.4.1 → 3.5.0</span>
             </div>
             <ul class="verdict-list">
               <li class="verdict-row verdict-breaking">
                 <span class="verdict-mark">×</span>
                 <div>
-                  <strong>Breaking — Close for now</strong>
-                  <small>Major 0.x to 2.x surface changes intersect repository calls, with yanked releases <code>1.0.1</code> and <code>2.0.0rc1</code> in the upgrade window.</small>
+                  <strong>Breaking — Needs work before merging</strong>
+                  <small>Minor update changes public symbols directly intersected by 2 repository call sites.</small>
                 </div>
               </li>
             </ul>
             <details class="evidence">
               <summary>Static evidence and observed outcome</summary>
-              <p>Static diff flagged changed and removed symbols used by the repository alongside upstream-yanked versions <code>1.0.1</code> and <code>2.0.0rc1</code>.</p>
-              <p class="example-outcome">Observed outcome (independent, not a verdict input): <code>mypy</code> failed on <code>2.9.0</code>; maintainers rolled back the PR to <code>0.240.0</code> and later closed it unmerged.</p>
+              <p>Static package-surface diff matched changed <code>xgboost</code> symbols against 2 active repository call sites without relying on version numbers.</p>
+              <p class="example-outcome">Observed outcome (independent, not a verdict input): <code>CI (LinuxCondaRecipe Python3.12)</code> failed on the update before maintainers addressed the breakage.</p>
             </details>
           </article>
 
-          <article class="receipt example-receipt" aria-label="Example pull request camunda/camunda#71742">
+          <article class="receipt example-receipt" aria-label="Example pull request TriliumNext/Trilium#13320">
             <div class="receipt-meta">
-              <a href="https://github.com/camunda/camunda/pull/71742" rel="noopener noreferrer">camunda/camunda#71742</a>
-              <span>TypeScript · react-router 5 → 7.18.5</span>
+              <a href="https://github.com/TriliumNext/Trilium/pull/13320" rel="noopener noreferrer">TriliumNext/Trilium#13320</a>
+              <span>39.7k★ · TypeScript · mermaid 12.4.1 → 13.0.0</span>
             </div>
             <ul class="verdict-list">
               <li class="verdict-row verdict-caution">
                 <span class="verdict-mark">−</span>
                 <div>
-                  <strong>Caution — Review compatibility</strong>
-                  <small>Major router interface change intersects Optimize frontend usage.</small>
+                  <strong>Caution — Review before merging</strong>
+                  <small>Removed package exports intersect workspace usage across <code>apps/client</code>.</small>
                 </div>
               </li>
             </ul>
             <details class="evidence">
               <summary>Static evidence and observed outcome</summary>
-              <p>Static surface comparison flagged incompatible <code>react-router</code> major-version changes touching repository frontend code.</p>
-              <p class="example-outcome">Observed outcome (independent, not a verdict input): 4 frontend build and unit checks failed (<code>Header.tsx</code> TS2345), and the pull request was closed unmerged.</p>
+              <p>Static tarball and <code>.d.ts</code> surface diff flagged removed <code>mermaid</code> exports touching repository frontend imports.</p>
+              <p class="example-outcome">Observed outcome (independent, not a verdict input): 5 E2E checks failed on Linux x64 and arm64.</p>
             </details>
           </article>
 
@@ -273,7 +273,7 @@
               <li class="verdict-row verdict-caution">
                 <span class="verdict-mark">−</span>
                 <div>
-                  <strong>Caution — Review compatibility</strong>
+                  <strong>Caution — Review before merging</strong>
                   <small>Direct requirement <code>k8s.io/apiserver@v0.34.1</code> hits an incompatible parameter type after the bump.</small>
                 </div>
               </li>
@@ -285,24 +285,24 @@
             </details>
           </article>
 
-          <article class="receipt example-receipt" aria-label="Example pull request Kong/kong-operator#7103">
+          <article class="receipt example-receipt" aria-label="Example pull request goauthentik/authentik#27002">
             <div class="receipt-meta">
-              <a href="https://github.com/Kong/kong-operator/pull/7103" rel="noopener noreferrer">Kong/kong-operator#7103</a>
-              <span>Go · github.com/moby/moby/api v1.57.0 → v1.57.1</span>
+              <a href="https://github.com/goauthentik/authentik/pull/27002" rel="noopener noreferrer">goauthentik/authentik#27002</a>
+              <span>26.8k★ · Python · django-postgres-extra 2.0.9 → 3.0.0</span>
             </div>
             <ul class="verdict-list">
               <li class="verdict-row verdict-safe">
                 <span class="verdict-mark">✓</span>
                 <div>
                   <strong>Safe — Ready to merge</strong>
-                  <small>Cross-build-tag AST closure proved <code>types/container.Ulimit</code> unchanged, with <code>go.sum</code> verified.</small>
+                  <small>6 upstream symbol changes proved completely disjoint from repository usage.</small>
                 </div>
               </li>
             </ul>
             <details class="evidence">
               <summary>Static evidence and observed outcome</summary>
-              <p>Static AST closure across build tags confirmed <code>types/container.Ulimit</code> and its transitive closure were unchanged, with all <code>go.sum</code> <code>h1:</code> checksums verified.</p>
-              <p class="example-outcome">Observed outcome (independent, not a verdict input): 109 CI checks passed and the pull request merged cleanly.</p>
+              <p>Static API diff enumerated 6 symbol-bearing changes in <code>3.0.0</code> and confirmed zero intersection with <code>authentik</code>'s call sites.</p>
+              <p class="example-outcome">Observed outcome (independent, not a verdict input): 30 CI checks passed and the pull request merged cleanly.</p>
             </details>
           </article>
         </div>
