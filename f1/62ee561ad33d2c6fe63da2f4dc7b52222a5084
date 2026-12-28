@@ -1,0 +1,66 @@
+404.html
+  h_8bafa3c1715b8c 34,55,104
+benchmark.html
+  h_8bafa3c1715b8c 86,107,429
+compare.html
+  h_8bafa3c1715b8c 94,115,331,371
+compare.md
+  h_8bafa3c1715b8c 95
+docs.html
+  h_8bafa3c1715b8c 93,114,187-188,203,211,221,262,272,363
+docs.md
+  h_8bafa3c1715b8c 33,35,39,41,46,82,90
+functions/go/install.js
+  h_8bafa3c1715b8c 23-24
+index.html
+  h_8bafa3c1715b8c 85,106,371
+llms-full.txt
+  h_8bafa3c1715b8c 11
+llms.txt
+  h_8bafa3c1715b8c 35
+onboarding.html
+  h_8bafa3c1715b8c 67,88,136,198
+onboarding.md
+  h_8bafa3c1715b8c 26
+platform.html
+  h_8bafa3c1715b8c 71,92,373
+pricing.html
+  h_8bafa3c1715b8c 118,139,163,181,204,222,258,298
+pricing.md
+  h_8bafa3c1715b8c 15,29,47,52,75
+privacy.html
+  h_8bafa3c1715b8c 51,72,105,228
+privacy.md
+  h_8bafa3c1715b8c 21
+review.html
+  h_8bafa3c1715b8c 105,126,168,355,390,395,430
+review.md
+  h_8bafa3c1715b8c 25,117,137,141
+security.html
+  h_8bafa3c1715b8c 51,72,110,271,339
+security.md
+  h_8bafa3c1715b8c 23,78
+setup.md
+  h_8bafa3c1715b8c 36,44,46,58
+skills/lapisa/SKILL.md
+  h_8bafa3c1715b8c 39,41
+support/agent.md
+  h_8bafa3c1715b8c 18,29
+terms.html
+  h_8bafa3c1715b8c 51,72,169,211
+terms.md
+  h_8bafa3c1715b8c 45
+thanks.html
+  h_8bafa3c1715b8c 34,55,105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f162ee561ad33d2c6fe63da2f4dc7b52222a5084",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
