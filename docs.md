@@ -30,20 +30,20 @@ Lapisa inspects manifests, lockfiles, public registry artifacts, and repository 
 
 ## Dashboard and PR settings.
 
-Manage organization and per-repository defaults in [app.lapisa.io](https://app.lapisa.io/) using GitHub App user-to-server OAuth. See [Security & Privacy](https://lapisa.io/security#permissions) for the exact 7 GitHub App permissions and 3 webhook events.
+Manage organization and per-repository defaults in [app.lapisa.io](https://app.lapisa.io/dashboard) using GitHub App user-to-server OAuth. See [Security & Privacy](https://lapisa.io/security#permissions) for the exact 7 GitHub App permissions and 3 webhook events.
 
-[Open Dashboard](https://app.lapisa.io/)
+[Open Dashboard](https://app.lapisa.io/dashboard)
 
 - **Check Run modes (advisory vs. strict):** In `advisory` mode, only `Breaking` verdicts fail the `Lapisa` Check Run. In `strict` mode, any non-safe verdict (`Caution`, `Unknown`, `Breaking`) fails it. **Note on branch protection:** Lapisa only posts a Check Run on reviewed dependency PRs, not on regular code PRs, paused repositories, or PRs skipped due to daily quota.
 - **Comment policies:** Choose `all` (post on every reviewed PR), `non_safe_only` (post only on `Caution`, `Unknown`, or `Breaking`), or `check_only` (Check Run only, no PR comment). Sticky comments update in place so threads stay uncluttered.
-- **Triggers & @lapisa-io review:** New dependency PRs are picked up automatically (~15 seconds via webhook, with a ~150-second polling fallback). On any open dependency PR in an enabled repository, comment `@lapisa-io review` or click **Review now** in [app.lapisa.io](https://app.lapisa.io/).
+- **Triggers & @lapisa-io review:** New dependency PRs are picked up automatically (~15 seconds via webhook, with a ~150-second polling fallback). On any open dependency PR in an enabled repository, comment `@lapisa-io review` or click **Review now** in [app.lapisa.io](https://app.lapisa.io/dashboard).
 - **Monitored PR authors & custom bots:** Review dependency PRs from both bots and human contributors, or restrict to dependency bots only (Dependabot, Renovate, Mend Bolt, Snyk, plus custom self-hosted bot logins registered per organization).
-- **Daily Public Beta quota:** Free during Public Beta (up to **20 dependency-PR reviews/day** per installation, resets `00:00 UTC`; need higher limits? request in [app.lapisa.io](https://app.lapisa.io/) or email [hello@lapisa.io](mailto:hello@lapisa.io)). Planned free for open-source projects.
+- **Daily Public Beta quota:** Free during Public Beta (up to **20 dependency-PR reviews/day** per installation, resets `00:00 UTC`; need higher limits? request in [app.lapisa.io](https://app.lapisa.io/dashboard) or email [hello@lapisa.io](mailto:hello@lapisa.io)). Planned free for open-source projects.
 - **Auxiliary AI & OpenRouter shadow boundary:** Core API-diff and call-site intersection are deterministic static analysis. Optional primary auxiliary calls run on **Google Cloud Vertex AI** (enterprise data governance, zero model training) and receive public package release notes, package API-diff findings, and matched repository symbol/call-site context (never a full source archive; avoid hardcoding secrets on source call lines). Auxiliary shadow evaluation routes on **OpenRouter** (zero verdict authority; eligible on hosted PR reviews including private repositories when active; configured with `provider.data_collection: "deny"` as a routing policy, not a separate audited ZDR contract) receive bounded review summaries (≤ 8,000 chars) of package/version metadata, finding counts, touched third-party package symbol names (which can indirectly reflect which public symbols a repo uses), verdict basis/notes, and gaps, strictly excluding repo names/slugs, source files, raw PR bodies, changelog prose, and secrets. Full details in [Security & Privacy](https://lapisa.io/security#isolation).
 
 **Optional minimal .github/dependabot.yml**
 
-Dependabot or Renovate is never required. If you want automated dependency PRs later, copy the relevant ecosystem blocks below or use the pre-filled link inside [app.lapisa.io](https://app.lapisa.io/) (Lapisa never commits to your repository):
+Dependabot or Renovate is never required. If you want automated dependency PRs later, copy the relevant ecosystem blocks below or use the pre-filled link inside [app.lapisa.io](https://app.lapisa.io/dashboard) (Lapisa never commits to your repository):
 
 ```yaml
 version: 2
@@ -79,7 +79,7 @@ Check the pull request's *Checks* tab first. If the repository comment policy is
 
 ### Why did Lapisa skip a PR from our custom bot or contributor?
 
-Open [app.lapisa.io](https://app.lapisa.io/) to confirm the repository is enabled (not paused) and that the PR author (such as a self-hosted Renovate bot or human contributor) is included in your monitored PR authors setting.
+Open [app.lapisa.io](https://app.lapisa.io/dashboard) to confirm the repository is enabled (not paused) and that the PR author (such as a self-hosted Renovate bot or human contributor) is included in your monitored PR authors setting.
 
 ### Which manifest and lockfile changes trigger a review?
 
@@ -87,7 +87,7 @@ Confirm the PR diff updates `pyproject.toml`, `requirements*.txt`, `uv.lock`, `p
 
 ### Why did an already-merged PR or a busy day not receive a verdict?
 
-Pull requests merged or closed before the ~15-second webhook (~150-second polling fallback) finishes do not receive retroactive comments. Public Beta installations include up to **20 dependency-PR reviews/day** (resets `00:00 UTC`; need higher limits? just ask). Check remaining quota and skipped PR logs in [app.lapisa.io](https://app.lapisa.io/), comment `@lapisa-io review` on an open dependency PR, or email [hello@lapisa.io](mailto:hello@lapisa.io).
+Pull requests merged or closed before the ~15-second webhook (~150-second polling fallback) finishes do not receive retroactive comments. Public Beta installations include up to **20 dependency-PR reviews/day** (resets `00:00 UTC`; need higher limits? just ask). Check remaining quota and skipped PR logs in [app.lapisa.io](https://app.lapisa.io/dashboard), comment `@lapisa-io review` on an open dependency PR, or email [hello@lapisa.io](mailto:hello@lapisa.io).
 
 04 · For Coding Agents & CLI
 

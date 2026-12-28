@@ -90,7 +90,7 @@
         <a href="/platform">Platform</a>
         <a href="/docs" aria-current="page">Docs</a>
         <a href="/security">Security</a>
-        <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
+        <a href="https://app.lapisa.io/dashboard" rel="noopener noreferrer">Dashboard</a>
         <a href="/go/install?src=nav">Install</a>
       </div>
       <div class="nav-mobile">
@@ -111,7 +111,7 @@
               <a href="/pricing">Pricing</a>
               <a href="/docs" aria-current="page">Docs</a>
               <a href="/security">Security</a>
-              <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
+              <a href="https://app.lapisa.io/dashboard" rel="noopener noreferrer">Dashboard</a>
               </div>
               <a class="action nav-drawer-cta" href="/go/install?src=nav_drawer">
                 Install on GitHub
@@ -184,8 +184,8 @@
         <div class="guide-intro">
           <p class="eyebrow">02 · Configuration</p>
           <h2 id="config-title" class="section-title">Dashboard and PR settings.</h2>
-          <p>Manage organization and per-repository defaults in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> using GitHub App user-to-server OAuth. See <a class="inline-link" href="/security#permissions">Security &amp; Privacy</a> for the exact 7 GitHub App permissions and 3 webhook events.</p>
-          <p class="section-link"><a class="text-link" href="https://app.lapisa.io/" rel="noopener noreferrer">Open Dashboard</a></p>
+          <p>Manage organization and per-repository defaults in <a class="inline-link" href="https://app.lapisa.io/dashboard" rel="noopener noreferrer">app.lapisa.io</a> using GitHub App user-to-server OAuth. See <a class="inline-link" href="/security#permissions">Security &amp; Privacy</a> for the exact 7 GitHub App permissions and 3 webhook events.</p>
+          <p class="section-link"><a class="text-link" href="https://app.lapisa.io/dashboard" rel="noopener noreferrer">Open Dashboard</a></p>
         </div>
 
         <div>
@@ -200,7 +200,7 @@
             </li>
             <li>
               <span class="spec-label">Triggers &amp; @lapisa-io review</span>
-              New dependency PRs are picked up automatically (~15 seconds via webhook, with a ~150-second polling fallback). On any open dependency PR in an enabled repository, comment <code>@lapisa-io review</code> or click <strong>Review now</strong> in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a>.
+              New dependency PRs are picked up automatically (~15 seconds via webhook, with a ~150-second polling fallback). On any open dependency PR in an enabled repository, comment <code>@lapisa-io review</code> or click <strong>Review now</strong> in <a class="inline-link" href="https://app.lapisa.io/dashboard" rel="noopener noreferrer">app.lapisa.io</a>.
             </li>
             <li>
               <span class="spec-label">Monitored PR authors &amp; custom bots</span>
@@ -208,7 +208,7 @@
             </li>
             <li>
               <span class="spec-label">Daily Public Beta quota</span>
-              Free during Public Beta (up to <strong>20 dependency-PR reviews/day</strong> per installation, resets <code>00:00 UTC</code>; need higher limits? request in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> or email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a>). Planned free for open-source projects.
+              Free during Public Beta (up to <strong>20 dependency-PR reviews/day</strong> per installation, resets <code>00:00 UTC</code>; need higher limits? request in <a class="inline-link" href="https://app.lapisa.io/dashboard" rel="noopener noreferrer">app.lapisa.io</a> or email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a>). Planned free for open-source projects.
             </li>
             <li>
               <span class="spec-label">Auxiliary AI &amp; OpenRouter shadow boundary</span>
@@ -218,7 +218,7 @@
 
           <details class="evidence">
             <summary>Optional minimal .github/dependabot.yml</summary>
-            <p>Dependabot or Renovate is never required. If you want automated dependency PRs later, copy the relevant ecosystem blocks below or use the pre-filled link inside <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> (Lapisa never commits to your repository):</p>
+            <p>Dependabot or Renovate is never required. If you want automated dependency PRs later, copy the relevant ecosystem blocks below or use the pre-filled link inside <a class="inline-link" href="https://app.lapisa.io/dashboard" rel="noopener noreferrer">app.lapisa.io</a> (Lapisa never commits to your repository):</p>
             <pre class="code-block"><code class="language-yaml">version: 2
 updates:
   # Python
@@ -259,7 +259,7 @@ updates:
 
           <details class="evidence">
             <summary>Why did Lapisa skip a PR from our custom bot or contributor?</summary>
-            <p>Open <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a> to confirm the repository is enabled (not paused) and that the PR author (such as a self-hosted Renovate bot or human contributor) is included in your monitored PR authors setting.</p>
+            <p>Open <a class="inline-link" href="https://app.lapisa.io/dashboard" rel="noopener noreferrer">app.lapisa.io</a> to confirm the repository is enabled (not paused) and that the PR author (such as a self-hosted Renovate bot or human contributor) is included in your monitored PR authors setting.</p>
           </details>
 
           <details class="evidence">
@@ -269,7 +269,7 @@ updates:
 
           <details class="evidence">
             <summary>Why did an already-merged PR or a busy day not receive a verdict?</summary>
-            <p>Pull requests merged or closed before the ~15-second webhook (~150-second polling fallback) finishes do not receive retroactive comments. Public Beta installations include up to <strong>20 dependency-PR reviews/day</strong> (resets <code>00:00 UTC</code>; need higher limits? just ask). Check remaining quota and skipped PR logs in <a class="inline-link" href="https://app.lapisa.io/" rel="noopener noreferrer">app.lapisa.io</a>, comment <code>@lapisa-io review</code> on an open dependency PR, or email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a>.</p>
+            <p>Pull requests merged or closed before the ~15-second webhook (~150-second polling fallback) finishes do not receive retroactive comments. Public Beta installations include up to <strong>20 dependency-PR reviews/day</strong> (resets <code>00:00 UTC</code>; need higher limits? just ask). Check remaining quota and skipped PR logs in <a class="inline-link" href="https://app.lapisa.io/dashboard" rel="noopener noreferrer">app.lapisa.io</a>, comment <code>@lapisa-io review</code> on an open dependency PR, or email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a>.</p>
           </details>
         </div>
       </div>
@@ -360,7 +360,7 @@ Content-Type: application/json
           <a href="/security">Security</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
-          <a href="https://app.lapisa.io/" rel="noopener noreferrer">Dashboard</a>
+          <a href="https://app.lapisa.io/dashboard" rel="noopener noreferrer">Dashboard</a>
           <a href="https://github.com/lapisa-io" rel="noopener noreferrer">GitHub</a>
           <a href="/llms.txt">llms.txt</a>
           <a href="mailto:hello@lapisa.io">Contact</a>

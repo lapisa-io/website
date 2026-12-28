@@ -15,7 +15,7 @@ Lapisa does **not** expose an unauthenticated public Support API. Do not automat
 ### Step 1: Verify Service Reachability
 Check whether the public docs and dashboard endpoints respond cleanly before assuming an outage:
 - `https://lapisa.io/` (public docs and Markdown mirrors)
-- `https://app.lapisa.io/` (Dashboard — requires GitHub App user sign-in for installation views)
+- `https://app.lapisa.io/dashboard` (Dashboard — requires GitHub App user sign-in for installation views)
 
 ### Step 2: Verify Repository, Ecosystem, and Manifest Eligibility
 Confirm the pull request actually changes a supported manifest or lockfile (`https://lapisa.io/setup.md`):
@@ -26,7 +26,7 @@ Confirm the pull request actually changes a supported manifest or lockfile (`htt
 - **Known unsupported single-file PRs:** standalone `yarn.lock`, `pnpm-lock.yaml`, `go.sum`-only, or Python `Pipfile` / `setup.py` / `setup.cfg` / standalone `pdm.lock`.
 
 ### Step 3: Check Installation Settings, Comment Policy, and Daily Quota
-Before concluding a review went missing, ask the repository admin to inspect `https://app.lapisa.io/`:
+Before concluding a review went missing, ask the repository admin to inspect `https://app.lapisa.io/dashboard`:
 1. **Repository enabled?** Confirm the repo is included in the GitHub App's selected repositories and toggled **ON** in `app.lapisa.io`.
 2. **Author filter:** Confirm whether the PR author is a bot or human and matches the installation's monitored-author setting (or custom bot logins).
 3. **Comment policy vs. Check Run:** If the Check Run succeeded with `safe` and no PR comment appeared, check whether the comment policy is `non_safe_only` or `check_only` (expected behavior, not a bug).

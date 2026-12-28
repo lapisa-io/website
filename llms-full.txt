@@ -8,7 +8,7 @@ Lapisa records versioned software interfaces and checks dependency updates stati
 - Compact index: https://lapisa.io/llms.txt
 - Technical reference (HTML): https://lapisa.io/docs
 - Quickstart: https://lapisa.io/onboarding
-- Dashboard: https://app.lapisa.io/
+- Dashboard: https://app.lapisa.io/dashboard
 - GitHub App: https://github.com/apps/lapisa-io
 - Direct GitHub App installation: https://github.com/apps/lapisa-io/installations/new
 - GitHub organization: https://github.com/lapisa-io

@@ -36,9 +36,9 @@ ls -la pyproject.toml requirements*.txt uv.lock poetry.lock pixi.lock \
 
 ## Step 2: Human Setup Handoff
 1. Install on selected repositories: `https://github.com/apps/lapisa-io/installations/new` (no config files or commits required).
-2. Manage repo toggles, Check Run mode (`advisory` vs `strict`), and comment policy (`all`, `non_safe_only`, `check_only`) at `https://app.lapisa.io/`.
+2. Manage repo toggles, Check Run mode (`advisory` vs `strict`), and comment policy (`all`, `non_safe_only`, `check_only`) at `https://app.lapisa.io/dashboard`.
 3. Trigger an immediate review on any open dependency PR by commenting `@lapisa-io review` or clicking **Review now** in the Dashboard.
-4. **Public Beta quota:** `$0 / month` for public and private repos, up to **20 dependency-PR reviews/day per installation** (resets `00:00 UTC`; normal code PRs consume 0 quota). Request higher limits in one click inside `https://app.lapisa.io/` or via `hello@lapisa.io`.
+4. **Public Beta quota:** `$0 / month` for public and private repos, up to **20 dependency-PR reviews/day per installation** (resets `00:00 UTC`; normal code PRs consume 0 quota). Request higher limits in one click inside `https://app.lapisa.io/dashboard` or via `hello@lapisa.io`.
 
 ## Step 3: Verdict Interpretation
 - `safe`: No static incompatibility intersected repository call sites within completed checks. Still rely on runtime tests for behavioral regressions.

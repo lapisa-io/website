@@ -33,7 +33,7 @@ ls -la pyproject.toml requirements*.txt uv.lock poetry.lock pixi.lock \
 **Never ask the user to paste GitHub tokens, PATs, or passwords into chat.** If a user accidentally pastes a token or secret in chat, instruct them to revoke and rotate it immediately. Hand off installation to the engineer:
 
 1. Open `https://github.com/apps/lapisa-io/installations/new` and choose **Only select repositories** for the target repos (zero commits, no config files required).
-2. Sign into the zero-JS Dashboard at `https://app.lapisa.io/` (GitHub App user-to-server OAuth — zero classic `repo` or `admin:org` scopes).
+2. Sign into the zero-JS Dashboard at `https://app.lapisa.io/dashboard` (GitHub App user-to-server OAuth — zero classic `repo` or `admin:org` scopes).
 3. Exact **7 GitHub App permissions** (`https://lapisa.io/security.md`):
    - Repository: `contents: read`, `checks: write`, `pull_requests: write`, `issues: write`, `metadata: read`
    - Organization: `members: read` (live RBAC check only; never stored in PostgreSQL)
@@ -41,9 +41,9 @@ ls -la pyproject.toml requirements*.txt uv.lock poetry.lock pixi.lock \
 
 ## Step 3: Verify Live PR Review
 
-1. Confirm the repository is **enabled** in `https://app.lapisa.io/` and check defaults: Check Run mode (`advisory` vs `strict`), comment policy (`all`, `non_safe_only`, `check_only`), and monitored PR authors (bots + humans, or bots only).
+1. Confirm the repository is **enabled** in `https://app.lapisa.io/dashboard` and check defaults: Check Run mode (`advisory` vs `strict`), comment policy (`all`, `non_safe_only`, `check_only`), and monitored PR authors (bots + humans, or bots only).
 2. Open or pick an open dependency PR (Dependabot, Renovate, or human dependency bump). Discovery runs automatically (~15s webhook, ~150s polling fallback).
-3. To trigger on demand on an open dependency PR, comment `@lapisa-io review` on the PR or click **Review now** in `https://app.lapisa.io/`.
+3. To trigger on demand on an open dependency PR, comment `@lapisa-io review` on the PR or click **Review now** in `https://app.lapisa.io/dashboard`.
 
 ## Step 4: Verdict Meanings & Troubleshooting
 
@@ -55,7 +55,7 @@ ls -la pyproject.toml requirements*.txt uv.lock poetry.lock pixi.lock \
 **Troubleshooting:**
 - **Check Run ran, no comment:** Policy is `check_only`, or `non_safe_only` on a `safe` verdict.
 - **No Check Run:** Verify repo is enabled, manifest is supported, PR author is monitored, and PR stayed open past discovery. Other CI checks never alter Lapisa's static verdict.
-- **Public Beta quota:** Free up to **20 dependency-PR reviews/day** per installation (resets `00:00 UTC`; non-dependency PRs do not count). Org admins can click **Request higher quota** in `https://app.lapisa.io/` or email `hello@lapisa.io`.
+- **Public Beta quota:** Free up to **20 dependency-PR reviews/day** per installation (resets `00:00 UTC`; non-dependency PRs do not count). Org admins can click **Request higher quota** in `https://app.lapisa.io/dashboard` or email `hello@lapisa.io`.
 
 ## Step 5: Early Access Submission (Archive, API & Private Memory)
 

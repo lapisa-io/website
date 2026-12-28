@@ -20,6 +20,8 @@ const ALLOWED_SRCS = new Set([
   "security",
   "thanks",
   "dashboard",
+  "review_detail_nav",
+  "review_detail_closing",
   "direct",
 ]);
 

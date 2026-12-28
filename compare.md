@@ -92,7 +92,7 @@ Yes, if you need malware detection, full CVE triage, or license policy enforceme
 
 ### Can Lapisa fail or stay advisory on GitHub branch protection?
 
-You choose per installation or repository in [app.lapisa.io](https://app.lapisa.io/). In default `advisory` mode, only `breaking` fails the Check Run. In `strict` mode, any non-safe verdict (`caution`, `unknown`, `breaking`) fails it.
+You choose per installation or repository in [app.lapisa.io](https://app.lapisa.io/dashboard). In default `advisory` mode, only `breaking` fails the Check Run. In `strict` mode, any non-safe verdict (`caution`, `unknown`, `breaking`) fails it.
 
 ### Which ecosystems are unsupported today?
 

@@ -42,7 +42,7 @@ Installing Lapisa grants temporary, revocable read-only access to repository con
 
 - **Your intellectual property:** You keep full ownership of your repositories, source code, and configurations. Lapisa claims no ownership over your code and never trains models on private repository data.
 - **Acceptable use:** You agree not to abuse, overload, or bypass installation quotas, spam the `/interest` endpoint, interfere with other tenants, or use Lapisa to analyze repositories you are not authorized to access.
-- **Suspension & termination:** You can stop using Lapisa anytime by pausing repositories in [app.lapisa.io](https://app.lapisa.io/) or uninstalling the GitHub App. We may rate-limit or suspend installations that violate acceptable use or threaten service stability.
+- **Suspension & termination:** You can stop using Lapisa anytime by pausing repositories in [app.lapisa.io](https://app.lapisa.io/dashboard) or uninstalling the GitHub App. We may rate-limit or suspend installations that violate acceptable use or threaten service stability.
 
 04 · Security & contact
 

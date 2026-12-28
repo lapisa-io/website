@@ -32,7 +32,7 @@ Agent setup & diagnostics runbook: https://lapisa.io/setup.md
 - **Technical Reference (Docs):** https://lapisa.io/docs
 - **GitHub App Page:** https://github.com/apps/lapisa-io
 - **Direct Install URL:** https://github.com/apps/lapisa-io/installations/new
-- **Dashboard:** https://app.lapisa.io/
+- **Dashboard:** https://app.lapisa.io/dashboard
 - **Supported Ecosystems:** Python (`pyproject.toml`, `requirements*.txt`, `uv.lock`, `poetry.lock`, `pixi.lock`), JavaScript/TypeScript (`package.json`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`), Go (`go.mod`, partial `go.work`).
 - **Four Fail-Closed Verdicts:** `safe`, `caution`, `breaking`, `unknown`.
 - **On-Demand Trigger:** Comment `@lapisa-io review` on an open dependency PR in an enabled repository.

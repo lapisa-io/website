@@ -18,7 +18,7 @@ Sections: [GitHub App & Dashboard](https://lapisa.io/privacy#github-app) · [Web
 
 ## Installation, policy, and review telemetry data.
 
-When you install the Lapisa GitHub App on selected repositories or sign into [app.lapisa.io](https://app.lapisa.io/), we process only the operational records needed to run static PR reviews.
+When you install the Lapisa GitHub App on selected repositories or sign into [app.lapisa.io](https://app.lapisa.io/dashboard), we process only the operational records needed to run static PR reviews.
 
 - **What we store:** GitHub installation IDs, selected repository metadata and enable/pause settings, comment and Check Run policies, monitored bot configurations, PR review verdicts and summary evidence, audit/activity logs, daily quota counters, encrypted Dashboard session cookies, and your verified primary email address (`emails: read`) for a one-time welcome email, quota increase follow-ups, and future multi-provider account mapping.
 - **What we do not permanently store:** Repository source code is processed ephemerally in memory or temporary workspaces during static analysis rather than stored as a permanent archive. Organization member lists used for Dashboard RBAC (`members: read`) are checked live against the GitHub API and are not persisted in PostgreSQL.

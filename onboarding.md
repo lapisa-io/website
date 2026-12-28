@@ -23,7 +23,7 @@ Installing Lapisa pushes no commits, opens no issues, and stays quiet on normal 
 Free during Public Beta (up to 20 dependency-PR reviews/day per installation, resets 00:00 UTC; need higher limits? just ask). Planned free for open-source projects.
 
 1. **Install on GitHub:** Open the [Lapisa.io GitHub App](https://lapisa.io/go/install?src=onboarding) and pick **Only select repositories**. You can add or remove repositories anytime in GitHub settings.
-2. **Confirm defaults in app.lapisa.io:** Sign into [app.lapisa.io](https://app.lapisa.io/) to keep or adjust Check Run and comment defaults. If you already have open dependency PRs, click **Review now** to test immediately.
+2. **Confirm defaults in app.lapisa.io:** Sign into [app.lapisa.io](https://app.lapisa.io/dashboard) to keep or adjust Check Run and comment defaults. If you already have open dependency PRs, click **Review now** to test immediately.
 3. **Read calm verdicts on PRs:** Incoming dependency PRs from Dependabot, Renovate, custom bots, or contributors are reviewed automatically. Comment `@lapisa-io review` on any open dependency PR whenever you want a fresh check.
 
 - **Python:** Standard manifests and lockfiles including `pyproject.toml`, `requirements*.txt`, `uv.lock`, `poetry.lock`, and `pixi.lock`.

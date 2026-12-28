@@ -20,7 +20,7 @@ Sections: [Permissions](https://lapisa.io/security#permissions) · [Execution Bo
 
 The table here matches the live `lapisa-io` GitHub App manifest one-to-one.
 
-**Dashboard Sign-In (User-to-Server OAuth):** Signing into [app.lapisa.io](https://app.lapisa.io/) uses GitHub App user-to-server OAuth without broad classic scopes like `repo` or `admin:org`. Repository source access is limited strictly to the repositories you select. Organization-level `members: read` is checked live to verify Dashboard admin roles, and account-level `emails: read` reads your verified primary email for a one-time welcome note, quota requests, and future multi-provider sign-in mapping.
+**Dashboard Sign-In (User-to-Server OAuth):** Signing into [app.lapisa.io](https://app.lapisa.io/dashboard) uses GitHub App user-to-server OAuth without broad classic scopes like `repo` or `admin:org`. Repository source access is limited strictly to the repositories you select. Organization-level `members: read` is checked live to verify Dashboard admin roles, and account-level `emails: read` reads your verified primary email for a one-time welcome note, quota requests, and future multi-provider sign-in mapping.
 
 | Permission | Scope | Purpose & boundary |
 | --- | --- | --- |
@@ -75,7 +75,7 @@ Lapisa stores only the operational records needed to run reviews, enforce quotas
 
 Stop reviews or remove access anytime.
 
-- **Pause without revoking:** Toggle any repository or installation off in [app.lapisa.io](https://app.lapisa.io/) to stop reviews right away.
+- **Pause without revoking:** Toggle any repository or installation off in [app.lapisa.io](https://app.lapisa.io/dashboard) to stop reviews right away.
 - **Revoke GitHub access:** Removing a repository revokes source access for that repository immediately. Uninstall the App on GitHub to revoke all remaining installation access.
 - **Data deletion timeline:** Email [hello@lapisa.io](mailto:hello@lapisa.io?subject=Lapisa%20tenant%20data%20deletion%20request) from an installation admin address to request tenant deletion. Active operational records and Early Access entries are deleted within **7 days**. Encrypted PostgreSQL disaster-recovery backups age out automatically on their rolling **30-day** retention cycle.
 

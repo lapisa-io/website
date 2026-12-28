@@ -22,7 +22,7 @@ Four-state verdict contract
 
 Each reviewed dependency PR gets a `Lapisa` Check Run in `advisory` or `strict` mode, paired with your comment policy (`all`, `non_safe_only`, or `check_only`).
 
-Want to check an open dependency PR right away? Comment `@lapisa-io review` on the PR or click **Review now** in [app.lapisa.io](https://app.lapisa.io/).
+Want to check an open dependency PR right away? Comment `@lapisa-io review` on the PR or click **Review now** in [app.lapisa.io](https://app.lapisa.io/dashboard).
 
 ### Lapisa Review · four-state verdict contract · fail-closed
 
@@ -114,7 +114,7 @@ Public Beta · Quota
 No credit card is required on public or private repositories. Need higher daily limits for an active repository or monorepo? Just email [hello@lapisa.io](mailto:hello@lapisa.io).
 
 - **Public Beta price:** **$0 / month.** Free for both public and private repositories during Public Beta, with no seat limits or per-repo fees.
-- **Daily quota:** **Up to 20 dependency-PR reviews / day** per GitHub App installation, resetting daily at `00:00 UTC` (need higher limits? just ask). Unrelated code PRs do not count toward quota. Remaining quota is visible in [app.lapisa.io](https://app.lapisa.io/).
+- **Daily quota:** **Up to 20 dependency-PR reviews / day** per GitHub App installation, resetting daily at `00:00 UTC` (need higher limits? just ask). Unrelated code PRs do not count toward quota. Remaining quota is visible in [app.lapisa.io](https://app.lapisa.io/dashboard).
 - **Open source:** **Planned free for open-source projects** after Public Beta graduates.
 - **On-demand trigger:** Comment `@lapisa-io review` on any open dependency PR in an enabled repository, or click **Review now** in the Dashboard.
 
@@ -134,11 +134,11 @@ No. Other CI check outcomes are never verdict inputs. Even when CI checks pass, 
 
 ### What if my repository does not use Dependabot or Renovate yet?
 
-You do not need Dependabot or Renovate installed beforehand. Lapisa also reviews dependency PRs from human contributors, supports `@lapisa-io review` on open PRs, and includes an opt-in Dependabot setup link in [app.lapisa.io](https://app.lapisa.io/) if you want automated updates later.
+You do not need Dependabot or Renovate installed beforehand. Lapisa also reviews dependency PRs from human contributors, supports `@lapisa-io review` on open PRs, and includes an opt-in Dependabot setup link in [app.lapisa.io](https://app.lapisa.io/dashboard) if you want automated updates later.
 
 ### How do I pause reviews or uninstall Lapisa?
 
-Toggle any repository off in [app.lapisa.io](https://app.lapisa.io/) to pause reviews right away. To revoke GitHub access, remove repositories from your selected-repository scope or uninstall the GitHub App on GitHub. Email [hello@lapisa.io](mailto:hello@lapisa.io) anytime to delete stored installation records.
+Toggle any repository off in [app.lapisa.io](https://app.lapisa.io/dashboard) to pause reviews right away. To revoke GitHub access, remove repositories from your selected-repository scope or uninstall the GitHub App on GitHub. Email [hello@lapisa.io](mailto:hello@lapisa.io) anytime to delete stored installation records.
 
 ## Install on selected repositories — no config files required.
 

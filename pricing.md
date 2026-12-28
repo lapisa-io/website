@@ -12,7 +12,7 @@ Pricing · Last verified 2026-12-22
 
 Lapisa Review (Dependency PR Review) is **$0 / month** for both public and private GitHub repositories during Public Beta — up to **20 dependency-PR reviews per installation per day**, resetting at `00:00 UTC`. No credit card, no seat counting, and planned free for public open-source projects.
 
-[Install on GitHub](https://lapisa.io/go/install?src=pricing) · [Open Dashboard](https://app.lapisa.io/)
+[Install on GitHub](https://lapisa.io/go/install?src=pricing) · [Open Dashboard](https://app.lapisa.io/dashboard)
 
 Current availability
 
@@ -26,7 +26,7 @@ We publish actual limits and status instead of placeholder pricing tiers. Previo
 
 **Included:** Up to **20 dependency-PR reviews / day** per GitHub App installation, resetting daily at `00:00 UTC`. Covers Python, JavaScript/TypeScript, and Go across public and private repositories, Check Runs (`advisory` or `strict`), PR comments, and `@lapisa-io review`.
 
-**Need more?** Click **Request higher quota** inside [app.lapisa.io](https://app.lapisa.io/) or email [hello@lapisa.io](mailto:hello@lapisa.io).
+**Need more?** Click **Request higher quota** inside [app.lapisa.io](https://app.lapisa.io/dashboard) or email [hello@lapisa.io](mailto:hello@lapisa.io).
 
 ### Public Open Source (Long-Term Commitment)
 
@@ -44,12 +44,12 @@ Quota mechanics
 
 ## How the 20 / day quota works.
 
-Quota is tracked transparently per GitHub App installation and shown in [app.lapisa.io](https://app.lapisa.io/).
+Quota is tracked transparently per GitHub App installation and shown in [app.lapisa.io](https://app.lapisa.io/dashboard).
 
 - **Unit of measurement:** **1 reviewed dependency PR = 1 unit** per GitHub App installation per UTC calendar day.
 - **Reset schedule:** Resets automatically every day at `00:00 UTC`.
 - **Non-dependency PRs:** Normal feature, bugfix, and documentation PRs are ignored and consume **0 quota**.
-- **Higher limits:** Active organizations and monorepos can request a higher daily cap in one click inside [app.lapisa.io](https://app.lapisa.io/) or by emailing [hello@lapisa.io](mailto:hello@lapisa.io).
+- **Higher limits:** Active organizations and monorepos can request a higher daily cap in one click inside [app.lapisa.io](https://app.lapisa.io/dashboard) or by emailing [hello@lapisa.io](mailto:hello@lapisa.io).
 - **Zero lock-in:** Pause any repository in the Dashboard or uninstall the GitHub App anytime; email [hello@lapisa.io](mailto:hello@lapisa.io) to delete active installation records within 7 days.
 
 Pricing FAQ
@@ -72,7 +72,7 @@ No. Only dependency-update pull requests reviewed by Lapisa count toward the dai
 
 ### What happens when an installation reaches 20 reviews in one day?
 
-Additional dependency PR reviews wait until the daily reset at `00:00 UTC`, or an admin can request a higher daily limit in one click inside [app.lapisa.io](https://app.lapisa.io/) (or via [hello@lapisa.io](mailto:hello@lapisa.io)). Lapisa never blocks your merge queue unexpectedly in default `advisory` mode.
+Additional dependency PR reviews wait until the daily reset at `00:00 UTC`, or an admin can request a higher daily limit in one click inside [app.lapisa.io](https://app.lapisa.io/dashboard) (or via [hello@lapisa.io](mailto:hello@lapisa.io)). Lapisa never blocks your merge queue unexpectedly in default `advisory` mode.
 
 ### Are paid commercial plans or enterprise SLAs finalized yet?
 
