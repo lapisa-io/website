@@ -1,0 +1,14 @@
+.well-known/agent-skills/index.json
+  h_8bafa3c1715b8c 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "58fa0b59a70a235d7ae293445107fe04c3d81f5e",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
