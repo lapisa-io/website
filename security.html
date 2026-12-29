@@ -85,7 +85,7 @@
   <main id="main">
     <section class="page-hero" aria-labelledby="security-title">
       <div class="shell">
-        <p class="eyebrow">Security &amp; privacy · Updated December 22, 2026</p>
+        <p class="eyebrow">Security &amp; privacy · Updated December 29, 2026</p>
         <h1 id="security-title" class="section-title">What Lapisa accesses, and what it refuses to do.</h1>
         <p class="lead">Seven GitHub App permissions, three subscribed webhook events, purely static analysis with zero code execution, private tenant isolation, and clear deletion timelines.</p>
         <nav class="page-hero-nav" aria-label="On-page navigation">
@@ -221,12 +221,8 @@
             Private repository usage facts stay isolated per installation/tenant and are never written to shared public layers.
           </li>
           <li>
-            <span class="spec-label">Deterministic core + Vertex AI (primary)</span>
-            Core API-diff and call-site intersection are deterministic static analysis. Primary auxiliary calls run on <strong>Google Cloud Vertex AI</strong> (enterprise data governance, zero model training on customer data) and receive public package release notes, package API-diff findings, and matched repository symbol/call-site context (file path, line, and short surrounding call context when evaluating affected usage; never a full source mirror; avoid hardcoding secrets directly on source call lines).
-          </li>
-          <li>
-            <span class="spec-label">OpenRouter (shadow evaluation only)</span>
-            Auxiliary shadow evaluation routes run on <strong>OpenRouter</strong> with zero verdict authority on eligible hosted PR reviews (including private repositories when shadow evaluation is active), configured with <code>provider.data_collection: "deny"</code> (note that <code>data_collection: "deny"</code> is a provider routing policy, not a separate audited ZDR contract). Payloads are bounded (&le; 8,000 chars) and contain only package/version metadata, verdict stage and dependency scope, exposure label, finding <code>(kind, detector)</code> counts, touched third-party package symbol names (which can indirectly reflect which public package symbols a repository uses), verdict basis/notes, applied rules, and named gaps. They strictly exclude repository names/slugs, repository source files, raw PR bodies, changelog prose, and redacted secrets/tokens. <strong>Lapisa never trains models on your private repository code or usage data.</strong>
+            <span class="spec-label">Deterministic core + enterprise cloud AI</span>
+            Core API-diff and call-site intersection are deterministic static analysis. Optional auxiliary calls run on <strong>Google Cloud Vertex AI</strong> and <strong>Microsoft Azure OpenAI</strong> under enterprise zero-training governance and receive public package release notes, package API-diff findings, and matched repository symbol/call-site context (file path, line, and short surrounding call context when evaluating affected usage; never a full source mirror; avoid hardcoding secrets directly on source call lines). <strong>Lapisa never trains models on your private repository code or usage data.</strong>
           </li>
         </ul>
       </div>
@@ -246,8 +242,8 @@
             Public web, webhook ingestion, and Dashboard traffic run behind Cloudflare edge (<code>lapisa.io</code>, <code>hooks.lapisa.io</code>, <code>app.lapisa.io</code>), backed by Google Cloud Platform (<code>asia-east1</code>).
           </li>
           <li>
-            <span class="spec-label">Database &amp; encrypted backups</span>
-            PostgreSQL 16 stores installation and repository settings, verdict summaries, activity and audit logs, daily quota counters, and encrypted Dashboard sessions, backed up automatically with encrypted 3-2-1 backups.
+            <span class="spec-label">Database &amp; automated backups</span>
+            PostgreSQL 19 stores installation and repository settings, verdict summaries, activity and audit logs, daily quota counters, and encrypted Dashboard sessions, backed up with automated daily <code>pg_dump</code> backups with verified restore drills.
           </li>
           <li>
             <span class="spec-label">Ephemeral source processing</span>
@@ -276,7 +272,7 @@
           </li>
           <li>
             <span class="spec-label">Data deletion timeline</span>
-            Email <a class="inline-link" href="mailto:hello@lapisa.io?subject=Lapisa%20tenant%20data%20deletion%20request">hello@lapisa.io</a> from an installation admin address to request tenant deletion. Active operational records and Early Access entries are deleted within <strong>7 days</strong>. Encrypted PostgreSQL disaster-recovery backups age out automatically on their rolling <strong>30-day</strong> retention cycle.
+            Email <a class="inline-link" href="mailto:hello@lapisa.io?subject=Lapisa%20tenant%20data%20deletion%20request">hello@lapisa.io</a> from an installation admin address to request tenant deletion. Active operational records and Early Access entries are deleted within <strong>7 days</strong>. Automated daily PostgreSQL <code>pg_dump</code> backups age out automatically on their rolling <strong>30-day</strong> retention cycle.
           </li>
         </ul>
       </div>
@@ -285,13 +281,19 @@
     <section id="zero-egress" class="story-section" aria-labelledby="zero-egress-title">
       <div class="shell guide-grid">
         <div class="guide-intro">
-          <p class="eyebrow">06 · Coming soon</p>
-          <h2 id="zero-egress-title" class="section-title">Runner-side zero-source-egress mode.</h2>
+          <p class="eyebrow">06 · Public Preview</p>
+          <h2 id="zero-egress-title" class="section-title">Runner-side zero-source-upload mode (Preview).</h2>
+          <p>Open-source GitHub Action (<a class="inline-link" href="https://github.com/lapisa-io/lapisa-action" rel="noopener noreferrer"><code>lapisa-io/lapisa-action</code></a>) with zero third-party pip dependencies via Python 3.12+ stdlib <code>lapisa-extract</code>.</p>
         </div>
 
         <div class="prose-shell">
-          <p>A GitHub Action mode that extracts symbol usage inside your own runner and uploads only a reviewable usage manifest via GitHub OIDC is in development and not yet generally available.</p>
-          <p>If your policy prohibits hosted source read access today, do not install the hosted App. Write to <a class="inline-link" href="mailto:hello@lapisa.io?subject=Lapisa%20zero-source-egress%20updates">hello@lapisa.io</a> for updates, or register for <a class="inline-link" href="/platform#private-memory">Lapisa Private Memory</a>.</p>
+          <p><strong>Repository source files never leave your GitHub Actions runner.</strong> Only a reviewable <code>usage-face-v1.json</code> manifest (matched dependency symbol names, relative file paths, and static coverage flags) is submitted to <code>oracle.lapisa.io</code> using short-lived GitHub OIDC JWTs.</p>
+          <p><strong>Important OIDC boundary:</strong> Fork PRs cannot mint GitHub OIDC tokens. Never use <code>pull_request_target</code> with an untrusted checkout to work around this limitation.</p>
+          <pre class="code-block"><code class="language-yaml">jobs:
+  lapisa:
+    permissions: { id-token: write, contents: read }
+    uses: lapisa-io/lapisa-action/.github/workflows/review.yml@098cbff9d37fc0fdf120baf1dc2339ee46dd1621</code></pre>
+          <p class="static-boundary">Need full VPC or on-premises isolation with private package registries? Register for <a class="inline-link" href="/platform#private-memory">Lapisa Private Memory</a> or email <a class="inline-link" href="mailto:hello@lapisa.io?subject=Lapisa%20Mode%20B%20questions">hello@lapisa.io</a>.</p>
         </div>
       </div>
     </section>

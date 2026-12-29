@@ -38,6 +38,7 @@ ls -la pyproject.toml requirements*.txt uv.lock poetry.lock pixi.lock \
    - Repository: `contents: read`, `checks: write`, `pull_requests: write`, `issues: write`, `metadata: read`
    - Organization: `members: read` (live RBAC check only; never stored in PostgreSQL)
    - Account: `emails: read` (verified primary email for welcome note, quota requests, account mapping)
+4. **Zero-source-upload Mode B (Public Preview):** If repository policy prohibits hosted source read access, use the open-source GitHub Action `https://github.com/lapisa-io/lapisa-action` (reusable workflow pinned to commit SHA `098cbff9d37fc0fdf120baf1dc2339ee46dd1621`, zero third-party pip dependencies via Python 3.12+ stdlib `lapisa-extract`). Source files never leave the GitHub Actions runner; only a reviewable `usage-face-v1.json` manifest is submitted to `oracle.lapisa.io` via short-lived GitHub OIDC JWTs. Note: fork PRs cannot mint GitHub OIDC tokens (never use `pull_request_target` with untrusted checkout). See `https://lapisa.io/security#zero-egress`.
 
 ## Step 3: Verify Live PR Review
 

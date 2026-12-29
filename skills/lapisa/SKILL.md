@@ -39,6 +39,7 @@ ls -la pyproject.toml requirements*.txt uv.lock poetry.lock pixi.lock \
 2. Manage repo toggles, Check Run mode (`advisory` vs `strict`), and comment policy (`all`, `non_safe_only`, `check_only`) at `https://app.lapisa.io/dashboard`.
 3. Trigger an immediate review on any open dependency PR by commenting `@lapisa-io review` or clicking **Review now** in the Dashboard.
 4. **Public Beta quota:** `$0 / month` for public and private repos, up to **20 dependency-PR reviews/day per installation** (resets `00:00 UTC`; normal code PRs consume 0 quota). Request higher limits in one click inside `https://app.lapisa.io/dashboard` or via `hello@lapisa.io`.
+5. **Runner-side zero-source-upload Mode B (Public Preview):** For repositories prohibiting hosted source read access, use `https://github.com/lapisa-io/lapisa-action` (pinned to SHA `098cbff9d37fc0fdf120baf1dc2339ee46dd1621`, zero third-party pip dependencies via Python 3.12+ stdlib `lapisa-extract`). Source files never leave the GitHub Actions runner; only a reviewable `usage-face-v1.json` manifest is submitted to `oracle.lapisa.io` via GitHub OIDC JWTs. Fork PRs cannot mint OIDC tokens (never use `pull_request_target` with untrusted checkout). Workflow snippet: `https://lapisa.io/security#zero-egress`.
 
 ## Step 3: Verdict Interpretation
 - `safe`: No static incompatibility intersected repository call sites within completed checks. Still rely on runtime tests for behavioral regressions.

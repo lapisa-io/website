@@ -38,6 +38,7 @@ Agent setup & diagnostics runbook: https://lapisa.io/setup.md
 - **On-Demand Trigger:** Comment `@lapisa-io review` on an open dependency PR in an enabled repository.
 - **GitHub App Permissions (7):** `contents: read` (Repository), `checks: write` (Repository), `pull_requests: write` (Repository), `issues: write` (Repository), `members: read` (Organization), `emails: read` (Account), `metadata: read` (Repository).
 - **Subscribed Webhook Events (3):** `pull_request`, `issue_comment`, `repository`.
+- **Zero-Source-Upload Mode B (Public Preview):** Open-source GitHub Action at https://github.com/lapisa-io/lapisa-action (reusable workflow pinned to commit SHA `098cbff9d37fc0fdf120baf1dc2339ee46dd1621`, zero third-party pip dependencies via Python 3.12+ stdlib `lapisa-extract`). Repository source files never leave your GitHub Actions runner; only a reviewable `usage-face-v1.json` manifest is submitted to `oracle.lapisa.io` via short-lived GitHub OIDC JWTs. Fork PRs cannot mint GitHub OIDC tokens (never use `pull_request_target` with untrusted checkout). Details: https://lapisa.io/security#zero-egress.
 
 ## Early Access (Archive, API & Private Memory Not Live Yet)
 
@@ -93,7 +94,7 @@ $0 / month during Public Beta for both public and private GitHub repositories, w
 No. Hosted PR reviews never execute repository code or package installers (`pip install`, `npm install`, `go build`), and other CI check outcomes are never verdict inputs.
 
 ### Where is data stored and what compliance certifications exist?
-Edge traffic runs on Cloudflare; hosted static analysis and PostgreSQL 16 (with encrypted 3-2-1 backups) run on Google Cloud Platform (`asia-east1`). Source files are processed ephemerally rather than stored as a permanent archive. Active operational records and Early Access entries are deleted within 7 days of request (`hello@lapisa.io`); encrypted DR backups roll off on a 30-day cycle. Lapisa does not claim SOC 2 Type II, ISO 27001, or HIPAA BAA certifications during Public Beta.
+Edge traffic runs on Cloudflare; hosted static analysis and PostgreSQL 19 (with automated daily `pg_dump` backups with verified restore drills) run on Google Cloud Platform (`asia-east1`). Core API-diff and call-site intersection are deterministic static analysis; optional auxiliary AI calls run on Google Cloud Vertex AI and Microsoft Azure OpenAI under enterprise zero-training governance. Source files are processed ephemerally rather than stored as a permanent archive. Active operational records and Early Access entries are deleted within 7 days of request (`hello@lapisa.io`); automated daily `pg_dump` backups roll off on a 30-day cycle. Lapisa does not claim SOC 2 Type II, ISO 27001, or HIPAA BAA certifications during Public Beta.
 
 ## Contact
 

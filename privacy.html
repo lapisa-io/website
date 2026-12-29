@@ -85,7 +85,7 @@
   <main id="main">
     <section class="page-hero" aria-labelledby="privacy-title">
       <div class="shell">
-        <p class="eyebrow">Legal · Effective December 20, 2026</p>
+        <p class="eyebrow">Legal · Effective December 20, 2026 · Updated December 29, 2026</p>
         <h1 id="privacy-title" class="section-title">Privacy Policy</h1>
         <p class="lead">What data Lapisa handles across <code>lapisa.io</code>, the Lapisa GitHub App, and <code>app.lapisa.io</code>: what we store, what we do not store, and how to delete your records.</p>
         <nav class="page-hero-nav" aria-label="On-page navigation">
@@ -170,15 +170,15 @@
           </li>
           <li>
             <span class="spec-label">Google Cloud Platform &amp; Vertex AI</span>
-            Hosted static analysis worker, PostgreSQL 16 operational database with encrypted disaster-recovery backups (<code>asia-east1</code>), and <strong>Google Cloud Vertex AI</strong> for optional primary auxiliary LLM paths under enterprise zero-training terms. When these optional paths run, Vertex AI may receive public package release notes, package API-diff findings, and matched repository paths, line numbers, and short surrounding call context (potentially from private repositories, with zero model training; never a full source mirror; avoid hardcoding secrets on source call lines).
+            Hosted static analysis worker, PostgreSQL 19 operational database with automated daily <code>pg_dump</code> backups with verified restore drills (<code>asia-east1</code>), and <strong>Google Cloud Vertex AI</strong> for optional auxiliary AI paths under enterprise zero-training terms.
+          </li>
+          <li>
+            <span class="spec-label">Microsoft Azure OpenAI</span>
+            Optional auxiliary AI paths under enterprise zero-training terms. When optional auxiliary AI paths run on Google Cloud Vertex AI or Microsoft Azure OpenAI, payloads are limited to public package release notes, package API-diff findings, and matched repository paths, line numbers, and short surrounding call context (potentially from private repositories, with zero model training; never a full source mirror; avoid hardcoding secrets on source call lines). Full details in <a class="inline-link" href="/security#isolation">Security &amp; Privacy</a>.
           </li>
           <li>
             <span class="spec-label">GitHub API</span>
             Reading selected repository manifests and source files, verifying organization RBAC, receiving subscribed webhooks, and posting Lapisa Check Runs and PR comments.
-          </li>
-          <li>
-            <span class="spec-label">OpenRouter (shadow evaluation only)</span>
-            Separate from Vertex AI above, OpenRouter runs only for optional shadow evaluation with zero verdict authority on eligible hosted PR reviews (including private repositories when shadow evaluation is active). Payloads are bounded (&le; 8,000 chars) and contain only package/version metadata, ecosystem, verdict stage and dependency scope, exposure label, finding <code>(kind, detector)</code> counts, touched third-party package symbol names (which can indirectly reflect which public package symbols a repository uses), verdict basis/notes, applied rules, and named gaps. They strictly exclude repository names/slugs, repository source files, raw PR bodies, changelog prose, and redacted secrets/tokens. Configured with <code>provider.data_collection: "deny"</code> (a provider routing policy, not a separate audited ZDR contract). Full details in <a class="inline-link" href="/security#isolation">Security &amp; Privacy</a>.
           </li>
         </ul>
       </div>
@@ -199,7 +199,7 @@
           </li>
           <li>
             <span class="spec-label">Export &amp; deletion timeline</span>
-            Email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a> or <a class="inline-link" href="mailto:security@lapisa.io">security@lapisa.io</a> from your submitted email address or an installation admin address anytime. Active operational records and Early Access entries are deleted within <strong>7 days</strong> of request. Encrypted PostgreSQL disaster-recovery backups age out automatically on their rolling <strong>30-day</strong> retention cycle.
+            Email <a class="inline-link" href="mailto:hello@lapisa.io">hello@lapisa.io</a> or <a class="inline-link" href="mailto:security@lapisa.io">security@lapisa.io</a> from your submitted email address or an installation admin address anytime. Active operational records and Early Access entries are deleted within <strong>7 days</strong> of request. Automated daily PostgreSQL <code>pg_dump</code> backups age out automatically on their rolling <strong>30-day</strong> retention cycle.
           </li>
           <li>
             <span class="spec-label">Immediate access revocation</span>
