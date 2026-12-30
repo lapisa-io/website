@@ -1,0 +1,26 @@
+.well-known/agent-skills/index.json
+  h_8bafa3c1715b8c 9
+docs.html
+  h_8bafa3c1715b8c 286-287,292-307,334-369
+docs.md
+  h_8bafa3c1715b8c 95,97,99-102,110-131
+llms-full.txt
+  h_8bafa3c1715b8c 50-56
+llms.txt
+  h_8bafa3c1715b8c 27-33
+setup.md
+  h_8bafa3c1715b8c 55-73
+skills/lapisa/SKILL.md
+  h_8bafa3c1715b8c 21,50-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f9ec2ea644ae6eb5e9120449a17ac905f3cace0a",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
