@@ -1,0 +1,16 @@
+.github/workflows/verify-ax-surface.yml
+  h_8bafa3c1715b8c 1-20
+scripts/verify_ax_surface.py
+  h_8bafa3c1715b8c 1-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "edb374af6d5dc850f4a3dc24b0a62cb70d89dad1",
+  "prompts": {},
+  "humans": {
+    "h_8bafa3c1715b8c": {
+      "author": "Matthew Lien <51141+bluet@users.noreply.github.com>"
+    }
+  }
+}
