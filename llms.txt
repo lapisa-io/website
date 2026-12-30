@@ -24,6 +24,13 @@ Agent setup & diagnostics runbook: https://lapisa.io/setup.md
 - **Agent Skill & Discovery Index (v0.2.0):** https://lapisa.io/.well-known/agent-skills/index.json → https://lapisa.io/skills/lapisa/SKILL.md
 - **Markdown Negotiation:** Any canonical page supports HTTP `Accept: text/markdown` or direct `.md` mirrors: `/index.md`, `/review.md`, `/platform.md`, `/pricing.md`, `/compare.md`, `/benchmark.md`, `/onboarding.md`, `/docs.md`, `/security.md`, `/privacy.md`, and `/terms.md`.
 
+### Hosted Review Detail Pages (Live)
+
+- **Browser HTML:** `https://app.lapisa.io/reviews/<review_id>` (public repos, no login required).
+- **Markdown:** `https://app.lapisa.io/reviews/<review_id>.md` or `Accept: text/markdown` (YAML frontmatter + full structured findings, up to 2,000 chars per detail with an explicit `truncated` boolean).
+- **Structured JSON:** `https://app.lapisa.io/reviews/<review_id>.json` or `Accept: application/json` (`lapisa-review/v1` schema with detailed structured findings, up to 2,000 chars per detail and an explicit `truncated` boolean).
+- **Unauthenticated `401` & private repos:** Private or unknown review IDs return HTTP `401` JSON/Markdown when unauthenticated (to avoid existence leakage); read the app-signed `Lapisa` Check Run (`app.slug == "lapisa-io"` on exact `head_sha`) via `gh api` (see `https://lapisa.io/setup.md`).
+
 ## Live Today: Lapisa Review (Dependency PR Review)
 
 - **Status:** Free during Public Beta (up to 20 dependency-PR reviews/day per installation, resets 00:00 UTC; need higher limits? just ask). Planned free for open-source projects.

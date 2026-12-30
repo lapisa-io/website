@@ -47,6 +47,13 @@ Lapisa records versioned software interfaces and checks dependency updates stati
 | `unknown` | Review as usual | Required resolution facts or static visibility are incomplete (for example, dynamic imports or unsupported lockfile-only changes). Explicit abstention. |
 | `breaking` | Needs work before merging | Repository call sites directly intersect a removed export or incompatible signature change, citing exact paths and symbols so you know what to migrate. |
 
+### Hosted Review Detail Pages (Live Agent Interface)
+
+- **Browser HTML:** `https://app.lapisa.io/reviews/<review_id>` (public repos, no login required).
+- **Markdown:** `https://app.lapisa.io/reviews/<review_id>.md` or `Accept: text/markdown` (YAML frontmatter + full structured findings, up to 2,000 chars per detail with an explicit `truncated` boolean).
+- **Structured JSON:** `https://app.lapisa.io/reviews/<review_id>.json` or `Accept: application/json` (`lapisa-review/v1` schema with detailed structured findings, up to 2,000 chars per detail and an explicit `truncated` boolean).
+- **Unauthenticated `401` & private repos:** Private or unknown review IDs return HTTP `401` JSON/Markdown when unauthenticated (to avoid existence leakage). On private or public repos without browser login, read the app-signed `Lapisa` Check Run (`app.slug == "lapisa-io"` on exact `head_sha`) via `gh api` (see `https://lapisa.io/docs.md` or `https://lapisa.io/setup.md`).
+
 ---
 
 ## 3. Supported Ecosystems, Manifests & Named Gaps
