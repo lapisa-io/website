@@ -302,6 +302,14 @@ updates:
               <span class="hairline-val"><code>https://app.lapisa.io/reviews/&lt;review_id&gt;.json</code> (or <code>Accept: application/json</code>) returns structured <code>lapisa-review/v1</code> JSON with detailed structured findings (up to 2,000 chars per detail, with an explicit <code>truncated</code> boolean).</span>
             </li>
             <li>
+              <span class="hairline-key">Live public examples</span>
+              <span class="hairline-val">Inspect real live reviews on public repositories with no login required:
+                <strong>Breaking</strong> (<a class="inline-link" href="https://app.lapisa.io/reviews/EQJZe9U2sZx9Fd8X3h0HPQ" rel="noopener noreferrer">HTML</a> · <a class="inline-link" href="https://app.lapisa.io/reviews/EQJZe9U2sZx9Fd8X3h0HPQ.md" rel="noopener noreferrer">.md</a> · <a class="inline-link" href="https://app.lapisa.io/reviews/EQJZe9U2sZx9Fd8X3h0HPQ.json" rel="noopener noreferrer">.json</a> — <code>bluet/litellm#17</code>, removed subpath export &amp; introduced advisory),
+                <strong>Caution</strong> (<a class="inline-link" href="https://app.lapisa.io/reviews/TjYVXg7pBEIckFqDG8UYJg" rel="noopener noreferrer">HTML</a> · <a class="inline-link" href="https://app.lapisa.io/reviews/TjYVXg7pBEIckFqDG8UYJg.md" rel="noopener noreferrer">.md</a> · <a class="inline-link" href="https://app.lapisa.io/reviews/TjYVXg7pBEIckFqDG8UYJg.json" rel="noopener noreferrer">.json</a> — <code>bluet/opencode#8</code>, lockfile out of sync),
+                <strong>Safe</strong> (<a class="inline-link" href="https://app.lapisa.io/reviews/jIDazv3SJ5bbP9IgPSJw8g" rel="noopener noreferrer">HTML</a> · <a class="inline-link" href="https://app.lapisa.io/reviews/jIDazv3SJ5bbP9IgPSJw8g.md" rel="noopener noreferrer">.md</a> · <a class="inline-link" href="https://app.lapisa.io/reviews/jIDazv3SJ5bbP9IgPSJw8g.json" rel="noopener noreferrer">.json</a> — <code>bluet/netlify-content-ops-starter#152</code>, verified zero touched surface).
+              </span>
+            </li>
+            <li>
               <span class="hairline-key">Private &amp; unknown IDs (401)</span>
               <span class="hairline-val">Private or unknown review IDs return HTTP <code>401</code> JSON/Markdown when unauthenticated (to avoid existence leakage). On private or public repos without browser login, coding agents read the app-signed <code>Lapisa</code> GitHub Check Run via <code>gh api</code> below (or verify commenter login <code>lapisa-io[bot]</code> and <code>head_sha</code> on sticky <code>lapisa-pr/v1</code> comments).</span>
             </li>
