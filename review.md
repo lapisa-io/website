@@ -26,7 +26,7 @@ Want to check an open dependency PR right away? Comment `@lapisa-io review` on t
 
 ### Lapisa Review · four-state verdict contract · fail-closed
 
-- ✓ **Safe — Ready to merge** — Repository usage does not intersect changed exported APIs within completed static checks. Does not replace runtime tests.
+- ✓ **Safe — Dependency changes look safe** — Repository usage does not intersect changed exported APIs within completed static checks. Does not replace runtime tests.
 - − **Caution — Review one behavior** — A specific compatibility finding, transitive signature mismatch, upstream release signal, or narrow boundary needs a human look.
 - ? **Unknown — Review as usual** — Required resolution facts or static visibility are incomplete. Lapisa abstains explicitly instead of guessing.
 - × **Breaking — Needs work before merging** — Repository call sites directly intersect a removed export or incompatible signature change, citing the exact affected paths and symbols so you know what to migrate.
@@ -75,7 +75,7 @@ Observed outcome (independent, not a verdict input): Build-Snapshot failed to co
 
 ### [goauthentik/authentik#27002](https://github.com/goauthentik/authentik/pull/27002) · 26.8k★ · Python · django-postgres-extra 2.0.9 → 3.0.0
 
-- ✓ **Safe — Ready to merge** — 6 upstream symbol changes proved completely disjoint from repository usage.
+- ✓ **Safe — Dependency changes look safe** — 6 upstream symbol changes proved completely disjoint from repository usage.
 
 **Static evidence and observed outcome**
 

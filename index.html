@@ -153,7 +153,7 @@
         <article class="receipt decision-receipt" aria-label="Example dependency decision">
           <div class="receipt-meta"><span>dependency update</span><span>current head</span></div>
           <ul class="verdict-list">
-            <li class="verdict-row verdict-safe"><span class="verdict-mark">✓</span><div><strong>Safe — Ready to merge</strong><small>No affected usage found in the measured boundary.</small></div></li>
+            <li class="verdict-row verdict-safe"><span class="verdict-mark">✓</span><div><strong>Safe — Dependency changes look safe</strong><small>No affected usage found in the measured boundary.</small></div></li>
             <li class="verdict-row verdict-caution"><span class="verdict-mark">−</span><div><strong>Caution — Review one behavior</strong><small>One specific decision remains.</small></div></li>
             <li class="verdict-row verdict-unknown"><span class="verdict-mark">?</span><div><strong>Unknown — Review as usual</strong><small>Evidence is incomplete, so Lapisa abstains.</small></div></li>
             <li class="verdict-row verdict-breaking"><span class="verdict-mark">×</span><div><strong>Breaking — Needs work before merging</strong><small>An interface your code uses was removed or changed.</small></div></li>
@@ -249,7 +249,7 @@
               <li class="verdict-row verdict-safe">
                 <span class="verdict-mark">✓</span>
                 <div>
-                  <strong>Safe — Ready to merge</strong>
+                  <strong>Safe — Dependency changes look safe</strong>
                   <small>6 upstream symbol changes proved completely disjoint from repository usage.</small>
                 </div>
               </li>
@@ -270,7 +270,7 @@
               <li class="verdict-row verdict-safe">
                 <span class="verdict-mark">✓</span>
                 <div>
-                  <strong>Safe — Ready to merge</strong>
+                  <strong>Safe — Dependency changes look safe</strong>
                   <small>Upstream symbol removals proved completely disjoint from the collector's Go import graph.</small>
                 </div>
               </li>

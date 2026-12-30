@@ -28,7 +28,7 @@ Lapisa preserves the surfaces and delivers one of four fail-closed verdicts: Saf
 
 ### dependency update · current head
 
-- ✓ **Safe — Ready to merge** — No affected usage found in the measured boundary.
+- ✓ **Safe — Dependency changes look safe** — No affected usage found in the measured boundary.
 - − **Caution — Review one behavior** — One specific decision remains.
 - ? **Unknown — Review as usual** — Evidence is incomplete, so Lapisa abstains.
 - × **Breaking — Needs work before merging** — An interface your code uses was removed or changed.
@@ -73,7 +73,7 @@ Observed outcome: 5 E2E checks failed on Linux x64 and arm64.
 
 ### [goauthentik/authentik#27002](https://github.com/goauthentik/authentik/pull/27002) · 26.8k★ · Python · django-postgres-extra 2.0.9 → 3.0.0
 
-- ✓ **Safe — Ready to merge** — 6 upstream symbol changes proved completely disjoint from repository usage.
+- ✓ **Safe — Dependency changes look safe** — 6 upstream symbol changes proved completely disjoint from repository usage.
 
 **Static evidence and observed outcome**
 
@@ -83,7 +83,7 @@ Observed outcome: 30 CI checks passed and the pull request merged cleanly.
 
 ### [open-telemetry/opentelemetry-collector#15871](https://github.com/open-telemetry/opentelemetry-collector/pull/15871) · 7.9k★ · Go · golangci-lint/v2 v2.13.1 → v2.13.2
 
-- ✓ **Safe — Ready to merge** — Upstream symbol removals proved completely disjoint from the collector's Go import graph.
+- ✓ **Safe — Dependency changes look safe** — Upstream symbol removals proved completely disjoint from the collector's Go import graph.
 
 **Static evidence and observed outcome**
 

@@ -42,7 +42,7 @@ Lapisa records versioned software interfaces and checks dependency updates stati
 
 | Verdict | Action | Meaning |
 | --- | --- | --- |
-| `safe` | Ready to merge | No static surface incompatibility found within completed checks; repository usage does not intersect changed exported APIs. Does not prove runtime equivalence behind unchanged signatures or replace tests. |
+| `safe` | Dependency changes look safe | No static surface incompatibility found within completed checks; repository usage does not intersect changed exported APIs. Does not prove runtime equivalence behind unchanged signatures or replace tests. |
 | `caution` | Review before merging | A specific compatibility finding, transitive signature mismatch, upstream release signal, or narrow boundary needs a human look. |
 | `unknown` | Review as usual | Required resolution facts or static visibility are incomplete (for example, dynamic imports or unsupported lockfile-only changes). Explicit abstention. |
 | `breaking` | Needs work before merging | Repository call sites directly intersect a removed export or incompatible signature change, citing exact paths and symbols so you know what to migrate. |
@@ -88,11 +88,11 @@ Evaluated strictly from static package surfaces and repository usage — never f
    - **Static evidence:** Removed package exports intersected workspace usage across `apps/client`.
    - **Observed outcome:** 5 E2E checks failed on Linux x64 and arm64.
 3. **`goauthentik/authentik#27002`** (`https://github.com/goauthentik/authentik/pull/27002`, `26.8k★ · Python · django-postgres-extra 2.0.9 -> 3.0.0`)
-   - **Verdict:** `safe` (Ready to merge)
+   - **Verdict:** `safe` (Dependency changes look safe)
    - **Static evidence:** 6 upstream symbol-bearing changes in `3.0.0` proved completely disjoint from repository usage.
    - **Observed outcome:** 30 CI checks passed and the pull request merged cleanly.
 4. **`open-telemetry/opentelemetry-collector#15871`** (`https://github.com/open-telemetry/opentelemetry-collector/pull/15871`, `7.9k★ · Go · golangci-lint/v2 v2.13.1 -> v2.13.2`)
-   - **Verdict:** `safe` (Ready to merge)
+   - **Verdict:** `safe` (Dependency changes look safe)
    - **Static evidence:** Upstream symbol removals proved completely disjoint from the collector's Go import graph.
    - **Observed outcome:** 29 CI checks passed and the pull request merged cleanly.
 
