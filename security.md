@@ -92,7 +92,7 @@ Open-source GitHub Action ([`lapisa-io/lapisa-action`](https://github.com/lapisa
 jobs:
   lapisa:
     permissions: { id-token: write, contents: read }
-    uses: lapisa-io/lapisa-action/.github/workflows/review.yml@098cbff9d37fc0fdf120baf1dc2339ee46dd1621
+    uses: lapisa-io/lapisa-action/.github/workflows/review.yml@2a72c0e78a55f67c31fb3862f82f5186bb92773a
 ```
 
 Need full VPC or on-premises isolation with private package registries? Register for [Lapisa Private Memory](https://lapisa.io/platform#private-memory) or email [hello@lapisa.io](mailto:hello@lapisa.io?subject=Lapisa%20Mode%20B%20questions).
