@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lapisa">
   <meta property="og:title" content="Public OSS Benchmark &amp; Real PR Receipts — Lapisa">
-  <meta property="og:description" content="Live wildhunt audit numbers across 235 unique public OSS dependency reviews (r96–r98 across Python, npm, Go), clickable high-star PR receipts, and same-day fixes.">
+  <meta property="og:description" content="Live wildhunt audit numbers across 237 public OSS dependency reviews (r101–r103 across Python, npm, Go: 0 false-safe escapes, 7.59% over-strict), clickable high-star PR receipts, and same-day fixes.">
   <meta property="og:url" content="https://lapisa.io/benchmark">
   <meta property="og:image" content="https://lapisa.io/assets/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
         "isPartOf": {
           "@id": "https://lapisa.io/#website"
         },
-        "dateModified": "2026-12-22"
+        "dateModified": "2026-12-31"
       },
       {
         "@type": "FAQPage",
@@ -120,7 +120,7 @@
   <main id="main">
     <section class="page-hero" aria-labelledby="benchmark-title">
       <div class="shell">
-        <p class="eyebrow">Public OSS Benchmark · Updated 2026-12-22</p>
+        <p class="eyebrow">Public OSS Benchmark · Updated 2026-12-31</p>
         <h1 id="benchmark-title" class="section-title">Measured on live public PRs, not synthetic demos.</h1>
         <p class="lead">Every engine release is audited against fresh public GitHub dependency pull requests across Python, JavaScript/TypeScript, and Go. Lapisa computes every verdict strictly statically without reading CI; we then open the real PR logs afterward to audit false-safe escapes, over-strict cautions, and scope boundaries.</p>
         <div class="hero-actions">
@@ -131,7 +131,7 @@
           <a class="text-link" href="/compare">Compare vs. bots &amp; CI</a>
         </div>
         <nav class="page-hero-nav" aria-label="Benchmark sections">
-          <a href="#scorecard">Latest 3-round audit (r96–r98)</a>
+          <a href="#scorecard">Latest 3-round audit (r101–r103)</a>
           <a href="#receipts">High-star PR receipts</a>
           <a href="#compat-score">vs. Compatibility Score</a>
           <a href="#limits">Honest limits &amp; fixes</a>
@@ -144,15 +144,15 @@
       <div class="shell">
         <div class="section-head">
           <p class="eyebrow">01 · Latest balanced wildhunt audit</p>
-          <h2 id="scorecard-title" class="section-title">Three consecutive balanced rounds under 10% over-strict.</h2>
-          <p>Rounds <code>r96–r98</code> (2026-12-22, engine <code>cc7c09c35</code>) audited <strong>235 unique dependency cards</strong> across <strong>180 live public PRs</strong> and <strong>141 repositories</strong> (246 card flights across the three rounds). Sampling strata are balanced across ecosystems: 30 Python (Dependabot, Renovate, web, data science), 30 npm/TypeScript (Dependabot, Renovate, TS apps), and 20 Go (Renovate, cloud/infra).</p>
+          <h2 id="scorecard-title" class="section-title">Zero false-safe escapes and under 10% over-strict across 3 consecutive rounds.</h2>
+          <p>Rounds <code>r101–r103</code> (2026-12-30, engine <code>3354497f1</code>) audited <strong>237 dependency cards</strong> across <strong>165 live public PRs</strong> and <strong>130 unique OSS repositories</strong> (<code>0</code> lane errors). Sampling strata are balanced across ecosystems: Python (Dependabot, Renovate, web, data science), npm/TypeScript (Dependabot, Renovate, TS apps), and Go (Renovate, cloud/infra).</p>
         </div>
 
         <div>
-          <table class="spec-table" aria-label="Wildhunt r96-r98 verdict distribution by ecosystem">
+          <table class="spec-table" aria-label="Wildhunt r101-r103 verdict distribution by ecosystem">
             <thead>
               <tr>
-                <th scope="col">Ecosystem (r96–r98)</th>
+                <th scope="col">Ecosystem (r101–r103)</th>
                 <th scope="col">Cards</th>
                 <th scope="col">Safe</th>
                 <th scope="col">Breaking</th>
@@ -163,35 +163,35 @@
             <tbody>
               <tr>
                 <td>Python</td>
-                <td data-label="Cards">86</td>
-                <td data-label="Safe"><strong>60 (69.8%)</strong></td>
-                <td data-label="Breaking">2</td>
-                <td data-label="Caution">23</td>
-                <td data-label="Unknown">1</td>
+                <td data-label="Cards">89</td>
+                <td data-label="Safe"><strong>55 (61.8%)</strong></td>
+                <td data-label="Breaking">3</td>
+                <td data-label="Caution">29</td>
+                <td data-label="Unknown">2</td>
               </tr>
               <tr>
                 <td>npm / TypeScript</td>
-                <td data-label="Cards">91</td>
-                <td data-label="Safe"><strong>57 (62.6%)</strong></td>
-                <td data-label="Breaking">2</td>
-                <td data-label="Caution">24</td>
-                <td data-label="Unknown">8</td>
+                <td data-label="Cards">87</td>
+                <td data-label="Safe"><strong>32 (36.8%)</strong></td>
+                <td data-label="Breaking">1</td>
+                <td data-label="Caution">38</td>
+                <td data-label="Unknown">16</td>
               </tr>
               <tr>
                 <td>Go</td>
-                <td data-label="Cards">58</td>
-                <td data-label="Safe"><strong>38 (65.5%)</strong></td>
+                <td data-label="Cards">61</td>
+                <td data-label="Safe"><strong>56 (91.8%)</strong></td>
                 <td data-label="Breaking">0</td>
-                <td data-label="Caution">19</td>
-                <td data-label="Unknown">1</td>
+                <td data-label="Caution">5</td>
+                <td data-label="Unknown">0</td>
               </tr>
               <tr>
-                <td>Total (r96–r98)</td>
-                <td data-label="Cards"><strong>235</strong></td>
-                <td data-label="Safe"><strong>155 (66.0%)</strong></td>
+                <td>Total (r101–r103)</td>
+                <td data-label="Cards"><strong>237</strong></td>
+                <td data-label="Safe"><strong>143 (60.3%)</strong></td>
                 <td data-label="Breaking"><strong>4 (1.7%)</strong></td>
-                <td data-label="Caution"><strong>66 (28.1%)</strong></td>
-                <td data-label="Unknown"><strong>10 (4.3%)</strong></td>
+                <td data-label="Caution"><strong>72 (30.4%)</strong></td>
+                <td data-label="Unknown"><strong>18 (7.6%)</strong></td>
               </tr>
             </tbody>
           </table>
@@ -199,18 +199,18 @@
 
         <div class="mode-grid">
           <article class="mode-card">
-            <h3>Over-strict upper bound: 4.9% (3 rounds)</h3>
-            <p>Counting every <code>caution</code> card whose PR passed CI as an upper bound on over-strictness: <code>r96</code> measured <code>3/90 (3.3%)</code>, <code>r97</code> measured <code>7/80 (8.8%)</code>, and <code>r98</code> measured <code>2/76 (2.6%)</code> — <code>12/246 (4.9%)</code> combined across three consecutive balanced rounds under our 10% ceiling.</p>
+            <h3>False-safe escapes: 0 / 237 (0.0%)</h3>
+            <p>Every single <code>safe</code> card whose PR had a failing CI job was opened and inspected in the raw GitHub Actions logs. Zero static API breakages escaped across <code>r101</code>, <code>r102</code>, and <code>r103</code>.</p>
           </article>
 
           <article class="mode-card">
-            <h3>66.0% safe auto-triage across all 3 ecosystems</h3>
-            <p>Two-thirds of real Dependabot and Renovate bumps across Python (<code>69.8%</code>), npm/TypeScript (<code>62.6%</code>), and Go (<code>65.5%</code>) clear static surface checks cleanly, letting maintainers focus review on the minority that touch changed symbols, types, or toolchain floors.</p>
+            <h3>Instrument over-strict: 7.59% (3 rounds &lt; 10%)</h3>
+            <p>Counting every over-strict instrument hold on CI-passing PRs: <code>r101</code> measured <code>7/80 (8.75%)</code>, <code>r102</code> measured <code>5/80 (6.25%)</code>, and <code>r103</code> measured <code>6/77 (7.79%)</code> — <code>18/237 (7.59%)</code> combined across three consecutive independent rounds under our 10% ceiling.</p>
           </article>
 
           <article class="mode-card">
-            <h3>122 tracked pathology classes</h3>
-            <p>Our automated pathology registry catalogs 122 distinct static-analysis failure shapes discovered in the wild — including whole-module TypeScript removals (<code>createSourceFile</code>, <code>transpileModule</code>) and Go interface method gains surfaced during <code>r96–r98</code>.</p>
+            <h3>60.3% safe auto-triage across all 3 ecosystems</h3>
+            <p>Across live Dependabot and Renovate queues in Go (<code>91.8%</code>), Python (<code>61.8%</code>), and npm/TypeScript (<code>36.8%</code>, with <code>18.4%</code> honest <code>unknown</code> abstentions on opaque installs), maintainers clear safe bumps quietly while focusing attention on real symbol, lockfile, or toolchain hazards.</p>
           </article>
 
           <article class="mode-card">
@@ -226,7 +226,8 @@
         <div class="section-head">
           <p class="eyebrow">02 · Clickable high-star OSS PR receipts</p>
           <h2 id="receipts-title" class="section-title">Inspect the actual pull requests yourself.</h2>
-          <p>Eight real public dependency PRs from well-known open-source repositories (1.4k★ to 93.1k★), spanning all three ecosystems and both sides of Lapisa's value: catching real breaks before merge and clearing safe updates without noise.</p>
+          <p>Twelve real public dependency PRs from well-known open-source repositories (1.4k★ to 93.5k★), spanning Python, JavaScript/TypeScript, and Go — showing both catching real compatibility hazards before merge and clearing safe updates without noise.</p>
+          <p class="baseline-note">Want to inspect live Lapisa Review pages with zero login? Open real public snapshots in HTML, Markdown, and JSON: <strong>Breaking</strong> (<a href="https://app.lapisa.io/reviews/EQJZe9U2sZx9Fd8X3h0HPQ" rel="noopener noreferrer">HTML</a> · <a href="https://app.lapisa.io/reviews/EQJZe9U2sZx9Fd8X3h0HPQ.md" rel="noopener noreferrer">.md</a> · <a href="https://app.lapisa.io/reviews/EQJZe9U2sZx9Fd8X3h0HPQ.json" rel="noopener noreferrer">.json</a>), <strong>Caution</strong> (<a href="https://app.lapisa.io/reviews/TjYVXg7pBEIckFqDG8UYJg" rel="noopener noreferrer">HTML</a> · <a href="https://app.lapisa.io/reviews/TjYVXg7pBEIckFqDG8UYJg.md" rel="noopener noreferrer">.md</a> · <a href="https://app.lapisa.io/reviews/TjYVXg7pBEIckFqDG8UYJg.json" rel="noopener noreferrer">.json</a>), and <strong>Safe</strong> (<a href="https://app.lapisa.io/reviews/jIDazv3SJ5bbP9IgPSJw8g" rel="noopener noreferrer">HTML</a> · <a href="https://app.lapisa.io/reviews/jIDazv3SJ5bbP9IgPSJw8g.md" rel="noopener noreferrer">.md</a> · <a href="https://app.lapisa.io/reviews/jIDazv3SJ5bbP9IgPSJw8g.json" rel="noopener noreferrer">.json</a>).</p>
         </div>
 
         <div>
@@ -241,16 +242,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><a href="https://github.com/openai/openai-agents-python/pull/6750" rel="noopener noreferrer">openai/openai-agents-python#6750</a><span class="row-meta">31.5k stars · Python</span></td>
+                <td><a href="https://github.com/openai/openai-agents-python/pull/6750" rel="noopener noreferrer">openai/openai-agents-python#6750</a><span class="row-meta">31.7k stars · Python</span></td>
                 <td data-label="Package bump"><code>daytona</code><br><code class="nowrap">0.226.1 → 2.9.0</code></td>
                 <td data-label="Verdict"><span class="verdict-tag is-breaking">Breaking</span></td>
                 <td data-label="Static evidence &amp; observed GitHub outcome">Removed and changed public symbols intersected repository calls. <strong>Observed:</strong> <code>mypy</code> failed; maintainers rolled back and closed unmerged.</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/TriliumNext/Trilium/pull/13320" rel="noopener noreferrer">TriliumNext/Trilium#13320</a><span class="row-meta">39.7k stars · TypeScript</span></td>
+                <td><a href="https://github.com/TriliumNext/Trilium/pull/13320" rel="noopener noreferrer">TriliumNext/Trilium#13320</a><span class="row-meta">39.8k stars · TypeScript</span></td>
                 <td data-label="Package bump"><code>mermaid</code><br><code class="nowrap">12.4.1 → 13.0.0</code></td>
                 <td data-label="Verdict"><span class="verdict-tag is-caution">Caution</span></td>
                 <td data-label="Static evidence &amp; observed GitHub outcome">Removed package surface intersected workspace usage across <code>apps/client</code>. <strong>Observed:</strong> 5&nbsp;E2E checks failed on Linux x64/arm64.</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/gardener/gardener/pull/16683" rel="noopener noreferrer">gardener/gardener#16683</a><span class="row-meta">3.5k stars · Go · r102</span></td>
+                <td data-label="Package bump"><code class="nowrap">securego/gosec/v2</code><br><code class="nowrap">v2.30.0 → v2.31.0</code></td>
+                <td data-label="Verdict"><span class="verdict-tag is-caution">Caution</span></td>
+                <td data-label="Static evidence &amp; observed GitHub outcome">Raises Go toolchain floor in <code>hack/tools/go.mod</code> from <code>1.26.0</code> to <code>1.26.7</code> (builds on older toolchains fail without <code>GOTOOLCHAIN=auto</code>); sibling <code>aws-sdk-go-v2</code> in the same PR cleared <code>Safe</code>.</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/npmx-dev/npmx.dev/pull/3612" rel="noopener noreferrer">npmx-dev/npmx.dev#3612</a><span class="row-meta">3.7k stars · TypeScript · r101</span></td>
+                <td data-label="Package bump"><code class="nowrap">@atcute/*</code><br><code class="nowrap">29 root deps</code></td>
+                <td data-label="Verdict"><span class="verdict-tag is-caution">Caution</span></td>
+                <td data-label="Static evidence &amp; observed GitHub outcome">Caught <code>pnpm-lock.yaml</code> out of sync across 29 root specifiers (<code>pnpm install --frozen-lockfile</code> stops). <strong>Observed:</strong> 5&nbsp;CI checks failed (unit, browser, i18n, unused-code, accessibility).</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/facebook/react-strict-dom/pull/574" rel="noopener noreferrer">facebook/react-strict-dom#574</a><span class="row-meta">3.6k stars · JavaScript · r103</span></td>
+                <td data-label="Package bump"><code>terser</code><br><code class="nowrap">5.3.0 → 5.51.4</code></td>
+                <td data-label="Verdict"><span class="verdict-tag is-caution">Caution</span></td>
+                <td data-label="Static evidence &amp; observed GitHub outcome">Package flipped dual CJS/ESM to <strong>ESM-only</strong> while <code>packages/benchmarks/size/helpers.js:12</code> loads it via CommonJS <code>require()</code> (<code>ERR_REQUIRE_ESM</code> hazard); closed unmerged.</td>
               </tr>
               <tr>
                 <td><a href="https://github.com/camunda/camunda/pull/71742" rel="noopener noreferrer">camunda/camunda#71742</a><span class="row-meta">4.4k stars · TypeScript</span></td>
@@ -262,31 +281,31 @@
                 <td><a href="https://github.com/uxlfoundation/scikit-learn-intelex/pull/3632" rel="noopener noreferrer">uxlfoundation/scikit-learn-intelex#3632</a><span class="row-meta">1.4k stars · Python</span></td>
                 <td data-label="Package bump"><code>xgboost</code><br><code class="nowrap">3.4.1 → 3.5.0</code></td>
                 <td data-label="Verdict"><span class="verdict-tag is-breaking">Breaking</span></td>
-                <td data-label="Static evidence &amp; observed GitHub outcome">Changed symbols in a minor bump intersected 2 repository call sites. <strong>Observed:</strong> <code>CI (LinuxCondaRecipe Python3.12)</code> failed.</td>
+                <td data-label="Static evidence &amp; observed GitHub outcome">Changed public symbols intersected 2 repository call sites. <strong>Observed:</strong> <code>CI (LinuxCondaRecipe Python3.12)</code> failed.</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/goauthentik/authentik/pull/27002" rel="noopener noreferrer">goauthentik/authentik#27002</a><span class="row-meta">26.8k stars · Python</span></td>
-                <td data-label="Package bump"><code class="nowrap">django-postgres-extra</code><br><code class="nowrap">2.0.9 → 3.0.0</code></td>
-                <td data-label="Verdict"><span class="verdict-tag is-safe">Safe</span></td>
-                <td data-label="Static evidence &amp; observed GitHub outcome">6 upstream symbol changes proved completely disjoint from repository usage. <strong>Observed:</strong> 30/30 CI checks passed and merged cleanly.</td>
-              </tr>
-              <tr>
-                <td><a href="https://github.com/home-assistant/core/pull/197820" rel="noopener noreferrer">home-assistant/core#197820</a><span class="row-meta">93.1k stars · Python</span></td>
+                <td><a href="https://github.com/home-assistant/core/pull/197820" rel="noopener noreferrer">home-assistant/core#197820</a><span class="row-meta">93.5k stars · Python</span></td>
                 <td data-label="Package bump"><code>types-*</code><br><code class="nowrap">type stubs</code></td>
                 <td data-label="Verdict"><span class="verdict-tag is-safe">Safe</span></td>
                 <td data-label="Static evidence &amp; observed GitHub outcome">Static stub-only shape (<code>.pyi</code> only, zero runtime surface). <strong>Observed:</strong> 51/51 CI checks passed and merged cleanly.</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/apache/superset/pull/46070" rel="noopener noreferrer">apache/superset#46070</a><span class="row-meta">76.1k stars · Python</span></td>
+                <td><a href="https://github.com/apache/superset/pull/46070" rel="noopener noreferrer">apache/superset#46070</a><span class="row-meta">76.2k stars · Python</span></td>
                 <td data-label="Package bump"><code>xlsxwriter</code><br><code class="nowrap">3.2.9 → 3.3.1</code></td>
                 <td data-label="Verdict"><span class="verdict-tag is-safe">Safe</span></td>
                 <td data-label="Static evidence &amp; observed GitHub outcome">Zero touched surface changes across repository imports. <strong>Observed:</strong> 80/80 CI checks passed and merged cleanly.</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/authelia/authelia/pull/14206" rel="noopener noreferrer">authelia/authelia#14206</a><span class="row-meta">30.0k stars · TypeScript</span></td>
-                <td data-label="Package bump"><code class="nowrap">@tanstack/react-table</code><br><code class="nowrap">9.3.1 → 9.3.3</code></td>
+                <td><a href="https://github.com/SunshineStream/Sunshine/pull/6428" rel="noopener noreferrer">SunshineStream/Sunshine#6428</a><span class="row-meta">45.7k stars · TypeScript · r103</span></td>
+                <td data-label="Package bump"><code class="nowrap">@lucide/vue</code><br><code class="nowrap">1.96.0 → 1.97.0</code></td>
                 <td data-label="Verdict"><span class="verdict-tag is-safe">Safe</span></td>
-                <td data-label="Static evidence &amp; observed GitHub outcome">Exported contract face intact and unchanged across <code>web/</code> workspace. <strong>Observed:</strong> 24/24 CI checks passed and merged cleanly.</td>
+                <td data-label="Static evidence &amp; observed GitHub outcome">Upstream surface removals existed, yet static usage scan proved zero imports and zero dynamic references in the repo. <strong>Observed:</strong> all CI checks passed.</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/goauthentik/authentik/pull/27002" rel="noopener noreferrer">goauthentik/authentik#27002</a><span class="row-meta">26.9k stars · Python</span></td>
+                <td data-label="Package bump"><code class="nowrap">django-postgres-extra</code><br><code class="nowrap">2.0.9 → 3.0.0</code></td>
+                <td data-label="Verdict"><span class="verdict-tag is-safe">Safe</span></td>
+                <td data-label="Static evidence &amp; observed GitHub outcome">6 upstream symbol changes proved completely disjoint from repository usage. <strong>Observed:</strong> 30/30 CI checks passed and merged cleanly.</td>
               </tr>
               <tr>
                 <td><a href="https://github.com/open-telemetry/opentelemetry-collector/pull/15871" rel="noopener noreferrer">open-telemetry/opentelemetry-collector#15871</a><span class="row-meta">7.9k stars · Go</span></td>

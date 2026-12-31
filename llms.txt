@@ -81,7 +81,7 @@ If you want to register interest in Lapisa Archive, Lapisa API (`api.lapisa.io`)
 - [Platform & Roadmap](https://lapisa.io/platform): Lapisa Review, Archive specimens, API/MCP and Private Memory plans, and Early Access form
 - [Pricing & Quota](https://lapisa.io/pricing): Free Public Beta ($0, 20 dependency-PR reviews/day per installation resetting 00:00 UTC), planned OSS free tier, and Early Access status (Markdown: https://lapisa.io/pricing.md)
 - [Compare](https://lapisa.io/compare): Side-by-side comparison of Lapisa vs. Dependabot/Renovate, Snyk/Socket/OSV-Scanner, and runtime CI test suites (Markdown: https://lapisa.io/compare.md)
-- [Public OSS Benchmark](https://lapisa.io/benchmark): Balanced wildhunt audit numbers (r96–r98, 235 unique public OSS cards across Python, npm, and Go), clickable high-star PR receipts, Dependabot Compatibility Score comparison, and same-day fixes (Markdown: https://lapisa.io/benchmark.md)
+- [Public OSS Benchmark](https://lapisa.io/benchmark): Balanced wildhunt audit numbers (r101–r103, 237 public OSS cards across 165 PRs and 130 repos in Python, npm, and Go: 0 false-safe escapes, 7.59% over-strict), 12 clickable high-star PR receipts, Dependabot Compatibility Score comparison, and same-day fixes (Markdown: https://lapisa.io/benchmark.md)
 - [Quickstart](https://lapisa.io/onboarding): zero-config GitHub App setup guide
 - [Docs](https://lapisa.io/docs): Supported manifests, Dashboard and Check Run settings, troubleshooting FAQ, coding agent schemas, and scope boundaries
 - [Security & Privacy](https://lapisa.io/security): Exact 7 permissions, static execution boundary, tenant isolation, AI boundaries, and deletion timelines

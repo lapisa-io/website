@@ -39,21 +39,21 @@ Public pull requests
 
 ## Concrete evidence on real updates.
 
-Four public open-source pull requests evaluated strictly from static package surfaces and repository usage. GitHub CI and merge state are recorded separately afterward.
+Four high-star public open-source pull requests evaluated strictly from static package surfaces and repository usage. GitHub CI and merge state are recorded separately afterward.
 
-Daily public audit: balanced wildhunt rounds `r96–r98` (2026-12-22, 235 unique public OSS cards across Python, npm, and Go) measured `66.0%` safe auto-triage and a `4.9%` over-strict upper bound across three consecutive rounds (`3.3%`, `8.8%`, `2.6%`), with same-day deterministic fixes for every static gap surfaced (compiled-CLI shims `c16c204df`, Python subclass overrides `cc7c09c35`, and dev-manifest sibling pins `35825a31e`). [See full benchmark & clickable PR receipts →](https://lapisa.io/benchmark)
+Daily public audit: balanced wildhunt rounds `r101–r103` (2026-12-30, 237 public OSS cards across 165 PRs and 130 repos in Python, npm, and Go) measured `0` false-safe escapes, `7.59%` over-strict across three consecutive rounds (`8.75%`, `6.25%`, `7.79%`), and `60.3%` safe auto-triage. [See full benchmark & 12 clickable PR receipts →](https://lapisa.io/benchmark) · Inspect live review pages (no login): [Breaking](https://app.lapisa.io/reviews/EQJZe9U2sZx9Fd8X3h0HPQ) · [Caution](https://app.lapisa.io/reviews/TjYVXg7pBEIckFqDG8UYJg) · [Safe](https://app.lapisa.io/reviews/jIDazv3SJ5bbP9IgPSJw8g).
 
-### [uxlfoundation/scikit-learn-intelex#3632](https://github.com/uxlfoundation/scikit-learn-intelex/pull/3632) · 1.4k★ · Python · xgboost 3.4.1 → 3.5.0
+### [openai/openai-agents-python#6750](https://github.com/openai/openai-agents-python/pull/6750) · 31.7k★ · Python · daytona 0.226.1 → 2.9.0
 
-- × **Breaking — Needs work before merging** — Minor update changes public symbols directly intersected by 2 repository call sites.
+- × **Breaking — Needs work before merging** — Removed and changed public symbols directly intersect active repository call sites.
 
 **Static evidence and observed outcome**
 
-Static package-surface diff matched changed `xgboost` symbols against 2 active repository call sites without relying on version numbers.
+Static package-surface diff matched removed and modified `daytona` symbols against repository call sites without relying on version numbers.
 
-Observed outcome (independent, not a verdict input): `CI (LinuxCondaRecipe Python3.12)` failed on the update before maintainers addressed the breakage.
+Observed outcome (independent, not a verdict input): `mypy` failed; maintainers rolled back and closed unmerged.
 
-### [TriliumNext/Trilium#13320](https://github.com/TriliumNext/Trilium/pull/13320) · 39.7k★ · TypeScript · mermaid 12.4.1 → 13.0.0
+### [TriliumNext/Trilium#13320](https://github.com/TriliumNext/Trilium/pull/13320) · 39.8k★ · TypeScript · mermaid 12.4.1 → 13.0.0
 
 - − **Caution — Review before merging** — Removed package exports intersect workspace usage across `apps/client`.
 
@@ -63,17 +63,17 @@ Static tarball and `.d.ts` surface diff flagged removed `mermaid` exports touchi
 
 Observed outcome (independent, not a verdict input): 5 E2E checks failed on Linux x64 and arm64.
 
-### [anchore/kubernetes-admission-controller#320](https://github.com/anchore/kubernetes-admission-controller/pull/320) · Go · k8s.io/apimachinery v0.34.1 → v0.37.3
+### [gardener/gardener#16683](https://github.com/gardener/gardener/pull/16683) · 3.5k★ · Go · securego/gosec/v2 v2.30.0 → v2.31.0
 
-- − **Caution — Review before merging** — Direct requirement `k8s.io/apiserver@v0.34.1` hits an incompatible parameter type after the bump.
+- − **Caution — Review before merging** — Raises required Go toolchain floor in `hack/tools/go.mod` from `1.26.0` to `1.26.7`.
 
 **Static evidence and observed outcome**
 
-Static `go/types` check caught the type mismatch between `k8s.io/apiserver@v0.34.1` and the bumped `apimachinery` version.
+Static module check caught the toolchain floor bump so maintainers can verify build environments are Go 1.26.7+ before merging, while sibling `aws-sdk-go-v2` in the same PR cleared `Safe`.
 
-Observed outcome (independent, not a verdict input): Build-Snapshot failed to compile at `validate.go:138`, and the pull request was closed unmerged.
+Observed outcome (independent, not a verdict input): builds on Go toolchains older than 1.26.7 fail unless `GOTOOLCHAIN=auto` is enabled.
 
-### [goauthentik/authentik#27002](https://github.com/goauthentik/authentik/pull/27002) · 26.8k★ · Python · django-postgres-extra 2.0.9 → 3.0.0
+### [goauthentik/authentik#27002](https://github.com/goauthentik/authentik/pull/27002) · 26.9k★ · Python · django-postgres-extra 2.0.9 → 3.0.0
 
 - ✓ **Safe — Dependency changes look safe** — 6 upstream symbol changes proved completely disjoint from repository usage.
 
