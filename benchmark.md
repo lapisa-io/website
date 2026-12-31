@@ -6,7 +6,7 @@ source_html: "benchmark.html"
 content_signal: "ai-train=yes, search=yes, ai-input=yes"
 ---
 
-Public OSS Benchmark · Updated 2026-12-22
+Public OSS Benchmark · Updated 2026-12-31
 
 # Measured on live public PRs, not synthetic demos.
 
@@ -14,32 +14,32 @@ Every engine release is audited against fresh public GitHub dependency pull requ
 
 [Install on GitHub](https://lapisa.io/go/install?src=benchmark) · [Compare vs. bots & CI](https://lapisa.io/compare)
 
-Sections: [Latest 3-round audit (r96–r98)](https://lapisa.io/benchmark#scorecard) · [High-star PR receipts](https://lapisa.io/benchmark#receipts) · [vs. Compatibility Score](https://lapisa.io/benchmark#compat-score) · [Honest limits & fixes](https://lapisa.io/benchmark#limits) · [FAQ](https://lapisa.io/benchmark#faq)
+Sections: [Latest 3-round audit (r101–r103)](https://lapisa.io/benchmark#scorecard) · [High-star PR receipts](https://lapisa.io/benchmark#receipts) · [vs. Compatibility Score](https://lapisa.io/benchmark#compat-score) · [Honest limits & fixes](https://lapisa.io/benchmark#limits) · [FAQ](https://lapisa.io/benchmark#faq)
 
 01 · Latest balanced wildhunt audit
 
-## Three consecutive balanced rounds under 10% over-strict.
+## Zero false-safe escapes and under 10% over-strict across 3 consecutive rounds.
 
-Rounds `r96–r98` (2026-12-22, engine `cc7c09c35`) audited **235 unique dependency cards** across **180 live public PRs** and **141 repositories** (246 card flights across the three rounds). Sampling strata are balanced across ecosystems: 30 Python (Dependabot, Renovate, web, data science), 30 npm/TypeScript (Dependabot, Renovate, TS apps), and 20 Go (Renovate, cloud/infra).
+Rounds `r101–r103` (2026-12-30, engine `3354497f1`) audited **237 dependency cards** across **165 live public PRs** and **130 unique OSS repositories** (`0` lane errors). Sampling strata are balanced across ecosystems: Python (Dependabot, Renovate, web, data science), npm/TypeScript (Dependabot, Renovate, TS apps), and Go (Renovate, cloud/infra).
 
-| Ecosystem (r96–r98) | Cards | Safe | Breaking | Caution | Unknown |
+| Ecosystem (r101–r103) | Cards | Safe | Breaking | Caution | Unknown |
 | --- | --- | --- | --- | --- | --- |
-| Python | 86 | **60 (69.8%)** | 2 | 23 | 1 |
-| npm / TypeScript | 91 | **57 (62.6%)** | 2 | 24 | 8 |
-| Go | 58 | **38 (65.5%)** | 0 | 19 | 1 |
-| Total (r96–r98) | **235** | **155 (66.0%)** | **4 (1.7%)** | **66 (28.1%)** | **10 (4.3%)** |
+| Python | 89 | **55 (61.8%)** | 3 | 29 | 2 |
+| npm / TypeScript | 87 | **32 (36.8%)** | 1 | 38 | 16 |
+| Go | 61 | **56 (91.8%)** | 0 | 5 | 0 |
+| Total (r101–r103) | **237** | **143 (60.3%)** | **4 (1.7%)** | **72 (30.4%)** | **18 (7.6%)** |
 
-### Over-strict upper bound: 4.9% (3 rounds)
+### False-safe escapes: 0 / 237 (0.0%)
 
-Counting every `caution` card whose PR passed CI as an upper bound on over-strictness: `r96` measured `3/90 (3.3%)`, `r97` measured `7/80 (8.8%)`, and `r98` measured `2/76 (2.6%)` — `12/246 (4.9%)` combined across three consecutive balanced rounds under our 10% ceiling.
+Every single `safe` card whose PR had a failing CI job was opened and inspected in the raw GitHub Actions logs. Zero static API breakages escaped across `r101`, `r102`, and `r103`.
 
-### 66.0% safe auto-triage across all 3 ecosystems
+### Instrument over-strict: 7.59% (3 rounds < 10%)
 
-Two-thirds of real Dependabot and Renovate bumps across Python (`69.8%`), npm/TypeScript (`62.6%`), and Go (`65.5%`) clear static surface checks cleanly, letting maintainers focus review on the minority that touch changed symbols, types, or toolchain floors.
+Counting every over-strict instrument hold on CI-passing PRs: `r101` measured `7/80 (8.75%)`, `r102` measured `5/80 (6.25%)`, and `r103` measured `6/77 (7.79%)` — `18/237 (7.59%)` combined across three consecutive independent rounds under our 10% ceiling.
 
-### 122 tracked pathology classes
+### 60.3% safe auto-triage across all 3 ecosystems
 
-Our automated pathology registry catalogs 122 distinct static-analysis failure shapes discovered in the wild — including whole-module TypeScript removals (`createSourceFile`, `transpileModule`) and Go interface method gains surfaced during `r96–r98`.
+Across live Dependabot and Renovate queues in Go (`91.8%`), Python (`61.8%`), and npm/TypeScript (`36.8%`, with `18.4%` honest `unknown` abstentions on opaque installs), maintainers clear safe bumps quietly while focusing attention on real symbol, lockfile, or toolchain hazards.
 
 ### Zero CI leakage by construction
 
@@ -49,26 +49,34 @@ Lapisa never calls the GitHub Checks API during review. Every verdict in the tab
 
 ## Inspect the actual pull requests yourself.
 
-Eight real public dependency PRs from well-known open-source repositories (1.4k★ to 93.1k★), spanning all three ecosystems and both sides of Lapisa's value: catching real breaks before merge and clearing safe updates without noise.
+Twelve real public dependency PRs from well-known open-source repositories (1.4k★ to 93.5k★), spanning Python, JavaScript/TypeScript, and Go — showing both catching real compatibility hazards before merge and clearing safe updates without noise.
+
+Want to inspect live Lapisa Review pages with zero login? Open real public snapshots in HTML, Markdown, and JSON: **Breaking** ([HTML](https://app.lapisa.io/reviews/EQJZe9U2sZx9Fd8X3h0HPQ) · [.md](https://app.lapisa.io/reviews/EQJZe9U2sZx9Fd8X3h0HPQ.md) · [.json](https://app.lapisa.io/reviews/EQJZe9U2sZx9Fd8X3h0HPQ.json)), **Caution** ([HTML](https://app.lapisa.io/reviews/TjYVXg7pBEIckFqDG8UYJg) · [.md](https://app.lapisa.io/reviews/TjYVXg7pBEIckFqDG8UYJg.md) · [.json](https://app.lapisa.io/reviews/TjYVXg7pBEIckFqDG8UYJg.json)), and **Safe** ([HTML](https://app.lapisa.io/reviews/jIDazv3SJ5bbP9IgPSJw8g) · [.md](https://app.lapisa.io/reviews/jIDazv3SJ5bbP9IgPSJw8g.md) · [.json](https://app.lapisa.io/reviews/jIDazv3SJ5bbP9IgPSJw8g.json)).
 
 | Repository & PR | Package bump | Verdict | Static evidence & observed GitHub outcome |
 | --- | --- | --- | --- |
-| [openai/openai-agents-python#6750](https://github.com/openai/openai-agents-python/pull/6750)31.5k stars · Python | `daytona` 
+| [openai/openai-agents-python#6750](https://github.com/openai/openai-agents-python/pull/6750)31.7k stars · Python | `daytona` 
 `0.226.1 → 2.9.0` | Breaking | Removed and changed public symbols intersected repository calls. **Observed:** `mypy` failed; maintainers rolled back and closed unmerged. |
-| [TriliumNext/Trilium#13320](https://github.com/TriliumNext/Trilium/pull/13320)39.7k stars · TypeScript | `mermaid` 
+| [TriliumNext/Trilium#13320](https://github.com/TriliumNext/Trilium/pull/13320)39.8k stars · TypeScript | `mermaid` 
 `12.4.1 → 13.0.0` | Caution | Removed package surface intersected workspace usage across `apps/client`. **Observed:** 5 E2E checks failed on Linux x64/arm64. |
+| [gardener/gardener#16683](https://github.com/gardener/gardener/pull/16683)3.5k stars · Go · r102 | `securego/gosec/v2` 
+`v2.30.0 → v2.31.0` | Caution | Raises Go toolchain floor in `hack/tools/go.mod` from `1.26.0` to `1.26.7` (builds on older toolchains fail without `GOTOOLCHAIN=auto`); sibling `aws-sdk-go-v2` in the same PR cleared `Safe`. |
+| [npmx-dev/npmx.dev#3612](https://github.com/npmx-dev/npmx.dev/pull/3612)3.7k stars · TypeScript · r101 | `@atcute/*` 
+`29 root deps` | Caution | Caught `pnpm-lock.yaml` out of sync across 29 root specifiers (`pnpm install --frozen-lockfile` stops). **Observed:** 5 CI checks failed (unit, browser, i18n, unused-code, accessibility). |
+| [facebook/react-strict-dom#574](https://github.com/facebook/react-strict-dom/pull/574)3.6k stars · JavaScript · r103 | `terser` 
+`5.3.0 → 5.51.4` | Caution | Package flipped dual CJS/ESM to **ESM-only** while `packages/benchmarks/size/helpers.js:12` loads it via CommonJS `require()` (`ERR_REQUIRE_ESM` hazard); closed unmerged. |
 | [camunda/camunda#71742](https://github.com/camunda/camunda/pull/71742)4.4k stars · TypeScript | `react-router` 
 `5 → 7.18.5` | Caution | Removed router exports intersected Optimize client usage face. **Observed:** 4 frontend build/unit checks failed (`Header.tsx` TS2345); closed unmerged. |
 | [uxlfoundation/scikit-learn-intelex#3632](https://github.com/uxlfoundation/scikit-learn-intelex/pull/3632)1.4k stars · Python | `xgboost` 
-`3.4.1 → 3.5.0` | Breaking | Changed symbols in a minor bump intersected 2 repository call sites. **Observed:** `CI (LinuxCondaRecipe Python3.12)` failed. |
-| [goauthentik/authentik#27002](https://github.com/goauthentik/authentik/pull/27002)26.8k stars · Python | `django-postgres-extra` 
-`2.0.9 → 3.0.0` | Safe | 6 upstream symbol changes proved completely disjoint from repository usage. **Observed:** 30/30 CI checks passed and merged cleanly. |
-| [home-assistant/core#197820](https://github.com/home-assistant/core/pull/197820)93.1k stars · Python | `types-*` 
+`3.4.1 → 3.5.0` | Breaking | Changed public symbols intersected 2 repository call sites. **Observed:** `CI (LinuxCondaRecipe Python3.12)` failed. |
+| [home-assistant/core#197820](https://github.com/home-assistant/core/pull/197820)93.5k stars · Python | `types-*` 
 `type stubs` | Safe | Static stub-only shape (`.pyi` only, zero runtime surface). **Observed:** 51/51 CI checks passed and merged cleanly. |
-| [apache/superset#46070](https://github.com/apache/superset/pull/46070)76.1k stars · Python | `xlsxwriter` 
+| [apache/superset#46070](https://github.com/apache/superset/pull/46070)76.2k stars · Python | `xlsxwriter` 
 `3.2.9 → 3.3.1` | Safe | Zero touched surface changes across repository imports. **Observed:** 80/80 CI checks passed and merged cleanly. |
-| [authelia/authelia#14206](https://github.com/authelia/authelia/pull/14206)30.0k stars · TypeScript | `@tanstack/react-table` 
-`9.3.1 → 9.3.3` | Safe | Exported contract face intact and unchanged across `web/` workspace. **Observed:** 24/24 CI checks passed and merged cleanly. |
+| [SunshineStream/Sunshine#6428](https://github.com/SunshineStream/Sunshine/pull/6428)45.7k stars · TypeScript · r103 | `@lucide/vue` 
+`1.96.0 → 1.97.0` | Safe | Upstream surface removals existed, yet static usage scan proved zero imports and zero dynamic references in the repo. **Observed:** all CI checks passed. |
+| [goauthentik/authentik#27002](https://github.com/goauthentik/authentik/pull/27002)26.9k stars · Python | `django-postgres-extra` 
+`2.0.9 → 3.0.0` | Safe | 6 upstream symbol changes proved completely disjoint from repository usage. **Observed:** 30/30 CI checks passed and merged cleanly. |
 | [open-telemetry/opentelemetry-collector#15871](https://github.com/open-telemetry/opentelemetry-collector/pull/15871)7.9k stars · Go | `golangci-lint/v2` 
 `v2.13.1 → v2.13.2` | Safe | Upstream removals present but disjoint from repository imports. **Observed:** 50/50 CI checks passed and merged cleanly. |
 

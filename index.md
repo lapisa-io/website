@@ -47,21 +47,21 @@ Public pull requests
 
 ## Static evidence on real updates.
 
-Four public open-source dependency pull requests (1.4k★ to 39.7k★) evaluated strictly from package surfaces and repository usage — never from version numbers, builds, or CI checks.
+Four high-star public open-source dependency pull requests (3.5k★ to 45.7k★) evaluated strictly from package surfaces and repository usage — never from version numbers, builds, or CI checks.
 
-Balanced wildhunt audits `r96–r98` (2026-12-22, 235 unique public OSS cards across Python, npm, and Go): `66.0%` safe auto-triage and `4.9%` over-strict upper bound across three consecutive independent rounds. [Read the full benchmark & receipts →](https://lapisa.io/benchmark)
+Latest balanced wildhunt audit `r101–r103` (2026-12-30, 237 live public OSS cards across Python, npm, and Go): `0` false-safe escapes, `7.59%` over-strict across three consecutive independent rounds, and `60.3%` safe auto-triage. [Read the full benchmark & 12 PR receipts →](https://lapisa.io/benchmark)
 
-### [uxlfoundation/scikit-learn-intelex#3632](https://github.com/uxlfoundation/scikit-learn-intelex/pull/3632) · 1.4k★ · Python · xgboost 3.4.1 → 3.5.0
+### [openai/openai-agents-python#6750](https://github.com/openai/openai-agents-python/pull/6750) · 31.7k★ · Python · daytona 0.226.1 → 2.9.0
 
-- × **Breaking — Needs work before merging** — Minor update changes public symbols directly intersected by 2 repository call sites.
+- × **Breaking — Needs work before merging** — Removed and changed public symbols directly intersect active repository call sites.
 
 **Static evidence and observed outcome**
 
-Without relying on semver numbers, static package-surface diff matched changed `xgboost` symbols against 2 active repository call sites.
+Static package-surface diff matched removed and modified `daytona` symbols directly against repository imports so maintainers know updating requires code changes.
 
-Observed outcome: `CI (LinuxCondaRecipe Python3.12)` failed on the update before maintainers addressed the breakage.
+Observed outcome: `mypy` failed; maintainers rolled back and closed unmerged.
 
-### [TriliumNext/Trilium#13320](https://github.com/TriliumNext/Trilium/pull/13320) · 39.7k★ · TypeScript · mermaid 12.4.1 → 13.0.0
+### [TriliumNext/Trilium#13320](https://github.com/TriliumNext/Trilium/pull/13320) · 39.8k★ · TypeScript · mermaid 12.4.1 → 13.0.0
 
 - − **Caution — Review before merging** — Removed package exports intersect workspace usage across `apps/client`.
 
@@ -71,25 +71,25 @@ Static tarball and `.d.ts` surface diff flagged removed `mermaid` exports touchi
 
 Observed outcome: 5 E2E checks failed on Linux x64 and arm64.
 
-### [goauthentik/authentik#27002](https://github.com/goauthentik/authentik/pull/27002) · 26.8k★ · Python · django-postgres-extra 2.0.9 → 3.0.0
+### [gardener/gardener#16683](https://github.com/gardener/gardener/pull/16683) · 3.5k★ · Go · securego/gosec/v2 v2.30.0 → v2.31.0
 
-- ✓ **Safe — Dependency changes look safe** — 6 upstream symbol changes proved completely disjoint from repository usage.
-
-**Static evidence and observed outcome**
-
-Static API diff enumerated 6 symbol-bearing changes in `3.0.0` and verified zero intersection with `authentik`'s call sites.
-
-Observed outcome: 30 CI checks passed and the pull request merged cleanly.
-
-### [open-telemetry/opentelemetry-collector#15871](https://github.com/open-telemetry/opentelemetry-collector/pull/15871) · 7.9k★ · Go · golangci-lint/v2 v2.13.1 → v2.13.2
-
-- ✓ **Safe — Dependency changes look safe** — Upstream symbol removals proved completely disjoint from the collector's Go import graph.
+- − **Caution — Review before merging** — Raises required Go toolchain floor in `hack/tools/go.mod` from `1.26.0` to `1.26.7`.
 
 **Static evidence and observed outcome**
 
-Static module-surface diff verified that symbols removed upstream in `golangci-lint/v2` were never imported anywhere in the repository.
+Static module inspection flagged the Go toolchain floor bump for build environments older than `1.26.7`, while clearing sibling `aws-sdk-go-v2` in the same PR as `Safe`.
 
-Observed outcome: 29 CI checks passed and the pull request merged cleanly.
+Decision clarity: upgrade only after verifying contributor and CI toolchains are on Go 1.26.7+ (or `GOTOOLCHAIN=auto`).
+
+### [SunshineStream/Sunshine#6428](https://github.com/SunshineStream/Sunshine/pull/6428) · 45.7k★ · TypeScript · @lucide/vue 1.96.0 → 1.97.0
+
+- ✓ **Safe — Dependency changes look safe** — Upstream removals proved completely disjoint from repository usage (0 imports, 0 dynamic calls).
+
+**Static evidence and observed outcome**
+
+Rather than blocking on upstream removals alone, static call-site intersection verified that no file in the repository imports the removed symbols.
+
+Observed outcome: all CI checks passed cleanly.
 
 Versioned surfaces
 

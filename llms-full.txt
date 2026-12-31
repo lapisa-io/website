@@ -79,25 +79,25 @@ GitHub Actions workflows, Dockerfiles and Compose, Node version files, Rust, Mav
 
 Evaluated strictly from static package surfaces and repository usage — never from version numbers (CI and merge outcomes are recorded separately afterward, never as verdict inputs):
 
-1. **`uxlfoundation/scikit-learn-intelex#3632`** (`https://github.com/uxlfoundation/scikit-learn-intelex/pull/3632`, `1.4k★ · Python · xgboost 3.4.1 -> 3.5.0`)
+1. **`openai/openai-agents-python#6750`** (`https://github.com/openai/openai-agents-python/pull/6750`, `31.7k★ · Python · daytona 0.226.1 -> 2.9.0`)
    - **Verdict:** `breaking` (Needs work before merging)
-   - **Static evidence:** Minor update changed public `xgboost` symbols directly intersected by 2 repository call sites.
-   - **Observed outcome:** `CI (LinuxCondaRecipe Python3.12)` failed on the update before maintainers addressed the breakage.
-2. **`TriliumNext/Trilium#13320`** (`https://github.com/TriliumNext/Trilium/pull/13320`, `39.7k★ · TypeScript · mermaid 12.4.1 -> 13.0.0`)
+   - **Static evidence:** Removed and changed public `daytona` symbols directly intersected active repository call sites.
+   - **Observed outcome:** `mypy` failed; maintainers rolled back and closed unmerged.
+2. **`TriliumNext/Trilium#13320`** (`https://github.com/TriliumNext/Trilium/pull/13320`, `39.8k★ · TypeScript · mermaid 12.4.1 -> 13.0.0`)
    - **Verdict:** `caution` (Review before merging)
    - **Static evidence:** Removed package exports intersected workspace usage across `apps/client`.
    - **Observed outcome:** 5 E2E checks failed on Linux x64 and arm64.
-3. **`goauthentik/authentik#27002`** (`https://github.com/goauthentik/authentik/pull/27002`, `26.8k★ · Python · django-postgres-extra 2.0.9 -> 3.0.0`)
+3. **`gardener/gardener#16683`** (`https://github.com/gardener/gardener/pull/16683`, `3.5k★ · Go · github.com/securego/gosec/v2 v2.30.0 -> v2.31.0`)
+   - **Verdict:** `caution` (Review before merging)
+   - **Static evidence:** Raises required Go toolchain floor in `hack/tools/go.mod` from `1.26.0` to `1.26.7`, while sibling `aws-sdk-go-v2` in the same PR cleared `safe`.
+   - **Observed outcome:** Builds on Go toolchains older than `1.26.7` fail unless `GOTOOLCHAIN=auto` is enabled.
+4. **`SunshineStream/Sunshine#6428`** (`https://github.com/SunshineStream/Sunshine/pull/6428`, `45.7k★ · TypeScript · @lucide/vue 1.96.0 -> 1.97.0`)
    - **Verdict:** `safe` (Dependency changes look safe)
-   - **Static evidence:** 6 upstream symbol-bearing changes in `3.0.0` proved completely disjoint from repository usage.
-   - **Observed outcome:** 30 CI checks passed and the pull request merged cleanly.
-4. **`open-telemetry/opentelemetry-collector#15871`** (`https://github.com/open-telemetry/opentelemetry-collector/pull/15871`, `7.9k★ · Go · golangci-lint/v2 v2.13.1 -> v2.13.2`)
-   - **Verdict:** `safe` (Dependency changes look safe)
-   - **Static evidence:** Upstream symbol removals proved completely disjoint from the collector's Go import graph.
-   - **Observed outcome:** 29 CI checks passed and the pull request merged cleanly.
+   - **Static evidence:** Upstream removals existed, yet static usage scan proved zero imports and zero dynamic references in the repository.
+   - **Observed outcome:** All CI checks passed cleanly.
 
 ### Daily Public Audit Baseline
-In balanced Wildhunt rounds `r96–r98` (2026-12-22, 235 unique public OSS cards across 180 PRs and 141 repos in Python, npm, and Go), Lapisa measured `66.0%` safe auto-triage and a `4.9%` over-strict upper bound across three consecutive independent rounds (`3.3%`, `8.8%`, `2.6%`), shipping same-day deterministic fixes for every static gap surfaced (compiled-CLI launcher shims `c16c204df`, Python subclass overrides `cc7c09c35`, and dev-manifest sibling pin conflicts `35825a31e`). Full numbers, clickable high-star PR receipts, and explicit failure boundaries: https://lapisa.io/benchmark (Markdown: https://lapisa.io/benchmark.md).
+In balanced Wildhunt rounds `r101–r103` (2026-12-30, engine `3354497f1`, 237 live public OSS cards across 165 PRs and 130 unique repos in Python, npm, and Go), Lapisa measured `0 / 237` false-safe escapes, `7.59%` instrument over-strict across three consecutive independent rounds (`8.75%`, `6.25%`, `7.79%`), and `60.3%` safe auto-triage. Full numbers, 12 clickable high-star PR receipts, live no-login review links, and explicit failure boundaries: https://lapisa.io/benchmark (Markdown: https://lapisa.io/benchmark.md).
 
 ---
 
